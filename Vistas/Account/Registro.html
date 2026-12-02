@@ -4,12 +4,17 @@
 <head>
 
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
 
     <title>Crear cuenta | INKORA</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="../../Assets/css/Registro.css" />
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet"
+          href="../../Assets/css/Registro.css" />
 
 </head>
 
@@ -26,8 +31,13 @@
                 <div class="register-topbar">
 
                     <div class="register-badge">
-                        <span class="register-badge-icon"><i class="bi bi-shield-check"></i></span>
+
+                        <span class="register-badge-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </span>
+
                         Registro seguro
+
                     </div>
 
                     <div class="register-step">
@@ -45,24 +55,36 @@
                 </h1>
 
                 <p class="register-description">
-                    Regístrate para acceder a nuestros productos, servicios
-                    y beneficios exclusivos.
+
+                    Regístrate para acceder a nuestros productos,
+                    servicios y beneficios exclusivos.
+
                 </p>
 
                 <div class="register-progress">
+
                     <span class="register-progress-fill"></span>
+
                 </div>
 
             </header>
 
-            <form action="#" method="get">
+            <form id="FormRegistro" method="post">
+
+                <!-- DATOS PERSONALES -->
 
                 <section class="section">
 
                     <div class="section-header">
+
                         <div class="section-number">1</div>
-                        <div class="section-name">Datos personales</div>
+
+                        <div class="section-name">
+                            Datos personales
+                        </div>
+
                         <div class="section-line"></div>
+
                     </div>
 
                     <div class="form-grid">
@@ -70,17 +92,28 @@
                         <div class="form-group">
 
                             <label for="Nombre" class="field-label">
+
                                 <span>Nombre</span>
-                                <span class="required-tag">Requerido</span>
+
+                                <span class="required-tag">
+                                    Requerido
+                                </span>
+
                             </label>
 
                             <div class="input-wrapper">
-                                <span class="input-icon"><i class="bi bi-person"></i></span>
 
-                                <input id="Nombre" name="Nombre"
+                                <span class="input-icon">
+                                    <i class="bi bi-person"></i>
+                                </span>
+
+                                <input id="Nombre"
+                                       name="Nombre"
                                        class="form-control has-icon"
                                        placeholder="Ingresa tu nombre"
-                                       autocomplete="given-name" />
+                                       autocomplete="given-name"
+                                       required />
+
                             </div>
 
                         </div>
@@ -88,50 +121,95 @@
                         <div class="form-group">
 
                             <label for="Apellido" class="field-label">
+
                                 <span>Apellido</span>
-                                <span class="required-tag">Requerido</span>
+
+                                <span class="required-tag">
+                                    Requerido
+                                </span>
+
                             </label>
 
                             <div class="input-wrapper">
-                                <span class="input-icon"><i class="bi bi-person"></i></span>
 
-                                <input id="Apellido" name="Apellido"
+                                <span class="input-icon">
+                                    <i class="bi bi-person"></i>
+                                </span>
+
+                                <input id="Apellido"
+                                       name="Apellido"
                                        class="form-control has-icon"
                                        placeholder="Ingresa tu apellido"
-                                       autocomplete="family-name" />
+                                       autocomplete="family-name"
+                                       required />
+
                             </div>
 
                         </div>
 
                         <div class="form-group">
 
-                            <label for="TipoDocumento" class="field-label">
+                            <label for="TipoDocumento"
+                                   class="field-label">
+
                                 <span>Tipo de documento</span>
-                                <span class="required-tag">Requerido</span>
+
+                                <span class="required-tag">
+                                    Requerido
+                                </span>
+
                             </label>
 
-                            <select id="TipoDocumento" name="TipoDocumento" class="form-control">
-                                <option value="">Selecciona un tipo</option>
-                                <option value="Cédula de Ciudadanía">Cédula de Ciudadanía</option>
-                                <option value="Cédula de Extranjería">Cédula de Extranjería</option>
-                                <option value="Permiso Especial">Permiso Especial</option>
+                            <select id="TipoDocumento"
+                                    name="TipoDocumento"
+                                    class="form-control"
+                                    required>
+
+                                <option value="">
+                                    Selecciona un tipo
+                                </option>
+
+                                <option value="Cédula de Ciudadanía">
+                                    Cédula de Ciudadanía
+                                </option>
+
+                                <option value="Cédula de Extranjería">
+                                    Cédula de Extranjería
+                                </option>
+
+                                <option value="Permiso Especial">
+                                    Permiso Especial
+                                </option>
+
                             </select>
 
                         </div>
 
                         <div class="form-group">
 
-                            <label for="Documento" class="field-label">
+                            <label for="Documento"
+                                   class="field-label">
+
                                 <span>Número de documento</span>
-                                <span class="required-tag">Requerido</span>
+
+                                <span class="required-tag">
+                                    Requerido
+                                </span>
+
                             </label>
 
                             <div class="input-wrapper">
-                                <span class="input-icon"><i class="bi bi-person-vcard"></i></span>
 
-                                <input id="Documento" name="Documento"
+                                <span class="input-icon">
+                                    <i class="bi bi-person-vcard"></i>
+                                </span>
+
+                                <input id="Documento"
+                                       name="Documento"
                                        class="form-control has-icon"
-                                       placeholder="Número de documento" />
+                                       placeholder="Número de documento"
+                                       required />
+
                             </div>
 
                         </div>
@@ -139,48 +217,79 @@
                         <div class="form-group">
 
                             <label for="Telefono" class="field-label">
+
                                 <span>Teléfono</span>
-                                <span class="required-tag">Requerido</span>
+
+                                <span class="required-tag">
+                                    Requerido
+                                </span>
+
                             </label>
 
                             <div class="input-wrapper">
-                                <span class="input-icon"><i class="bi bi-telephone"></i></span>
 
-                                <input id="Telefono" name="Telefono"
+                                <span class="input-icon">
+                                    <i class="bi bi-telephone"></i>
+                                </span>
+
+                                <input id="Telefono"
+                                       name="Telefono"
+                                       type="tel"
                                        class="form-control has-icon"
                                        placeholder="Número de teléfono"
-                                       autocomplete="tel" />
+                                       autocomplete="tel"
+                                       required />
+
                             </div>
 
                         </div>
 
                         <div class="form-group">
 
-                            <label for="FechaNacimiento" class="field-label">
+                            <label for="FechaNacimiento"
+                                   class="field-label">
+
                                 <span>Fecha de nacimiento</span>
-                                <span class="required-tag">Requerido</span>
+
+                                <span class="required-tag">
+                                    Requerido
+                                </span>
+
                             </label>
 
-                            <input id="FechaNacimiento" name="FechaNacimiento"
+                            <input id="FechaNacimiento"
+                                   name="FechaNacimiento"
                                    type="date"
-                                   class="form-control" />
+                                   class="form-control"
+                                   required />
 
                         </div>
 
                         <div class="form-group full">
 
                             <label for="Direccion" class="field-label">
+
                                 <span>Dirección</span>
-                                <span class="required-tag">Requerido</span>
+
+                                <span class="required-tag">
+                                    Requerido
+                                </span>
+
                             </label>
 
                             <div class="input-wrapper">
-                                <span class="input-icon"><i class="bi bi-geo-alt"></i></span>
 
-                                <input id="Direccion" name="Direccion"
+                                <span class="input-icon">
+                                    <i class="bi bi-geo-alt"></i>
+                                </span>
+
+                                <input id="Direccion"
+                                       name="Direccion"
                                        class="form-control has-icon"
                                        placeholder="Ingresa tu dirección"
-                                       autocomplete="street-address" />
+                                       autocomplete="street-address"
+                                       required />
+
                             </div>
 
                         </div>
@@ -189,12 +298,20 @@
 
                 </section>
 
+                <!-- DATOS DE LA CUENTA -->
+
                 <section class="section">
 
                     <div class="section-header">
+
                         <div class="section-number">2</div>
-                        <div class="section-name">Datos de la cuenta</div>
+
+                        <div class="section-name">
+                            Datos de la cuenta
+                        </div>
+
                         <div class="section-line"></div>
+
                     </div>
 
                     <div class="form-grid">
@@ -202,70 +319,111 @@
                         <div class="form-group full">
 
                             <label for="Correo" class="field-label">
+
                                 <span>Correo electrónico</span>
-                                <span class="required-tag">Requerido</span>
+
+                                <span class="required-tag">
+                                    Requerido
+                                </span>
+
                             </label>
 
                             <div class="input-wrapper">
-                                <span class="input-icon"><i class="bi bi-envelope"></i></span>
 
-                                <input id="Correo" name="Correo"
+                                <span class="input-icon">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
+
+                                <input id="Correo"
+                                       name="Correo"
                                        type="email"
                                        class="form-control has-icon"
                                        placeholder="ejemplo@correo.com"
-                                       autocomplete="email" />
+                                       autocomplete="email"
+                                       required />
+
                             </div>
 
                         </div>
 
                         <div class="form-group">
 
-                            <label for="Contrasena" class="field-label">
+                            <label for="Contrasena"
+                                   class="field-label">
+
                                 <span>Contraseña</span>
-                                <span class="required-tag">Requerido</span>
+
+                                <span class="required-tag">
+                                    Requerido
+                                </span>
+
                             </label>
 
                             <div class="input-wrapper">
-                                <span class="input-icon"><i class="bi bi-lock"></i></span>
 
-                                <input id="Contrasena" name="Contrasena"
+                                <span class="input-icon">
+                                    <i class="bi bi-lock"></i>
+                                </span>
+
+                                <input id="Contrasena"
+                                       name="Contrasena"
                                        type="password"
                                        class="form-control has-icon has-toggle"
                                        placeholder="Mínimo 8 caracteres"
-                                       autocomplete="new-password" />
+                                       autocomplete="new-password"
+                                       minlength="8"
+                                       required />
 
                                 <button type="button"
+                                        id="toggleContrasena"
                                         class="toggle-password"
-                                        aria-label="Mostrar u ocultar contraseña"
-                                        onclick="togglePassword('Contrasena', this)">
+                                        aria-label="Mostrar contraseña">
+
                                     <i class="bi bi-eye"></i>
+
                                 </button>
+
                             </div>
 
                         </div>
 
                         <div class="form-group">
 
-                            <label for="ConfirmarContrasena" class="field-label">
+                            <label for="ConfirmarContrasena"
+                                   class="field-label">
+
                                 <span>Confirmar contraseña</span>
-                                <span class="required-tag">Requerido</span>
+
+                                <span class="required-tag">
+                                    Requerido
+                                </span>
+
                             </label>
 
                             <div class="input-wrapper">
-                                <span class="input-icon"><i class="bi bi-lock"></i></span>
 
-                                <input id="ConfirmarContrasena" name="ConfirmarContrasena"
+                                <span class="input-icon">
+                                    <i class="bi bi-lock"></i>
+                                </span>
+
+                                <input id="ConfirmarContrasena"
+                                       name="ConfirmarContrasena"
                                        type="password"
                                        class="form-control has-icon has-toggle"
                                        placeholder="Repite tu contraseña"
-                                       autocomplete="new-password" />
+                                       autocomplete="new-password"
+                                       minlength="8"
+                                       required />
 
                                 <button type="button"
+                                        id="toggleConfirmarContrasena"
                                         class="toggle-password"
-                                        aria-label="Mostrar u ocultar contraseña"
-                                        onclick="togglePassword('ConfirmarContrasena', this)">
+                                        aria-label="Mostrar contraseña">
+
                                     <i class="bi bi-eye"></i>
+
                                 </button>
+
                             </div>
 
                         </div>
@@ -275,8 +433,11 @@
                             <span class="info-icon">i</span>
 
                             <span>
-                                Tu cuenta será creada como usuario. El administrador
-                                del sistema gestiona los permisos.
+
+                                Tu cuenta será creada como usuario.
+                                El administrador del sistema
+                                gestiona los permisos.
+
                             </span>
 
                         </div>
@@ -285,59 +446,86 @@
 
                 </section>
 
+                <!-- FOTO DE PERFIL -->
+
                 <section class="section">
 
                     <div class="section-header">
+
                         <div class="section-number">3</div>
-                        <div class="section-name">Foto de perfil</div>
+
+                        <div class="section-name">
+                            Foto de perfil
+                        </div>
+
                         <div class="section-line"></div>
+
                     </div>
 
                     <div class="form-group">
 
                         <label class="field-label">
+
                             <span>Foto de perfil</span>
-                            <span class="required-tag optional">Opcional</span>
+
+                            <span class="required-tag optional">
+                                Opcional
+                            </span>
+
                         </label>
 
                         <div class="file-drop" id="fotoDropZone">
 
-                            <input id="FotoPerfil" name="FotoPerfil"
+                            <input id="FotoPerfil"
+                                   name="FotoPerfil"
                                    type="file"
                                    class="file-input-hidden"
-                                   accept=".jpg,.jpeg,.png,.webp"
-                                   onchange="handleFotoChange(this)" />
+                                   accept=".jpg,.jpeg,.png,.webp" />
 
                             <label for="FotoPerfil"
                                    class="file-drop-label"
                                    id="fotoDropLabel">
 
-                                <span class="file-drop-icon"><i class="bi bi-image"></i></span>
+                                <span class="file-drop-icon">
+                                    <i class="bi bi-image"></i>
+                                </span>
 
                                 <span class="file-drop-text">
+
                                     <strong>Haz clic para subir</strong>
+
                                     o arrastra tu foto aquí
+
                                 </span>
 
                                 <span class="file-drop-hint">
-                                    JPG, JPEG, PNG o WEBP · Máximo 5 MB
+
+                                    JPG, JPEG, PNG o WEBP · Máximo 5 MB.
+                                    Vista previa únicamente por ahora.
+
                                 </span>
 
                             </label>
 
-                            <div class="file-drop-preview" id="fotoPreview">
+                            <div class="file-drop-preview"
+                                 id="fotoPreview">
 
-                                <img id="fotoPreviewImg" src="" alt="Vista previa" />
+                                <img id="fotoPreviewImg"
+                                     alt="Vista previa" />
 
                                 <div class="file-drop-preview-info">
+
                                     <span id="fotoPreviewName"></span>
+
                                 </div>
 
                                 <button type="button"
+                                        id="quitarFoto"
                                         class="file-drop-remove"
-                                        aria-label="Quitar foto"
-                                        onclick="removeFoto()">
+                                        aria-label="Quitar foto">
+
                                     <i class="bi bi-x-lg"></i>
+
                                 </button>
 
                             </div>
@@ -348,22 +536,35 @@
 
                 </section>
 
+                <!-- BOTONES -->
+
                 <div class="actions">
 
-                    <button type="submit" class="btn btn-create">
+                    <button type="submit"
+                            class="btn btn-create">
 
                         <span class="btn-icon-left">
-                            <span class="btn-icon"><i class="bi bi-person-plus"></i></span>
+
+                            <span class="btn-icon">
+                                <i class="bi bi-person-plus"></i>
+                            </span>
+
                             Crear mi cuenta
+
                         </span>
 
-                        <span class="btn-arrow"><i class="bi bi-arrow-right"></i></span>
+                        <span class="btn-arrow">
+                            <i class="bi bi-arrow-right"></i>
+                        </span>
 
                     </button>
 
                     <a href="Login.html" class="btn btn-back">
 
-                        <span class="btn-icon"><i class="bi bi-arrow-left"></i></span>
+                        <span class="btn-icon">
+                            <i class="bi bi-arrow-left"></i>
+                        </span>
+
                         Volver al inicio
 
                     </a>
@@ -376,11 +577,18 @@
 
                 <div class="secure">
 
-                    <span class="secure-icon"><i class="bi bi-shield-check"></i></span>
+                    <span class="secure-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </span>
 
                     <div class="secure-text">
+
                         <strong>Acceso protegido</strong>
-                        <span>Tus datos permanecen seguros con INKORA</span>
+
+                        <span>
+                            Tus datos permanecen seguros con INKORA
+                        </span>
+
                     </div>
 
                 </div>
@@ -389,83 +597,11 @@
 
             </footer>
 
-            <script>
-                function togglePassword(fieldId, btn) {
-                    var input = document.getElementById(fieldId);
-                    var icon = btn.querySelector("i");
-                    if (!input) return;
-
-                    if (input.type === "password") {
-                        input.type = "text";
-                        icon.className = "bi bi-eye-slash";
-                    } else {
-                        input.type = "password";
-                        icon.className = "bi bi-eye";
-                    }
-                }
-
-                function handleFotoChange(input) {
-                    var dropLabel = document.getElementById("fotoDropLabel");
-                    var preview = document.getElementById("fotoPreview");
-                    var previewImg = document.getElementById("fotoPreviewImg");
-                    var previewName = document.getElementById("fotoPreviewName");
-
-                    if (input.files && input.files[0]) {
-                        var file = input.files[0];
-                        previewName.textContent = file.name;
-
-                        var reader = new FileReader();
-                        reader.onload = function (e) {
-                            previewImg.src = e.target.result;
-                        };
-                        reader.readAsDataURL(file);
-
-                        dropLabel.style.display = "none";
-                        preview.style.display = "flex";
-                    }
-                }
-
-                function removeFoto() {
-                    var input = document.getElementById("FotoPerfil");
-                    var dropLabel = document.getElementById("fotoDropLabel");
-                    var preview = document.getElementById("fotoPreview");
-
-                    if (input) input.value = "";
-                    dropLabel.style.display = "flex";
-                    preview.style.display = "none";
-                }
-
-                (function () {
-                    var dropZone = document.getElementById("fotoDropZone");
-                    var input = document.getElementById("FotoPerfil");
-                    if (!dropZone || !input) return;
-
-                    ["dragenter", "dragover"].forEach(function (evt) {
-                        dropZone.addEventListener(evt, function (e) {
-                            e.preventDefault();
-                            dropZone.classList.add("drag-active");
-                        });
-                    });
-
-                    ["dragleave", "drop"].forEach(function (evt) {
-                        dropZone.addEventListener(evt, function (e) {
-                            e.preventDefault();
-                            dropZone.classList.remove("drag-active");
-                        });
-                    });
-
-                    dropZone.addEventListener("drop", function (e) {
-                        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-                            input.files = e.dataTransfer.files;
-                            handleFotoChange(input);
-                        }
-                    });
-                })();
-            </script>
-
         </section>
 
     </main>
+
+    <script src="../../Controlador/Registro.js"></script>
 
 </body>
 
