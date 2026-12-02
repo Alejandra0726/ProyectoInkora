@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&display=swap');
+
+:root {
+    --azul-oscuro: #031d38;
+    --azul-claro: #12b8e6;
+    --fondo: #021326;
+    --blanco: #ffffff;
+    --gris: #a9beca;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--blanco);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ENCABEZADO */
+
+.privacy-header {
+    min-height: 95px;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--azul-oscuro);
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--blanco);
+}
+
+.brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.brand div {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand strong {
+    font-size: 25px;
+    letter-spacing: 4px;
+}
+
+.brand span {
+    color: var(--azul-claro);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.back-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--azul-claro);
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.back-link:hover {
+    color: white;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.privacy-container {
+    width: 90%;
+    max-width: 950px;
+    margin: 60px auto;
+}
+
+.privacy-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.privacy-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(18, 184, 230, .12);
+    border-radius: 20px;
+    color: var(--azul-claro);
+    font-size: 35px;
+}
+
+.privacy-title span {
+    color: var(--azul-claro);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.privacy-title h1 {
+    margin: 15px 0;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 500;
+}
+
+.privacy-title p {
+    color: var(--gris);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* TARJETA PRINCIPAL */
+
+.privacy-card {
+    padding: 45px;
+    background: #09243d;
+    border: 1px solid rgba(125, 211, 252, .20);
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .25);
+}
+
+.privacy-section {
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.privacy-section h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.privacy-section h2 i {
+    color: var(--azul-claro);
+    font-size: 23px;
+}
+
+.privacy-section p {
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.privacy-section ul {
+    margin-top: 15px;
+    padding-left: 25px;
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.privacy-section li::marker {
+    color: var(--azul-claro);
+}
+
+/* BOTÓN */
+
+.privacy-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 30px auto 0;
+    padding: 15px 25px;
+    background: var(--azul-claro);
+    color: var(--azul-oscuro);
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 14px;
+    text-align: center;
+    transition: .3s;
+}
+
+.privacy-button:hover {
+    background: #65d9f4;
+    transform: translateY(-2px);
+}
+
+/* PIE DE PÁGINA */
+
+.privacy-footer {
+    padding: 30px 20px;
+    text-align: center;
+    background: #011326;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+.privacy-footer p {
+    color: var(--gris);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.privacy-footer span {
+    color: var(--azul-claro);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 600px) {
+
+    .privacy-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .privacy-container {
+        margin: 35px auto;
+    }
+
+    .privacy-card {
+        padding: 25px;
+    }
+
+    .privacy-section h2 {
+        font-size: 17px;
+    }
+
+    .privacy-button {
+        width: 100%;
+    }
+
+}
