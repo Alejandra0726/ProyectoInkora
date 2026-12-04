@@ -37,7 +37,7 @@
 
             <!-- PERFIL ADMIN -->
 
-            <a href="#" class="admin-mini-profile">
+            <a href="Perfil.html" class="admin-mini-profile">
 
                 <div class="mini-avatar">
 
@@ -69,7 +69,7 @@
             <nav class="admin-menu">
 
 
-                <a href="#" class="admin-menu-item active">
+                <a href="Index.html" class="admin-menu-item active">
 
                     <i class="bi bi-grid-1x2-fill"></i>
 
@@ -80,7 +80,7 @@
                 </a>
 
 
-                <a href="#" class="admin-menu-item">
+                <a href="Inventario.html" class="admin-menu-item">
 
                     <i class="bi bi-clipboard2-data-fill"></i>
 
@@ -91,7 +91,7 @@
                 </a>
 
 
-                <a href="#" class="admin-menu-item">
+                <a href="../Productos/Index.html" class="admin-menu-item">
 
                     <i class="bi bi-box-seam-fill"></i>
 
@@ -102,7 +102,7 @@
                 </a>
 
 
-                <a href="#" class="admin-menu-item">
+                <a href="Proveedores.html" class="admin-menu-item">
 
                     <i class="bi bi-truck-front-fill"></i>
 
@@ -113,7 +113,7 @@
                 </a>
 
 
-                <a href="#" class="admin-menu-item">
+                <a href="Vendedores.html" class="admin-menu-item">
 
                     <i class="bi bi-person-badge-fill"></i>
 
@@ -124,7 +124,7 @@
                 </a>
 
 
-                <a href="#" class="admin-menu-item">
+                <a href="Ventas.html" class="admin-menu-item">
 
                     <i class="bi bi-bar-chart-fill"></i>
 
@@ -135,7 +135,7 @@
                 </a>
 
 
-                <a href="#" class="admin-menu-item">
+                <a href="Usuarios.html" class="admin-menu-item">
 
                     <i class="bi bi-people-fill"></i>
 
@@ -146,7 +146,7 @@
                 </a>
 
 
-                <a href="#" class="admin-menu-item">
+                <a href="Solicitudes.html" class="admin-menu-item">
 
                     <i class="bi bi-arrow-repeat"></i>
 
@@ -157,7 +157,7 @@
                 </a>
 
 
-                <a href="#" class="admin-menu-item">
+                <a href="CrearUsuario.html" class="admin-menu-item">
 
                     <i class="bi bi-person-plus-fill"></i>
 
@@ -743,54 +743,7 @@
     </div>
 
 
-    <script>
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            function () {
-
-                const search =
-                    document.getElementById("adminSearch");
-
-                if (!search)
-                    return;
-
-
-                search.addEventListener(
-                    "input",
-                    function () {
-
-                        const value =
-                            this.value
-                                .toLowerCase()
-                                .trim();
-
-
-                        document
-                            .querySelectorAll(
-                                ".searchable-item")
-                            .forEach(function (element) {
-
-                                const text =
-                                    element.textContent
-                                        .toLowerCase();
-
-
-                                element.style.display =
-                                    !value ||
-                                        text.includes(value)
-                                        ? ""
-                                        : "none";
-
-                            });
-
-                    });
-
-            });
-
-    </script>
-
-
+    <script src="../../Controlador/DashboardAdmin.js"></script>
 </body>
 
 </html>

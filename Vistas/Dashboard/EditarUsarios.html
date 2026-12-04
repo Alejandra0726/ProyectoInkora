@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Editar usuario | INKORA</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../Assets/css/vistas-admin-proveedor.css">
+
+</head>
+
+<body>
+
+    <div class="panel-layout">
+
+        <aside class="panel-sidebar" id="menuAdministrador"></aside>
+
+        <main class="panel-main">
+
+            <header class="panel-topbar">
+                <strong>Administración de usuarios</strong>
+                <span>Administrador</span>
+            </header>
+
+            <div class="panel-content">
+
+                <div class="panel-heading">
+                    <span>GESTIÓN INKORA</span>
+                    <h1>Editar usuario</h1>
+                    <p>Actualiza la información y el rol de la cuenta.</p>
+                </div>
+
+                <section class="panel-card">
+
+                    <h2>
+                        <i class="bi bi-person-gear"></i>
+                        Datos de la cuenta
+                    </h2>
+
+                    <form id="FormEditarUsuario">
+
+                        <input type="hidden" id="id_usuario" value="4">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="nombre">Nombre</label>
+                                <input type="text" id="nombre" value="Usuario de prueba">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="correo">Correo electrónico</label>
+                                <input type="email" id="correo" value="usuario@example.com">
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="id_rol">Rol asignado</label>
+
+                                <select id="id_rol">
+                                    <option value="1">Administrador</option>
+                                    <option value="2">Proveedor</option>
+                                    <option value="3">Vendedor</option>
+                                    <option value="4" selected>Usuario</option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="id_proveedor">Proveedor asociado</label>
+
+                                <select id="id_proveedor">
+                                    <option value="">Sin proveedor asociado</option>
+                                    <option>Kores</option>
+                                    <option>Faber Castell</option>
+                                    <option>OFFI-ESCO</option>
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="button" class="panel-btn" disabled>
+                                <i class="bi bi-check-circle"></i>
+                                Guardar cambios
+                            </button>
+
+                            <a href="Usuarios.html" class="panel-btn secondary">
+                                Cancelar
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <p class="demo-note">Información de ejemplo.</p>
+
+                <footer class="panel-footer">
+                    © 2026 INKORA
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="../../Controlador/VistasAdministrador.js"></script>
+
+</body>
+</html>
