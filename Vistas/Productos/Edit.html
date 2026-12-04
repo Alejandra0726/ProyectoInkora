@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Editar producto | INKORA</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/vistas-admin-proveedor.css">
+
+</head>
+
+<body>
+
+    <div class="panel-layout">
+
+        <aside class="panel-sidebar"
+               id="menuAdministrador">
+        </aside>
+
+        <main class="panel-main">
+
+            <header class="panel-topbar">
+
+                <strong>Gestión de productos</strong>
+
+                <span>Administrador</span>
+
+            </header>
+
+            <div class="panel-content">
+
+                <div class="panel-heading">
+
+                    <span>GESTIÓN INKORA</span>
+
+                    <h1>Editar producto</h1>
+
+                    <p>Actualiza la información del producto.</p>
+
+                </div>
+
+                <section class="panel-card">
+
+                    <img src="../../Assets/img/crayolas-inkora.png"
+                         class="producto-img"
+                         alt="Crayolas">
+
+                    <h2>Información del producto</h2>
+
+                    <form id="FormProducto">
+
+                        <input type="hidden"
+                               id="id_producto"
+                               value="1">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label>Nombre del producto</label>
+
+                                <input type="text"
+                                       id="nombre"
+                                       value="Crayolas">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>Categoría</label>
+
+                                <select id="id_categoria">
+
+                                    <option selected>Colores</option>
+                                    <option>Escolar</option>
+                                    <option>Oficina</option>
+                                    <option>Escritura</option>
+                                    <option>Pegamentos</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>Precio de venta</label>
+
+                                <input type="number"
+                                       id="precio_venta"
+                                       value="12000">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>Stock disponible</label>
+
+                                <input type="number"
+                                       id="stock"
+                                       value="18">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>Stock mínimo</label>
+
+                                <input type="number"
+                                       id="stock_minimo"
+                                       value="10">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>Proveedor</label>
+
+                                <select id="id_proveedor">
+
+                                    <option selected>Kores</option>
+                                    <option>Faber Castell</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group full">
+
+                                <label>URL de la imagen</label>
+
+                                <input type="text"
+                                       id="imagen_url"
+                                       value="crayolas-inkora.png">
+
+                            </div>
+
+                            <div class="form-group full">
+
+                                <label>Descripción</label>
+
+                                <textarea id="descripcion">Set de colores para actividades creativas.</textarea>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="button"
+                                    class="panel-btn"
+                                    disabled>
+
+                                <i class="bi bi-pencil-square"></i>
+
+                                Guardar cambios
+
+                            </button>
+
+                            <a href="Index.html"
+                               class="panel-btn secondary">
+
+                                Cancelar
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <footer class="panel-footer">
+                    © 2026 INKORA
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="../../Controlador/VistasAdministrador.js"></script>
+
+</body>
+
+</html>
