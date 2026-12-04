@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reportes | INKORA</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../Assets/css/vendedor.css">
+
+</head>
+
+<body>
+
+    <div class="cliente-layout">
+
+        <aside class="cliente-sidebar" id="menuVendedor"></aside>
+
+        <main class="cliente-main">
+
+            <header class="cliente-topbar">
+                <strong>Reportes de ventas</strong>
+                <span>Vendedor</span>
+            </header>
+
+            <div class="cliente-content">
+
+                <div class="cliente-heading">
+                    <span>INKORA · ESTADÍSTICAS</span>
+                    <h1>Reportes</h1>
+                    <p>Consulta el rendimiento de tus ventas.</p>
+                </div>
+
+                <section class="cliente-card">
+
+                    <h2>Seleccionar periodo</h2>
+
+                    <div class="cliente-form">
+
+                        <div class="campo">
+                            <label for="fechaInicio">Fecha inicial</label>
+                            <input type="date" id="fechaInicio">
+                        </div>
+
+                        <div class="campo">
+                            <label for="fechaFin">Fecha final</label>
+                            <input type="date" id="fechaFin">
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="cliente-btn full" disabled>
+                        <i class="bi bi-funnel"></i>
+                        Consultar reporte
+                    </button>
+
+                </section>
+
+                <div class="venta-grid">
+
+                    <article class="venta-indicador">
+                        <i class="bi bi-currency-dollar"></i>
+                        <p>Total vendido</p>
+                        <h2>$450.000</h2>
+                    </article>
+
+                    <article class="venta-indicador">
+                        <i class="bi bi-receipt"></i>
+                        <p>Cantidad de ventas</p>
+                        <h2>12</h2>
+                    </article>
+
+                    <article class="venta-indicador">
+                        <i class="bi bi-box-seam"></i>
+                        <p>Unidades vendidas</p>
+                        <h2>28</h2>
+                    </article>
+
+                </div>
+
+                <section class="cliente-card">
+
+                    <h2>Ventas por método de pago</h2>
+
+                    <div class="resumen-linea">
+                        <span><i class="bi bi-cash"></i> Efectivo</span>
+                        <strong>$300.000</strong>
+                    </div>
+
+                    <div class="resumen-linea">
+                        <span><i class="bi bi-bank"></i> Transferencia</span>
+                        <strong>$100.000</strong>
+                    </div>
+
+                    <div class="resumen-linea">
+                        <span><i class="bi bi-credit-card"></i> Tarjeta</span>
+                        <strong>$50.000</strong>
+                    </div>
+
+                    <div class="resumen-total">
+                        <span>Total</span>
+                        <strong>$450.000</strong>
+                    </div>
+
+                </section>
+
+                <section class="cliente-card">
+
+                    <h2>Productos más vendidos</h2>
+
+                    <div class="venta-tabla-contenedor">
+
+                        <table class="venta-tabla">
+
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Unidades vendidas</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Cuadernos escolares</td>
+                                    <td>12</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Crayolas</td>
+                                    <td>10</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Artículos de oficina</td>
+                                    <td>6</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <p class="demo-note">Reporte con cifras ilustrativas.</p>
+
+                <footer class="cliente-footer">
+                    © 2026 INKORA
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="../../Controlador/VistasVendedor.js"></script>
+
+</body>
+</html>
