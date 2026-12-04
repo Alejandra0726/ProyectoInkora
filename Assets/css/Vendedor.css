@@ -1,0 +1,271 @@
+@import url("compras.css");
+
+/* BANNER DEL VENDEDOR */
+
+.venta-banner {
+    padding: 35px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    background:
+        linear-gradient(90deg, #031d38, rgba(3, 29, 56, .75)),
+        url("../img/inkora-hero-premium.png") center/cover;
+}
+
+.venta-banner span {
+    color: #12b8e6;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.venta-banner h1 {
+    font-family: "Sora", sans-serif;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.venta-banner p {
+    color: #a9beca;
+    line-height: 1.7;
+}
+
+/* INDICADORES */
+
+.venta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.venta-indicador {
+    background: #09243d;
+    border: 1px solid rgba(125, 211, 252, .15);
+    border-radius: 15px;
+    padding: 24px;
+}
+
+.venta-indicador i {
+    color: #12b8e6;
+    font-size: 26px;
+}
+
+.venta-indicador p {
+    color: #a9beca;
+    font-size: 13px;
+}
+
+.venta-indicador h2 {
+    font-size: 25px;
+    margin-bottom: 0;
+}
+
+/* TABLAS */
+
+.venta-tabla-contenedor {
+    overflow-x: auto;
+}
+
+.venta-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.venta-tabla th {
+    text-align: left;
+    padding: 16px 12px;
+    color: #12b8e6;
+    font-size: 11px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(125, 211, 252, .18);
+}
+
+.venta-tabla td {
+    padding: 16px 12px;
+    border-bottom: 1px solid rgba(125, 211, 252, .12);
+}
+
+.venta-tabla tr:hover {
+    background: rgba(125, 211, 252, .04);
+}
+
+.venta-imagen {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+/* FILTROS */
+
+.venta-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.venta-filtros input,
+.venta-filtros select,
+.cliente-form select,
+.venta-select {
+    padding: 13px;
+    background: #031d38;
+    color: #ffffff;
+    border: 1px solid rgba(125, 211, 252, .20);
+    border-radius: 8px;
+    font-family: inherit;
+    outline: none;
+}
+
+.venta-filtros input {
+    flex: 1;
+    min-width: 160px;
+}
+
+.venta-select {
+    width: 100%;
+}
+
+.venta-filtros input:focus,
+.venta-filtros select:focus,
+.venta-select:focus {
+    border-color: #12b8e6;
+}
+
+/* ESTADOS DE STOCK */
+
+.stock-estado {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.disponible {
+    color: #4ade80;
+    background: rgba(74, 222, 128, .12);
+}
+
+.bajo {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, .12);
+}
+
+.agotado {
+    color: #f87171;
+    background: rgba(248, 113, 113, .12);
+}
+
+/* ESTADISTICAS */
+
+.barra-stock {
+    height: 9px;
+    background: #17344b;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.barra-stock span {
+    display: block;
+    height: 100%;
+    border-radius: 10px;
+}
+
+.barra-disponible {
+    width: 75%;
+    background: #4ade80;
+}
+
+.barra-bajo {
+    width: 20%;
+    background: #fbbf24;
+}
+
+.barra-agotado {
+    width: 5%;
+    background: #f87171;
+}
+
+/* FACTURA */
+
+.factura {
+    background: #ffffff;
+    color: #172b3b;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.factura-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 2px solid #12b8e6;
+    padding-bottom: 20px;
+}
+
+.factura-encabezado img {
+    width: 120px;
+}
+
+.factura p {
+    font-size: 13px;
+}
+
+.factura .venta-tabla td {
+    border-bottom-color: #dddddd;
+}
+
+.factura .venta-tabla th {
+    color: #031d38;
+    border-bottom-color: #dddddd;
+}
+
+.factura-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    margin-top: 25px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .venta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .venta-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .venta-banner {
+        padding: 22px;
+    }
+
+    .venta-banner h1 {
+        font-size: 25px;
+    }
+
+    .factura {
+        padding: 15px;
+    }
+
+    .factura-encabezado {
+        flex-wrap: wrap;
+    }
+
+}

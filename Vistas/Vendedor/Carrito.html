@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Carrito de ventas | INKORA</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../Assets/css/vendedor.css">
+
+</head>
+
+<body>
+
+    <div class="cliente-layout">
+
+        <aside class="cliente-sidebar" id="menuVendedor"></aside>
+
+        <main class="cliente-main">
+
+            <header class="cliente-topbar">
+                <strong>Carrito de ventas</strong>
+                <span>Vendedor</span>
+            </header>
+
+            <div class="cliente-content">
+
+                <div class="cliente-heading">
+                    <span>INKORA · PUNTO DE VENTA</span>
+                    <h1>Registrar venta</h1>
+                    <p>Selecciona el cliente y revisa los productos de la venta.</p>
+                </div>
+
+                <section class="cliente-card">
+
+                    <h2>
+                        <i class="bi bi-person-circle"></i>
+                        Seleccionar cliente
+                    </h2>
+
+                    <select id="id_cliente" class="venta-select" aria-label="Seleccionar cliente">
+                        <option value="">Selecciona un cliente</option>
+                        <option value="1">Cliente de prueba 01</option>
+                        <option value="2">Cliente de prueba 02</option>
+                        <option value="3">Cliente de prueba 03</option>
+                    </select>
+
+                </section>
+
+                <div class="carrito-layout">
+
+                    <section class="cliente-card">
+
+                        <h2>Productos de la venta</h2>
+
+                        <article class="carrito-producto">
+
+                            <img src="../../Assets/img/crayolas-inkora.png" alt="Crayolas">
+
+                            <div class="carrito-info">
+                                <h3>Crayolas</h3>
+                                <p>$12.000</p>
+                            </div>
+
+                            <div class="cantidad">
+                                <button type="button" disabled>-</button>
+                                <span>1</span>
+                                <button type="button" disabled>+</button>
+                            </div>
+
+                            <button type="button" class="eliminar" aria-label="Eliminar crayolas" disabled>
+                                <i class="bi bi-trash"></i>
+                            </button>
+
+                        </article>
+
+                        <article class="carrito-producto">
+
+                            <img src="../../Assets/img/categoria-escolar.webp" alt="Cuadernos">
+
+                            <div class="carrito-info">
+                                <h3>Cuadernos escolares</h3>
+                                <p>$8.500</p>
+                            </div>
+
+                            <div class="cantidad">
+                                <button type="button" disabled>-</button>
+                                <span>2</span>
+                                <button type="button" disabled>+</button>
+                            </div>
+
+                            <button type="button" class="eliminar" aria-label="Eliminar cuadernos" disabled>
+                                <i class="bi bi-trash"></i>
+                            </button>
+
+                        </article>
+
+                        <a href="Catalogo.html" class="cliente-btn secondary full">
+                            <i class="bi bi-plus-circle"></i>
+                            Agregar más productos
+                        </a>
+
+                    </section>
+
+                    <section class="cliente-card">
+
+                        <h2>Resumen de venta</h2>
+
+                        <div class="resumen-linea">
+                            <span>Unidades</span>
+                            <strong>3</strong>
+                        </div>
+
+                        <div class="resumen-linea">
+                            <span>Subtotal</span>
+                            <strong>$29.000</strong>
+                        </div>
+
+                        <div class="resumen-total">
+                            <span>Total</span>
+                            <strong>$29.000</strong>
+                        </div>
+
+                        <h3>Método de pago</h3>
+
+                        <label class="metodo-pago">
+                            <input type="radio" name="metodo" checked>
+                            <i class="bi bi-cash"></i>
+                            Efectivo
+                        </label>
+
+                        <label class="metodo-pago">
+                            <input type="radio" name="metodo">
+                            <i class="bi bi-bank"></i>
+                            Transferencia
+                        </label>
+
+                        <label class="metodo-pago">
+                            <input type="radio" name="metodo">
+                            <i class="bi bi-credit-card"></i>
+                            Tarjeta
+                        </label>
+
+                        <button type="button" class="cliente-btn full" disabled>
+                            <i class="bi bi-check-circle"></i>
+                            Procesar venta
+                        </button>
+
+                    </section>
+
+                </div>
+
+                <p class="demo-note">Carrito de demostración. No registra ventas ni pagos.</p>
+
+                <footer class="cliente-footer">
+                    © 2026 INKORA
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="../../Controlador/VistasVendedor.js"></script>
+
+</body>
+</html>

@@ -25,7 +25,7 @@
 
     <div class="dashboard">
 
-        <!-- MENU LATERAL -->
+        <!-- MENÚ LATERAL -->
 
         <aside class="sidebar">
 
@@ -35,14 +35,19 @@
                      alt="INKORA">
 
                 <div>
+
                     <strong>INKORA</strong>
+
                     <span>PAPELERÍA & CREATIVIDAD</span>
+
                 </div>
 
             </div>
 
             <div class="menu-title">
+
                 MENÚ PRINCIPAL
+
             </div>
 
             <nav class="sidebar-menu">
@@ -54,6 +59,13 @@
 
                 </a>
 
+                <a href="Dashboard.html#categorias">
+
+                    <i class="bi bi-box-seam"></i>
+                    Categorías
+
+                </a>
+
                 <a href="Catalogo.html" class="active">
 
                     <i class="bi bi-shop"></i>
@@ -61,34 +73,43 @@
 
                 </a>
 
-                <button type="button" disabled>
+                <a href="Carrito.html">
 
                     <i class="bi bi-cart3"></i>
                     Mi carrito
 
-                </button>
+                </a>
 
-                <a href="Dashboard.html#compras">
+                <a href="Historial.html">
 
                     <i class="bi bi-bag-check"></i>
                     Mis compras
 
                 </a>
 
+                <a href="Ofertas.html">
+
+                    <i class="bi bi-lightning-charge"></i>
+                    Ofertas
+
+                </a>
+
             </nav>
 
             <div class="menu-title">
+
                 MI CUENTA
+
             </div>
 
             <nav class="sidebar-menu">
 
-                <button type="button" disabled>
+                <a href="Perfil.html">
 
                     <i class="bi bi-person-circle"></i>
                     Mi perfil
 
-                </button>
+                </a>
 
                 <a href="../Home/Privacidad.html">
 
@@ -120,6 +141,8 @@
 
         <main class="main-content">
 
+            <!-- BARRA SUPERIOR -->
+
             <header class="topbar">
 
                 <div class="topbar-title">
@@ -130,19 +153,31 @@
 
                 </div>
 
-                <div class="user-profile">
+                <div class="topbar-actions">
 
-                    <div class="user-avatar">
+                    <a href="Carrito.html"
+                       class="icon-button"
+                       aria-label="Carrito">
 
-                        <i class="bi bi-person"></i>
+                        <i class="bi bi-cart3"></i>
 
-                    </div>
+                    </a>
 
-                    <div>
+                    <div class="user-profile">
 
-                        <strong>Cliente</strong>
+                        <div class="user-avatar">
 
-                        <span>Mi cuenta</span>
+                            <i class="bi bi-person"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Cliente</strong>
+
+                            <span>Mi cuenta</span>
+
+                        </div>
 
                     </div>
 
@@ -152,7 +187,7 @@
 
             <div class="content">
 
-                <!-- PRESENTACION -->
+                <!-- PRESENTACIÓN -->
 
                 <section class="catalogo-banner">
 
@@ -161,8 +196,10 @@
                     <h1>Productos para tus ideas</h1>
 
                     <p>
+
                         Explora nuestra variedad de artículos
                         escolares, de oficina y creatividad.
+
                     </p>
 
                 </section>
@@ -186,7 +223,9 @@
                             aria-label="Filtrar por categoría">
 
                         <option value="">
+
                             Todas las categorías
+
                         </option>
 
                     </select>
@@ -198,7 +237,9 @@
                 <div class="resultado-catalogo">
 
                     <p id="cantidadProductos">
+
                         Cargando productos...
+
                     </p>
 
                 </div>
@@ -212,17 +253,21 @@
 
                 <p id="mensajeProductos" role="status"></p>
 
-                <!-- PIE DE PAGINA -->
+                <!-- PIE DE PÁGINA -->
 
                 <footer class="dashboard-footer">
 
                     <p>
+
                         © 2026 INKORA.
                         Todos los derechos reservados.
+
                     </p>
 
                     <a href="../Home/Privacidad.html">
+
                         Política de privacidad
+
                     </a>
 
                 </footer>
