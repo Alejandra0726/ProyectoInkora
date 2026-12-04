@@ -1,0 +1,464 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #021326;
+    color: #ffffff;
+    font-family: "Inter", sans-serif;
+}
+
+.cliente-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.cliente-sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: #031d38;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(125, 211, 252, .15);
+}
+
+.cliente-logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.cliente-logo img {
+    width: 155px;
+    max-width: 100%;
+}
+
+.cliente-logo p {
+    font-size: 10px;
+    color: #a9beca;
+    letter-spacing: 2px;
+}
+
+.cliente-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.cliente-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    color: #a9beca;
+    font-size: 13px;
+    border-radius: 9px;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.cliente-menu a:hover,
+.cliente-menu a.active {
+    color: #12b8e6;
+    background: #123c57;
+}
+
+.cliente-menu i {
+    font-size: 17px;
+}
+
+.cliente-sidebar-footer {
+    margin-top: auto;
+    padding-top: 30px;
+    text-align: center;
+    font-size: 10px;
+    color: #a9beca;
+}
+
+/* CONTENIDO */
+
+.cliente-main {
+    width: 100%;
+    min-width: 0;
+}
+
+.cliente-topbar {
+    padding: 22px 30px;
+    background: #031d38;
+    border-bottom: 1px solid rgba(125, 211, 252, .15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cliente-topbar span {
+    color: #a9beca;
+    font-size: 12px;
+}
+
+.cliente-content {
+    padding: 30px;
+}
+
+.cliente-heading {
+    margin-bottom: 25px;
+}
+
+.cliente-heading span {
+    color: #12b8e6;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.cliente-heading h1 {
+    font-family: "Sora", sans-serif;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.cliente-heading p {
+    font-size: 14px;
+    color: #a9beca;
+}
+
+.cliente-card {
+    background: #09243d;
+    border: 1px solid rgba(125, 211, 252, .15);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.cliente-card h2 {
+    font-size: 19px;
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+/* CARRITO */
+
+.carrito-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+.carrito-producto {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(125, 211, 252, .15);
+}
+
+.carrito-producto img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    padding: 8px;
+    background: white;
+    border-radius: 9px;
+}
+
+.carrito-info {
+    flex: 1;
+}
+
+.carrito-info h3 {
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.carrito-info p {
+    font-size: 13px;
+    color: #12b8e6;
+}
+
+.cantidad {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cantidad button,
+.eliminar {
+    border: 1px solid rgba(125, 211, 252, .2);
+    background: transparent;
+    color: #ffffff;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.eliminar {
+    color: #f87171;
+}
+
+.resumen-linea {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    font-size: 13px;
+}
+
+.resumen-total {
+    border-top: 1px solid rgba(125, 211, 252, .2);
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 20px;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.resumen-total strong {
+    color: #12b8e6;
+}
+
+.metodo-pago {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+.metodo-pago input {
+    accent-color: #12b8e6;
+}
+
+/* BOTONES */
+
+.cliente-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #12b8e6;
+    color: #031d38;
+    font-weight: 800;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cliente-btn.secondary {
+    background: transparent;
+    border: 1px solid rgba(125, 211, 252, .2);
+    color: #12b8e6;
+}
+
+.cliente-btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.cliente-btn.full {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* HISTORIAL */
+
+.compra-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(125, 211, 252, .15);
+}
+
+.compra-header h2 {
+    margin: 0 0 8px;
+}
+
+.compra-header p {
+    color: #a9beca;
+    font-size: 12px;
+}
+
+.compra-estado {
+    background: rgba(34, 197, 94, .12);
+    color: #4ade80;
+    border-radius: 20px;
+    font-size: 11px;
+    padding: 8px 15px;
+}
+
+/* FORMULARIOS */
+
+.cliente-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.campo label {
+    color: #a9beca;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.campo input {
+    border: 1px solid rgba(125, 211, 252, .20);
+    padding: 13px;
+    color: #ffffff;
+    background: #031d38;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+}
+
+.campo input:focus {
+    border-color: #12b8e6;
+}
+
+.perfil-avatar {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #123c57;
+    font-size: 45px;
+    color: #12b8e6;
+    margin-bottom: 20px;
+}
+
+/* OFERTAS */
+
+.ofertas-banner {
+    min-height: 220px;
+    background:
+        linear-gradient(90deg, #031d38, rgba(3, 29, 56, .55)),
+        url("../img/inkora-hero-premium.png") center/cover;
+    border-radius: 15px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.ofertas-banner span {
+    color: #12b8e6;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.ofertas-banner h1 {
+    font-size: 36px;
+    font-family: "Sora", sans-serif;
+}
+
+.ofertas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.oferta-card {
+    background: #09243d;
+    border: 1px solid rgba(125, 211, 252, .15);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.oferta-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.oferta-info {
+    padding: 20px;
+}
+
+.oferta-info h3 {
+    font-size: 18px;
+}
+
+.precio-anterior {
+    color: #a9beca;
+    text-decoration: line-through;
+    font-size: 13px;
+}
+
+.precio-oferta {
+    font-size: 25px;
+    color: #12b8e6;
+    font-weight: 800;
+}
+
+.descuento {
+    background: #12b8e6;
+    color: #031d38;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 20px;
+}
+
+.cliente-footer {
+    text-align: center;
+    color: #a9beca;
+    font-size: 11px;
+    padding: 25px;
+}
+
+.demo-note {
+    font-size: 11px;
+    color: #a9beca;
+}
+
+@media (max-width: 1000px) {
+
+    .carrito-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .ofertas-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+
+    .cliente-layout {
+        flex-direction: column;
+    }
+
+    .cliente-sidebar {
+        width: 100%;
+    }
+
+    .cliente-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .cliente-content {
+        padding: 18px;
+    }
+
+    .cliente-form,
+    .ofertas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .carrito-producto {
+        flex-wrap: wrap;
+    }
+}

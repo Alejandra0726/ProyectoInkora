@@ -276,12 +276,10 @@ input:disabled {
     overflow: hidden;
 
     background:
-        linear-gradient(
-            90deg,
+        linear-gradient(90deg,
             rgba(3, 29, 56, .98),
             rgba(3, 29, 56, .80),
-            rgba(3, 29, 56, .25)
-        ),
+            rgba(3, 29, 56, .25)),
         url('../img/inkora-hero-premium.png');
 
     background-size: cover;
@@ -626,6 +624,24 @@ input:disabled {
 
     .dashboard-footer {
         flex-direction: column;
+    }
+
+    /* ENLACES DE NAVEGACIÓN */
+
+    a.icon-button,
+    a.text-link,
+    a.category-button {
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    a.icon-button:hover,
+    a.text-link:hover,
+    a.category-button:hover {
+        color: #12b8e6;
     }
 
 }

@@ -1,0 +1,214 @@
+/* ENCABEZADO */
+
+.public-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px 5%;
+    background: #031d38;
+    border-bottom: 1px solid rgba(125, 211, 252, .15);
+}
+
+.public-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.public-brand img {
+    width: 65px;
+}
+
+.public-brand strong {
+    display: block;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.public-brand span {
+    color: #12b8e6;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.public-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.public-menu a {
+    color: #a9beca;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.public-menu a:hover,
+.public-menu a.active {
+    color: #12b8e6;
+}
+
+.public-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* CONTENIDO */
+
+.public-content {
+    max-width: 1450px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+/* BANNER */
+
+.public-hero {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    padding: 50px;
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(2, 19, 38, .98),
+            rgba(2, 19, 38, .35)
+        ),
+        url("../img/inkora-hero-premium.png") center/cover;
+
+    border: 1px solid rgba(125, 211, 252, .15);
+}
+
+.public-hero > div {
+    max-width: 550px;
+}
+
+.public-hero span {
+    font-size: 11px;
+    color: #12b8e6;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.public-hero h1 {
+    font-family: "Sora", sans-serif;
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.public-hero p {
+    color: #dceaf3;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* CATEGORIAS */
+
+.public-categorias {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.public-categorias article {
+    position: relative;
+    height: 210px;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 1px solid rgba(125, 211, 252, .15);
+}
+
+.public-categorias img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.public-categorias article:hover img {
+    transform: scale(1.05);
+}
+
+.public-categorias h3 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    margin: 0;
+    background: linear-gradient(transparent, #021326);
+    color: white;
+}
+
+/* PRODUCTOS */
+
+#productos {
+    scroll-margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+/* PIE DE PAGINA */
+
+.public-footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: #031d38;
+    border-top: 1px solid rgba(125, 211, 252, .15);
+}
+
+.public-footer img {
+    width: 125px;
+}
+
+.public-footer p {
+    color: #a9beca;
+    font-size: 12px;
+}
+
+.public-footer a {
+    color: #12b8e6;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .public-header {
+        flex-direction: column;
+    }
+
+    .public-categorias {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .public-hero {
+        padding: 25px;
+        min-height: 350px;
+    }
+
+    .public-categorias {
+        grid-template-columns: 1fr;
+    }
+
+    .public-actions {
+        justify-content: center;
+    }
+
+}
