@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi perfil | INKORA</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../Assets/css/vistas-admin-proveedor.css">
+
+</head>
+
+<body>
+
+    <div class="panel-layout">
+
+        <aside class="panel-sidebar" id="menuAdministrador"></aside>
+
+        <main class="panel-main">
+
+            <header class="panel-topbar">
+                <strong>Mi cuenta</strong>
+                <span>Administrador</span>
+            </header>
+
+            <div class="panel-content">
+
+                <div class="panel-heading">
+                    <span>MI CUENTA INKORA</span>
+                    <h1>Mi perfil</h1>
+                    <p>Administra tu información y seguridad.</p>
+                </div>
+
+                <section class="panel-card">
+
+                    <div class="perfil-admin">
+
+                        <i class="bi bi-person-circle"></i>
+
+                        <div>
+                            <h2>Administrador</h2>
+                            <span class="estado verde">Cuenta administrativa</span>
+                        </div>
+
+                    </div>
+
+                    <form id="FormPerfilAdmin">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="nombre">Nombre</label>
+                                <input type="text" id="nombre" value="Administrador de prueba">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="correo">Correo electrónico</label>
+                                <input type="email" id="correo" value="admin@example.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Rol</label>
+                                <input value="Administrador" readonly>
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="button" class="panel-btn" disabled>
+                                <i class="bi bi-check-circle"></i>
+                                Guardar cambios
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <section class="panel-card">
+
+                    <h2>
+                        <i class="bi bi-shield-lock"></i>
+                        Cambiar contraseña
+                    </h2>
+
+                    <form id="FormCambiarContrasena">
+
+                        <div class="form-grid">
+
+                            <div class="form-group full">
+                                <label for="contrasenaActual">Contraseña actual</label>
+                                <input type="password" id="contrasenaActual" autocomplete="current-password">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="nuevaContrasena">Nueva contraseña</label>
+                                <input type="password" id="nuevaContrasena" autocomplete="new-password">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmarContrasena">Confirmar contraseña</label>
+                                <input type="password" id="confirmarContrasena" autocomplete="new-password">
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="button" class="panel-btn" disabled>
+                                Actualizar contraseña
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <p class="demo-note">Vista ilustrativa. No ingreses contraseñas reales todavía.</p>
+
+                <footer class="panel-footer">
+                    © 2026 INKORA
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="../../Controlador/VistasAdministrador.js"></script>
+
+</body>
+</html>
