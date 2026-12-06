@@ -111,4 +111,92 @@ class Usuario {
 
         return $consulta->fetchAll();
     }
+    public function verificarContrasena($contrasena, $hash){
+
+    // Verificar contraseñas generadas en PHP
+    if(password_verify($contrasena, $hash)){
+        return true;
+    }
+
+    // Interpretar el hash generado en ASP.NET
+    $datos = base64_decode($hash, true);
+
+    if($datos === false || strlen($datos) < 45){
+        return false;
+    }
+
+    // Verificar que sea ASP.NET Identity V3
+    if(ord($datos[0]) !== 1){
+        return false;
+    }
+
+    $prf = unpack("N", substr($datos, 1, 4))[1];
+
+    $iteraciones = unpack("N", substr($datos, 5, 4))[1];
+
+    $longitudSalt = unpack("N", substr($datos, 9, 4))[1];
+
+    if($iteraciones < 1 ||
+       $iteraciones > 1000000 ||
+       $longitudSalt < 16 ||
+       $longitudSalt > strlen($datos) - 29){
+
+        return false;
+    }
+
+    $algoritmos = [
+        0 => "sha1",
+        1 => "sha256",
+        2 => "sha512"
+    ];
+
+    if(!isset($algoritmos[$prf])){
+        return false;
+    }
+
+    $salt = substr($datos, 13, $longitudSalt);
+
+    $claveOriginal = substr(
+        $datos,
+        13 + $longitudSalt
+    );
+
+    $claveCalculada = hash_pbkdf2(
+        $algoritmos[$prf],
+        $contrasena,
+        $salt,
+        $iteraciones,
+        strlen($claveOriginal),
+        true
+    );
+
+    return hash_equals(
+        $claveOriginal,
+        $claveCalculada
+    );
+}
+public function actualizarContrasena(
+    $idUsuario,
+    $contrasena,
+    $hashAnterior
+){
+
+    $nuevoHash = password_hash(
+        $contrasena,
+        PASSWORD_DEFAULT
+    );
+
+    $sql = "UPDATE Usuarios
+            SET contrasena_hash = :nuevoHash
+            WHERE id_usuario = :idUsuario
+            AND contrasena_hash = :hashAnterior";
+
+    $stmt = $this->conexion->prepare($sql);
+
+    return $stmt->execute([
+        ":nuevoHash" => $nuevoHash,
+        ":idUsuario" => $idUsuario,
+        ":hashAnterior" => $hashAnterior
+    ]);
+}
 }
