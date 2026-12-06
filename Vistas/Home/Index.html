@@ -4,68 +4,49 @@
 <head>
 
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>INKORA | Papelería y Creatividad</title>
 
     <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet"
-        href="../../Assets/css/inkora-home.css">
+          href="../../Assets/css/inkora-rediseño.css">
 
 </head>
 
 <body>
 
-    <!-- ENCABEZADO -->
+    <header class="nuevo-header">
 
-    <header class="site-header">
+        <div class="contenedor header-contenido">
 
-        <div class="header-inner">
+            <a href="Index.html" class="nueva-marca">
 
-            <a class="brand" href="Index.html">
+                <img src="../../Assets/img/logo-inkora.png" alt="INKORA">
 
-                <img src="../../Assets/img/logo-inkora.png"
-                    alt="INKORA">
-
-                <div class="brand-text">
-
-                    <strong>INKORA</strong>
-
-                    <span>PAPELERÍA & CREATIVIDAD</span>
-
-                </div>
+                <strong>INKORA</strong>
 
             </a>
 
-            <nav class="desktop-nav">
+            <nav class="nuevo-menu">
 
                 <a href="#inicio">Inicio</a>
-
-                <a href="Productos.html">Categorías</a>
-
+                <a href="#categorias">Categorías</a>
                 <a href="#ofertas">Ofertas</a>
-
                 <a href="#nosotros">Nosotros</a>
 
             </nav>
 
-            <div class="header-account">
+            <div class="header-acciones">
 
-                <a href="../Account/Login.html"
-                    class="account-login">
-
+                <a href="../Account/Login.html">
                     Iniciar sesión
-
                 </a>
 
-                <a href="../Account/Registro.html"
-                    class="account-register">
-
+                <a href="../Account/Registro.html" class="btn-azul">
                     Crear cuenta
-
                 </a>
 
             </div>
@@ -76,79 +57,345 @@
 
     <main>
 
-        <!-- PRESENTACIÓN PRINCIPAL -->
+        <!-- BANNER PRINCIPAL -->
 
-        <section class="hero" id="inicio">
+        <section class="nuevo-hero" id="inicio">
 
-            <div class="hero-background">
+            <div class="contenedor">
 
-                <img src="../../Assets/img/inkora-hero-premium.png"
-                    alt="Papelería INKORA">
-
-            </div>
-
-            <div class="hero-container">
-
-                <div class="hero-content">
-
-                    <div class="hero-tag">
-
-                        PAPELERÍA · CREATIVIDAD · INSPIRACIÓN
-
-                    </div>
+                <div class="nuevo-hero-texto">
 
                     <h1>
 
-                        Todo lo que
-                        <br>
-                        necesitas
-                        <em>para crear.</em>
+                        Todo para crear,
+                        estudiar y
+                        organizar.
 
                     </h1>
 
-                    <p class="hero-description">
+                    <p>
 
-                        Descubre productos para estudiar, trabajar,
-                        organizar tus ideas y convertir cada proyecto
-                        en algo especial.
+                        Útiles escolares, artículos de oficina y
+                        materiales creativos, reunidos en un solo lugar.
 
                     </p>
 
-                    <div class="hero-slogan">
+                    <div class="hero-acciones">
 
-                        CREA · IMPRIME · INSPIRA
+                        <a href="Productos.html" class="btn-blanco">
 
-                    </div>
+                            Ver productos
 
-                    <div class="hero-features">
+                        </a>
 
-                        <div class="hero-feature">
+                        <a href="#ofertas" class="btn-transparente">
 
-                            <strong>01</strong>
+                            Ver ofertas
 
-                            <span>Productos seleccionados</span>
-
-                        </div>
-
-                        <div class="hero-feature">
-
-                            <strong>02</strong>
-
-                            <span>Compra sencilla</span>
-
-                        </div>
-
-                        <div class="hero-feature">
-
-                            <strong>03</strong>
-
-                            <span>Pensado para tus ideas</span>
-
-                        </div>
+                        </a>
 
                     </div>
 
                 </div>
+
+            </div>
+
+        </section>
+
+        <!-- PRODUCTOS DESTACADOS -->
+
+        <section class="contenedor seccion">
+
+            <div class="seccion-titulo">
+
+                <h2>Destacados de la semana</h2>
+
+                <a href="Productos.html">
+                    Ver el catálogo completo
+                </a>
+
+            </div>
+
+            <div class="nueva-grid">
+
+                <article class="nuevo-producto">
+
+                    <div class="nueva-imagen-producto">
+
+                        <img src="../../Assets/img/categoria-escolar.webp"
+                             alt="Papelería escolar">
+
+                    </div>
+
+                    <div class="nuevo-producto-info">
+
+                        <h3>Cuadernos argollados</h3>
+
+                        <p>Escolar</p>
+
+                        <div class="nuevo-producto-precio">
+
+                            <strong>$12.900</strong>
+
+                            <a href="../Account/Login.html" class="btn-azul">
+                                Agregar
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <article class="nuevo-producto">
+
+                    <div class="nueva-imagen-producto">
+
+                        <span class="nueva-oferta">Oferta</span>
+
+                        <img src="../../Assets/img/categoria-escolar.webp"
+                             alt="Materiales para colorear">
+
+                    </div>
+
+                    <div class="nuevo-producto-info">
+
+                        <h3>Colores premium x24</h3>
+
+                        <p>Escolar</p>
+
+                        <div class="nuevo-producto-precio">
+
+                            <strong>$18.500</strong>
+
+                            <a href="../Account/Login.html" class="btn-azul">
+                                Agregar
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <article class="nuevo-producto">
+
+                    <div class="nueva-imagen-producto">
+
+                        <img src="../../Assets/img/categoria-oficina.webp"
+                             alt="Artículos de escritorio">
+
+                    </div>
+
+                    <div class="nuevo-producto-info">
+
+                        <h3>Organizador de escritorio</h3>
+
+                        <p>Oficina</p>
+
+                        <div class="nuevo-producto-precio">
+
+                            <strong>$24.000</strong>
+
+                            <a href="../Account/Login.html" class="btn-azul">
+                                Agregar
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <article class="nuevo-producto">
+
+                    <div class="nueva-imagen-producto">
+
+                        <img src="../../Assets/img/categoria-oficina.webp"
+                             alt="Papelería de oficina">
+
+                    </div>
+
+                    <div class="nuevo-producto-info">
+
+                        <h3>Notas adhesivas</h3>
+
+                        <p>Oficina</p>
+
+                        <div class="nuevo-producto-precio">
+
+                            <strong>$6.500</strong>
+
+                            <a href="../Account/Login.html" class="btn-azul">
+                                Agregar
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CATEGORIAS -->
+
+        <section class="contenedor seccion" id="categorias">
+
+            <div class="seccion-titulo">
+
+                <h2>Elige por categoría</h2>
+
+                <a href="Productos.html">
+                    Ver todo el catálogo
+                </a>
+
+            </div>
+
+            <div class="nuevas-categorias">
+
+                <article class="nueva-categoria escolar">
+
+                    <img src="../../Assets/img/categoria-escolar.webp"
+                         alt="Escolar">
+
+                    <div class="nueva-categoria-texto">
+
+                        <h3>Escolar</h3>
+
+                        <p>Cuadernos, colores y todo para el año.</p>
+
+                        <a href="Productos.html">Ver productos</a>
+
+                    </div>
+
+                </article>
+
+                <article class="nueva-categoria oficina">
+
+                    <img src="../../Assets/img/categoria-oficina.webp"
+                         alt="Oficina">
+
+                    <div class="nueva-categoria-texto">
+
+                        <h3>Oficina</h3>
+
+                        <p>Orden y papelería para trabajar.</p>
+
+                        <a href="Productos.html">Ver productos</a>
+
+                    </div>
+
+                </article>
+
+                <article class="nueva-categoria regalos">
+
+                    <img src="../../Assets/img/categoria-regalos.webp"
+                         alt="Regalos">
+
+                    <div class="nueva-categoria-texto">
+
+                        <h3>Regalos</h3>
+
+                        <p>Detalles para sorprender.</p>
+
+                        <a href="Productos.html">Ver productos</a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- PROYECTOS -->
+
+        <section class="contenedor seccion" id="nosotros">
+
+            <div class="proyectos-grid">
+
+                <div class="proyectos-texto">
+
+                    <h2>Hecho para tus proyectos</h2>
+
+                    <p>
+
+                        Desde la tarea de mañana hasta un detalle
+                        para alguien especial.
+
+                    </p>
+
+                    <ul>
+
+                        <li>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            Productos escolares, de oficina y de arte
+
+                        </li>
+
+                        <li>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            Búsqueda y filtros para encontrar rápido
+
+                        </li>
+
+                        <li>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            Carrito claro, con el total siempre visible
+
+                        </li>
+
+                    </ul>
+
+                    <a href="Productos.html" class="btn-azul">
+
+                        Empezar a comprar
+
+                    </a>
+
+                </div>
+
+                <img src="../../Assets/img/categoria-regalos.webp"
+                     class="proyectos-imagen"
+                     alt="Regalos y creatividad">
+
+            </div>
+
+        </section>
+
+        <!-- OFERTAS -->
+
+        <section class="contenedor seccion" id="ofertas">
+
+            <div class="ofertas-destacadas">
+
+                <div>
+
+                    <h2>Ofertas de la semana en papelería</h2>
+
+                    <p>
+
+                        Revisa los productos con precio especial
+                        antes de que se agoten.
+
+                    </p>
+
+                </div>
+
+                <a href="../Account/Login.html" class="btn-amarillo">
+
+                    Ir a ofertas
+
+                </a>
 
             </div>
 
@@ -156,238 +403,47 @@
 
         <!-- BENEFICIOS -->
 
-        <section class="benefits" id="nosotros">
+        <section class="contenedor seccion">
 
-            <div class="benefits-container">
+            <div class="beneficios-grid">
 
-                <div class="benefit">
+                <article>
 
-                    <i class="bi bi-lightbulb"></i>
-
-                    <div>
-
-                        <strong>Creatividad</strong>
-
-                        <span>Para tus ideas</span>
-
-                    </div>
-
-                </div>
-
-                <div class="benefit">
-
-                    <i class="bi bi-check2-circle"></i>
-
-                    <div>
-
-                        <strong>Calidad</strong>
-
-                        <span>Productos seleccionados</span>
-
-                    </div>
-
-                </div>
-
-                <div class="benefit">
-
-                    <i class="bi bi-cart-check"></i>
-
-                    <div>
-
-                        <strong>Compra sencilla</strong>
-
-                        <span>Proceso fácil y rápido</span>
-
-                    </div>
-
-                </div>
-
-                <div class="benefit">
-
-                    <i class="bi bi-headset"></i>
-
-                    <div>
-
-                        <strong>Atención</strong>
-
-                        <span>Estamos para ayudarte</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- OFERTAS DESTACADAS -->
-
-        <section class="offers" id="ofertas">
-
-            <div class="section-container">
-
-                <div class="section-title">
-
-                    <span>OFERTAS DESTACADAS</span>
-
-                    <h2>
-
-                        Productos para
-                        <em>inspirarte.</em>
-
-                    </h2>
+                    <strong>Todo en un lugar</strong>
 
                     <p>
 
-                        Descubre productos pensados para acompañar
-                        cada una de tus ideas.
+                        Escolar, oficina y arte sin recorrer varias tiendas.
 
                     </p>
 
-                </div>
+                </article>
 
-                <div class="offer-grid">
+                <article>
 
-                    <!-- PRODUCTOS ESCOLARES -->
+                    <strong>Compra con claridad</strong>
 
-                    <article class="offer-card">
+                    <p>
 
-                        <div class="offer-image">
+                        Precios visibles, filtros simples y un carrito fácil
+                        de revisar.
 
-                            <img src="../../Assets/img/categoria-escolar.webp"
-                                alt="Útiles escolares">
+                    </p>
 
-                            <span>DESTACADO</span>
+                </article>
 
-                        </div>
+                <article>
 
-                        <div class="offer-content">
+                    <strong>Pensado para crear</strong>
 
-                            <small>ESCOLAR</small>
+                    <p>
 
-                            <h3>Útiles escolares</h3>
+                        Materiales para proyectos, tareas e ideas
+                        de cualquier tamaño.
 
-                            <p>
+                    </p>
 
-                                Todo para estudiar,
-                                organizar y crear.
-
-                            </p>
-
-                            <a href="Productos.html">
-
-                                Ver productos
-
-                                <i class="bi bi-arrow-right"></i>
-
-                            </a>
-
-                        </div>
-
-                    </article>
-
-                    <!-- PRODUCTOS DE OFICINA -->
-
-                    <article class="offer-card">
-
-                        <div class="offer-image">
-
-                            <img src="../../Assets/img/categoria-oficina.webp"
-                                alt="Artículos de oficina">
-
-                            <span>DESTACADO</span>
-
-                        </div>
-
-                        <div class="offer-content">
-
-                            <small>OFICINA</small>
-
-                            <h3>Artículos de oficina</h3>
-
-                            <p>
-
-                                Organiza tu espacio
-                                y trabaja cómodamente.
-
-                            </p>
-
-                            <a href="Productos.html">
-
-                                Ver productos
-
-                                <i class="bi bi-arrow-right"></i>
-
-                            </a>
-
-                        </div>
-
-                    </article>
-
-                    <!-- REGALOS -->
-
-                    <article class="offer-card">
-
-                        <div class="offer-image">
-
-                            <img src="../../Assets/img/categoria-regalos.webp"
-                                alt="Regalos y creatividad">
-
-                            <span>NOVEDAD</span>
-
-                        </div>
-
-                        <div class="offer-content">
-
-                            <small>CREATIVIDAD</small>
-
-                            <h3>Regalos y detalles</h3>
-
-                            <p>
-
-                                Encuentra algo especial
-                                para cada ocasión.
-
-                            </p>
-
-                            <a href="Productos.html">
-
-                                Ver productos
-
-                                <i class="bi bi-arrow-right"></i>
-
-                            </a>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-                <div class="offers-cta">
-
-                    <div>
-
-                        <span>BENEFICIOS INKORA</span>
-
-                        <h3>
-
-                            Regístrate y descubre nuevas promociones.
-
-                        </h3>
-
-                    </div>
-
-                    <a href="../Account/Registro.html"
-                        class="account-register">
-
-                        Crear cuenta
-
-                        <i class="bi bi-arrow-right"></i>
-
-                    </a>
-
-                </div>
+                </article>
 
             </div>
 
@@ -395,71 +451,26 @@
 
     </main>
 
-    <!-- PIE DE PÁGINA -->
+    <footer class="nuevo-footer">
 
-    <footer class="site-footer">
+        <div class="contenedor footer-contenido">
 
-        <div class="footer-grid">
-
-            <div class="footer-brand">
+            <a href="Index.html" class="nueva-marca">
 
                 <img src="../../Assets/img/logo-inkora.png"
-                    alt="INKORA">
+                     alt="INKORA">
 
-                <p>
+                <strong>INKORA</strong>
 
-                    Papelería y soluciones para convertir
-                    tus ideas en proyectos reales.
+            </a>
 
-                </p>
+            <p>
 
-                <strong>CREA · IMPRIME · INSPIRA</strong>
+                Papelería y Creatividad ·
 
-            </div>
+                <a href="Privacidad.html">Privacidad</a>
 
-            <div class="footer-column">
-
-                <h4>Explora</h4>
-
-                <a href="#inicio">Inicio</a>
-
-                <a href="Productos.html">Categorías</a>
-
-                <a href="#ofertas">Ofertas</a>
-
-                <a href="#nosotros">Nosotros</a>
-
-            </div>
-
-            <div class="footer-column">
-
-                <h4>Tu cuenta</h4>
-
-                <a href="../Account/Login.html">
-
-                    Iniciar sesión
-
-                </a>
-
-                <a href="../Account/Registro.html">
-
-                    Crear cuenta
-
-                </a>
-
-                <a href="Privacidad.html">
-
-                    Política de privacidad
-
-                </a>
-
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-
-            © 2026 INKORA. Todos los derechos reservados.
+            </p>
 
         </div>
 
