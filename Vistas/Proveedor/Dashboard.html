@@ -4,747 +4,400 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
 
-    <title>Portal Kores | INKORA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Proveedor | INKORA</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet"
-          href="../../Assets/css/proveedor.css">
+          href="../../Assets/css/inkora-rediseño.css">
 
 </head>
 
-<body class="proveedor">
+<body class="panel-claro">
 
-    <div class="panel-layout">
+    <div class="nuevo-panel">
 
         <!-- MENU LATERAL -->
 
-        <aside class="panel-sidebar" id="menuProveedor"></aside>
+        <aside class="nuevo-sidebar">
 
-        <main class="panel-main">
+            <a href="Dashboard.html" class="nueva-marca">
 
-            <!-- BARRA SUPERIOR -->
+                <img src="../../Assets/img/logo-inkora.png"
+                     alt="INKORA">
 
-            <header class="panel-topbar">
+                <strong>INKORA</strong>
 
-                <div class="topbar-heading">
+            </a>
 
-                    <span class="topbar-line"></span>
+            <nav>
 
-                    <div>
-                        <strong>Panel del proveedor</strong>
-                        <small>Portal comercial INKORA</small>
-                    </div>
+                <a href="Dashboard.html" class="active">
+
+                    <i class="bi bi-grid"></i>
+
+                    Resumen
+
+                </a>
+
+                <a href="Productos.html">
+
+                    <i class="bi bi-box-seam"></i>
+
+                    Mis productos
+
+                </a>
+
+                <a href="StockBajo.html">
+
+                    <i class="bi bi-exclamation-triangle"></i>
+
+                    Stock bajo
+
+                </a>
+
+                <a href="Precios.html">
+
+                    <i class="bi bi-tags"></i>
+
+                    Precios
+
+                </a>
+
+                <a href="Solicitudes.html">
+
+                    <i class="bi bi-clipboard-check"></i>
+
+                    Solicitudes
+
+                </a>
+
+                <a href="NuevaSolicitud.html">
+
+                    <i class="bi bi-file-earmark-plus"></i>
+
+                    Nueva solicitud
+
+                </a>
+
+            </nav>
+
+            <div class="nuevo-sidebar-final">
+
+                Proveedor · Kores
+
+                <a href="../Account/Login.html">
+
+                    <i class="bi bi-box-arrow-right"></i>
+
+                    Volver al login
+
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO -->
+
+        <main class="nuevo-panel-main">
+
+            <header class="panel-encabezado">
+
+                <div>
+
+                    <h1>Panel del proveedor</h1>
+
+                    <p>Productos, precios y solicitudes en un vistazo.</p>
 
                 </div>
 
-                <div class="topbar-actions">
+                <a href="CrearProducto.html" class="btn-azul">
 
-                    <div class="proveedor-search">
+                    Nuevo producto
 
-                        <i class="bi bi-search"></i>
-
-                        <input type="search"
-                               placeholder="Buscar productos..."
-                               aria-label="Buscar productos"
-                               disabled>
-
-                    </div>
-
-                    <button type="button"
-                            class="notification-button"
-                            aria-label="Notificaciones"
-                            disabled>
-
-                        <i class="bi bi-bell"></i>
-
-                    </button>
-
-                    <div class="proveedor-profile">
-
-                        <div class="profile-avatar">K</div>
-
-                        <div>
-                            <strong>Kores</strong>
-                            <small>Proveedor</small>
-                        </div>
-
-                    </div>
-
-                </div>
+                </a>
 
             </header>
 
-            <div class="panel-content">
+            <!-- INDICADORES -->
 
-                <!-- BANNER PRINCIPAL -->
+            <section class="nuevos-indicadores">
 
-                <section class="kores-hero">
+                <article class="nuevo-indicador">
 
-                    <div class="hero-decoration"></div>
+                    <p>Productos activos</p>
 
-                    <div class="kores-hero-content">
+                    <strong>46</strong>
 
-                        <div class="hero-eyebrow">
+                    <small>3 sin movimiento</small>
 
-                            <span></span>
+                </article>
 
-                            INKORA × KORES
+                <article class="nuevo-indicador">
 
-                        </div>
+                    <p>Solicitudes abiertas</p>
 
-                        <h1>
-                            Bienvenido, <em>Kores.</em>
-                        </h1>
+                    <strong>7</strong>
 
-                        <p>
+                    <small class="alerta">2 urgentes</small>
 
-                            Gestiona tu catálogo, precios,
-                            existencias y solicitudes de reposición
-                            desde un solo lugar.
+                </article>
 
-                        </p>
+                <article class="nuevo-indicador">
 
-                        <a href="Productos.html"
-                           class="hero-button">
+                    <p>Entregas del mes</p>
 
-                            Explorar mi catálogo
+                    <strong>21</strong>
 
-                            <i class="bi bi-arrow-up-right"></i>
+                    <small>+4 frente al mes anterior</small>
 
-                        </a>
+                </article>
 
-                        <div class="hero-signature">
+                <article class="nuevo-indicador">
 
-                            LIBERA TUS IDEAS
+                    <p>Stock bajo</p>
 
-                        </div>
+                    <strong>5</strong>
+
+                    <small class="alerta">
+
+                        Revisa tus existencias
+
+                    </small>
+
+                </article>
+
+            </section>
+
+            <div class="nuevo-panel-grid">
+
+                <!-- SOLICITUDES -->
+
+                <section class="nueva-tarjeta">
+
+                    <div class="nueva-tarjeta-titulo">
+
+                        <h2>Solicitudes de INKORA</h2>
+
+                        <a href="Solicitudes.html">Ver todo</a>
 
                     </div>
 
-                    <div class="kores-hero-image">
+                    <div class="nueva-tabla-contenedor">
 
-                        <img src="../../Assets/img/banner-kores.webp"
-                             alt="Productos Kores">
+                        <table class="nueva-tabla">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Producto</th>
+
+                                    <th>Cantidad</th>
+
+                                    <th>Fecha</th>
+
+                                    <th>Estado</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>Grafitos HB</td>
+
+                                    <td>120</td>
+
+                                    <td>04 dic</td>
+
+                                    <td>
+
+                                        <span class="nuevo-estado amarillo">
+
+                                            Nueva
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>Kolores x24</td>
+
+                                    <td>60</td>
+
+                                    <td>03 dic</td>
+
+                                    <td>
+
+                                        <span class="nuevo-estado verde">
+
+                                            Aceptada
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>High Liner Pastel</td>
+
+                                    <td>200</td>
+
+                                    <td>02 dic</td>
+
+                                    <td>
+
+                                        <span class="nuevo-estado verde">
+
+                                            Enviada
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>Barra adhesiva</td>
+
+                                    <td>40</td>
+
+                                    <td>01 dic</td>
+
+                                    <td>
+
+                                        <span class="nuevo-estado rojo">
+
+                                            Rechazada
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
 
                     </div>
 
                 </section>
 
-                <!-- TITULO DE ESTADISTICAS -->
+                <!-- STOCK BAJO -->
 
-                <div class="dashboard-section-title">
+                <section class="nueva-tarjeta">
 
-                    <div>
+                    <div class="nueva-tarjeta-titulo">
 
-                        <span class="section-eyebrow">
-                            VISTA GENERAL
-                        </span>
-
-                        <h2>Tu actividad comercial</h2>
+                        <h2>Productos con stock bajo</h2>
 
                     </div>
 
-                    <span class="demo-label">
+                    <div class="stock-contenido">
 
-                        <i class="bi bi-info-circle"></i>
+                        <div class="stock-item">
 
-                        Datos ilustrativos
+                            <div class="stock-texto">
 
-                    </span>
+                                <span>Kolores x24</span>
 
-                </div>
+                                <span>12 uds.</span>
 
-                <!-- ESTADISTICAS -->
+                            </div>
 
-                <section class="kores-stats">
+                            <div class="stock-barra">
 
-                    <a href="Productos.html"
-                       class="kores-stat">
+                                <span class="stock-12 critico"></span>
 
-                        <div class="stat-icon red">
-                            <i class="bi bi-box-seam"></i>
-                        </div>
-
-                        <div class="stat-info">
-
-                            <p>Productos registrados</p>
-
-                            <strong>24</strong>
-
-                            <small>Catálogo disponible</small>
+                            </div>
 
                         </div>
 
-                        <i class="bi bi-arrow-up-right stat-arrow"></i>
+                        <div class="stock-item">
 
-                    </a>
+                            <div class="stock-texto">
 
-                    <a href="StockBajo.html"
-                       class="kores-stat">
+                                <span>Grafitos HB</span>
 
-                        <div class="stat-icon orange">
-                            <i class="bi bi-exclamation-triangle"></i>
-                        </div>
+                                <span>34 uds.</span>
 
-                        <div class="stat-info">
+                            </div>
 
-                            <p>Stock crítico</p>
+                            <div class="stock-barra">
 
-                            <strong>5</strong>
+                                <span class="stock-34"></span>
 
-                            <small class="text-orange">
-                                Requieren atención
-                            </small>
+                            </div>
 
                         </div>
 
-                        <i class="bi bi-arrow-up-right stat-arrow"></i>
+                        <div class="stock-item">
 
-                    </a>
+                            <div class="stock-texto">
 
-                    <a href="Solicitudes.html"
-                       class="kores-stat">
+                                <span>High Liner Pastel</span>
 
-                        <div class="stat-icon purple">
-                            <i class="bi bi-clipboard2-check"></i>
-                        </div>
+                                <span>8 uds.</span>
 
-                        <div class="stat-info">
+                            </div>
 
-                            <p>Solicitudes pendientes</p>
+                            <div class="stock-barra">
 
-                            <strong>2</strong>
+                                <span class="stock-8 critico"></span>
 
-                            <small>En revisión</small>
+                            </div>
 
                         </div>
 
-                        <i class="bi bi-arrow-up-right stat-arrow"></i>
+                        <div class="stock-item">
 
-                    </a>
+                            <div class="stock-texto">
 
-                    <a href="Solicitudes.html"
-                       class="kores-stat">
+                                <span>Barra adhesiva</span>
 
-                        <div class="stat-icon green">
-                            <i class="bi bi-check-circle"></i>
-                        </div>
+                                <span>95 uds.</span>
 
-                        <div class="stat-info">
+                            </div>
 
-                            <p>Solicitudes aprobadas</p>
+                            <div class="stock-barra">
 
-                            <strong>4</strong>
+                                <span class="stock-95"></span>
 
-                            <small class="text-green">
-                                Reposición autorizada
-                            </small>
+                            </div>
 
                         </div>
 
-                        <i class="bi bi-arrow-up-right stat-arrow"></i>
-
-                    </a>
+                    </div>
 
                 </section>
-
-                <!-- CONTENIDO COMERCIAL -->
-
-                <div class="kores-dashboard-grid">
-
-                    <!-- CATALOGO -->
-
-                    <section class="premium-card">
-
-                        <div class="premium-card-header">
-
-                            <div>
-
-                                <span class="section-eyebrow">
-                                    CATÁLOGO KORES
-                                </span>
-
-                                <h2>Productos destacados</h2>
-
-                                <p>
-                                    Descubre las líneas de nuestro catálogo.
-                                </p>
-
-                            </div>
-
-                            <a href="Productos.html"
-                               class="premium-link">
-
-                                Ver todos
-
-                                <i class="bi bi-arrow-right"></i>
-
-                            </a>
-
-                        </div>
-
-                        <div class="premium-product-grid">
-
-                            <!-- GRAFITOS -->
-
-                            <article class="premium-product">
-
-                                <div class="premium-product-image">
-
-                                    <span class="product-category">
-                                        ESCRITURA
-                                    </span>
-
-                                    <i class="bi bi-pencil image-placeholder"></i>
-
-                                    <img src="../../Assets/img/kores-lapices.webp"
-                                         alt="Grafitos Kores HB"
-                                         data-fallback="https://exitocol.vtexassets.com/arquivos/ids/34164801/lapiz-kores-hb-negro-x-12-unidades.jpg?v=639203332542670000">
-
-                                </div>
-
-                                <div class="premium-product-body">
-
-                                    <span class="product-brand">
-                                        KORES
-                                    </span>
-
-                                    <h3>Grafitos HB</h3>
-
-                                    <p>Caja de 12 unidades</p>
-
-                                    <strong class="premium-price">
-                                        $10.000
-                                    </strong>
-
-                                    <div class="product-bottom">
-
-                                        <span class="product-status available">
-
-                                            <i class="bi bi-check-circle-fill"></i>
-
-                                            13 unidades
-
-                                        </span>
-
-                                        <a href="Precios.html"
-                                           class="product-action"
-                                           aria-label="Consultar precio de lápices">
-
-                                            <i class="bi bi-arrow-up-right"></i>
-
-                                        </a>
-
-                                    </div>
-
-                                </div>
-
-                            </article>
-
-                            <!-- RESALTADORES -->
-
-                            <article class="premium-product">
-
-                                <div class="premium-product-image">
-
-                                    <span class="product-category pastel">
-                                        RESALTADORES
-                                    </span>
-
-                                    <i class="bi bi-highlighter image-placeholder"></i>
-
-                                    <img src="../../Assets/img/kores-resaltadores.webp"
-                                         alt="High Liner Pastel"
-                                         data-fallback="https://www.kores.com/co/wp-content/uploads/sites/23/fly-images/1881/Marking_Highliner-Plus_Pastel_Set-700x9999.png">
-
-                                </div>
-
-                                <div class="premium-product-body">
-
-                                    <span class="product-brand">
-                                        KORES
-                                    </span>
-
-                                    <h3>High Liner Pastel</h3>
-
-                                    <p>Set de 6 resaltadores</p>
-
-                                    <strong class="premium-price">
-                                        $16.500
-                                    </strong>
-
-                                    <div class="product-bottom">
-
-                                        <span class="product-status warning">
-
-                                            <i class="bi bi-exclamation-circle-fill"></i>
-
-                                            8 unidades
-
-                                        </span>
-
-                                        <a href="StockBajo.html"
-                                           class="product-action"
-                                           aria-label="Consultar stock de resaltadores">
-
-                                            <i class="bi bi-arrow-up-right"></i>
-
-                                        </a>
-
-                                    </div>
-
-                                </div>
-
-                            </article>
-
-                            <!-- PEGANTE -->
-
-                            <article class="premium-product">
-
-                                <div class="premium-product-image">
-
-                                    <span class="product-category blue">
-                                        ADHESIVOS
-                                    </span>
-
-                                    <i class="bi bi-box-seam image-placeholder"></i>
-
-                                    <img src="../../Assets/img/kores-pegante.webp"
-                                         alt="Barra adhesiva Kores">
-
-                                </div>
-
-                                <div class="premium-product-body">
-
-                                    <span class="product-brand">
-                                        KORES
-                                    </span>
-
-                                    <h3>Pegante en barra</h3>
-
-                                    <p>Presentación de 15 gramos</p>
-
-                                    <strong class="premium-price">
-                                        $12.500
-                                    </strong>
-
-                                    <div class="product-bottom">
-
-                                        <span class="product-status available">
-
-                                            <i class="bi bi-check-circle-fill"></i>
-
-                                            13 unidades
-
-                                        </span>
-
-                                        <a href="Precios.html"
-                                           class="product-action"
-                                           aria-label="Consultar precio de pegante">
-
-                                            <i class="bi bi-arrow-up-right"></i>
-
-                                        </a>
-
-                                    </div>
-
-                                </div>
-
-                            </article>
-
-                            <!-- KOLORES -->
-
-                            <article class="premium-product">
-
-                                <div class="premium-product-image">
-
-                                    <span class="product-category yellow">
-                                        PARA COLOREAR
-                                    </span>
-
-                                    <i class="bi bi-palette image-placeholder"></i>
-
-                                    <img src="../../Assets/img/kores-kolores.webp"
-                                         alt="Kolores Kores">
-
-                                </div>
-
-                                <div class="premium-product-body">
-
-                                    <span class="product-brand">
-                                        KORES
-                                    </span>
-
-                                    <h3>Kolores</h3>
-
-                                    <p>Lápices de colores x 12</p>
-
-                                    <strong class="premium-price">
-                                        Por consultar
-                                    </strong>
-
-                                    <div class="product-bottom">
-
-                                        <span class="product-status catalog">
-
-                                            Referencia del catálogo
-
-                                        </span>
-
-                                    </div>
-
-                                </div>
-
-                            </article>
-
-                        </div>
-
-                        <!-- ACCESOS RAPIDOS -->
-
-                        <div class="quick-actions">
-
-                            <div class="quick-title">
-
-                                <i class="bi bi-lightning-charge-fill"></i>
-
-                                <strong>Accesos rápidos</strong>
-
-                            </div>
-
-                            <div class="quick-actions-grid">
-
-                                <a href="CrearProducto.html">
-
-                                    <i class="bi bi-plus-square"></i>
-
-                                    <span>Nuevo producto</span>
-
-                                    <i class="bi bi-arrow-up-right"></i>
-
-                                </a>
-
-                                <a href="Precios.html">
-
-                                    <i class="bi bi-tags"></i>
-
-                                    <span>Actualizar precios</span>
-
-                                    <i class="bi bi-arrow-up-right"></i>
-
-                                </a>
-
-                                <a href="NuevaSolicitud.html">
-
-                                    <i class="bi bi-file-earmark-plus"></i>
-
-                                    <span>Nueva solicitud</span>
-
-                                    <i class="bi bi-arrow-up-right"></i>
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </section>
-
-                    <!-- COLUMNA DERECHA -->
-
-                    <div class="dashboard-side">
-
-                        <!-- STOCK CRITICO -->
-
-                        <section class="premium-card inventory-card">
-
-                            <div class="premium-card-header">
-
-                                <div>
-
-                                    <span class="section-eyebrow">
-                                        INVENTARIO
-                                    </span>
-
-                                    <h2>
-
-                                        <i class="bi bi-exclamation-triangle"></i>
-
-                                        Stock crítico
-
-                                    </h2>
-
-                                </div>
-
-                                <a href="StockBajo.html"
-                                   class="premium-link">
-
-                                    Ver todos
-
-                                    <i class="bi bi-arrow-right"></i>
-
-                                </a>
-
-                            </div>
-
-                            <div class="inventory-item">
-
-                                <div class="inventory-symbol">
-
-                                    <i class="bi bi-highlighter"></i>
-
-                                </div>
-
-                                <div class="inventory-info">
-
-                                    <strong>High Liner Pastel</strong>
-
-                                    <small>
-                                        Stock: 8 · Mínimo: 10
-                                    </small>
-
-                                    <div class="inventory-progress">
-
-                                        <span class="progress-warning"></span>
-
-                                    </div>
-
-                                </div>
-
-                                <span class="stock-number">8</span>
-
-                            </div>
-
-                            <div class="inventory-note">
-
-                                <i class="bi bi-info-circle"></i>
-
-                                Revisa las existencias para mantener
-                                tus productos disponibles.
-
-                            </div>
-
-                            <a href="StockBajo.html"
-                               class="outline-red-button">
-
-                                Consultar inventario
-
-                                <i class="bi bi-arrow-right"></i>
-
-                            </a>
-
-                        </section>
-
-                        <!-- SOLICITUDES -->
-
-                        <section class="premium-card">
-
-                            <div class="premium-card-header">
-
-                                <div>
-
-                                    <span class="section-eyebrow">
-                                        REPOSICIÓN
-                                    </span>
-
-                                    <h2>Solicitudes recientes</h2>
-
-                                </div>
-
-                                <i class="bi bi-clipboard2-check request-heading-icon"></i>
-
-                            </div>
-
-                            <div class="request-item">
-
-                                <div class="request-icon pending">
-
-                                    <i class="bi bi-clock-history"></i>
-
-                                </div>
-
-                                <div class="request-info">
-
-                                    <strong>Solicitud #002</strong>
-
-                                    <small>Reposición de productos</small>
-
-                                </div>
-
-                                <span class="request-status pending">
-
-                                    Pendiente
-
-                                </span>
-
-                            </div>
-
-                            <div class="request-item">
-
-                                <div class="request-icon approved">
-
-                                    <i class="bi bi-check-circle"></i>
-
-                                </div>
-
-                                <div class="request-info">
-
-                                    <strong>Solicitud #001</strong>
-
-                                    <small>Reposición autorizada</small>
-
-                                </div>
-
-                                <span class="request-status approved">
-
-                                    Aprobada
-
-                                </span>
-
-                            </div>
-
-                            <a href="Solicitudes.html"
-                               class="outline-red-button">
-
-                                Ver solicitudes
-
-                                <i class="bi bi-arrow-right"></i>
-
-                            </a>
-
-                        </section>
-
-                    </div>
-
-                </div>
-
-                <!-- PIE DE PAGINA -->
-
-                <footer class="premium-footer">
-
-                    <div>
-
-                        <strong>INKORA × Kores</strong>
-
-                        <p>Conectando marcas, productos e ideas.</p>
-
-                    </div>
-
-                    <span>© 2026 INKORA</span>
-
-                </footer>
 
             </div>
+
+            <p class="nota-demo">
+
+                Cifras y productos de ejemplo. La información real
+                se consultará posteriormente desde MySQL.
+
+            </p>
 
         </main>
 
     </div>
-
-    <script src="../../Controlador/VistasProveedor.js"></script>
 
 </body>
 
