@@ -1,0 +1,1189 @@
+/* ==========================================
+   DISTRIBUCION GENERAL
+========================================== */
+
+.seccion-categorias {
+
+    padding-top: 65px;
+
+    padding-bottom: 75px;
+
+}
+
+.categorias-layout {
+
+    display: grid;
+
+    grid-template-columns: 235px minmax(0, 1fr);
+
+    gap: 45px;
+
+    align-items: start;
+
+}
+
+.contenido-categorias {
+
+    min-width: 0;
+
+}
+
+
+/* ==========================================
+   PANEL LATERAL
+========================================== */
+
+.panel-categorias {
+
+    position: sticky;
+
+    top: 115px;
+
+    padding: 15px 0;
+
+}
+
+.panel-etiqueta {
+
+    display: block;
+
+    margin-bottom: 14px;
+
+    color: var(--azul-principal);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+
+}
+
+.panel-categorias h1 {
+
+    font-family: "Manrope", Arial, sans-serif;
+
+    font-size: 36px;
+
+    font-weight: 800;
+
+    letter-spacing: -1.8px;
+
+    line-height: 1.15;
+
+    color: var(--azul-oscuro);
+
+}
+
+.linea-decorativa {
+
+    width: 45px;
+
+    height: 3px;
+
+    margin-top: 18px;
+
+    margin-bottom: 18px;
+
+    border-radius: 20px;
+
+    background: var(--azul-principal);
+
+}
+
+.panel-descripcion {
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    color: var(--gris);
+
+    max-width: 200px;
+
+}
+
+.separador-categorias {
+
+    height: 1px;
+
+    width: 100%;
+
+    margin: 26px 0;
+
+    background: var(--borde);
+
+}
+
+
+/* ==========================================
+   MENU DE CATEGORIAS
+========================================== */
+
+.lista-categorias-menu {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+}
+
+.lista-categorias-menu p {
+
+    font-size: 13px;
+
+    color: var(--gris);
+
+}
+
+.boton-categoria-menu {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    min-height: 49px;
+
+    padding: 12px 14px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+
+    border-radius: 10px;
+
+    color: #536579;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    text-align: left;
+
+    transition:
+
+        background .3s ease,
+
+        color .3s ease,
+
+        transform .3s ease;
+
+}
+
+.boton-categoria-menu i {
+
+    font-size: 17px;
+
+    flex-shrink: 0;
+
+}
+
+.boton-categoria-menu span {
+
+    overflow-wrap: anywhere;
+
+}
+
+.boton-categoria-menu small {
+
+    margin-left: auto;
+
+    color: var(--gris);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+.boton-categoria-menu:hover {
+
+    background: #f1f6fc;
+
+    color: var(--azul-principal);
+
+    transform: translateX(3px);
+
+}
+
+.boton-categoria-menu.activo {
+
+    background: #e8f1fc;
+
+    color: var(--azul-principal);
+
+    border-color: #cfe0f5;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================
+   ENLACES DEL PANEL
+========================================== */
+
+.enlaces-categorias {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 23px;
+
+}
+
+.enlaces-categorias a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--azul-oscuro);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: color .25s ease;
+
+}
+
+.enlaces-categorias a i {
+
+    font-size: 17px;
+
+}
+
+.enlaces-categorias .flecha-enlace {
+
+    margin-left: auto;
+
+    font-size: 13px;
+
+    transition: transform .25s ease;
+
+}
+
+.enlaces-categorias a:hover {
+
+    color: var(--azul-principal);
+
+}
+
+.enlaces-categorias a:hover .flecha-enlace {
+
+    transform: translate(3px, -3px);
+
+}
+
+
+/* ==========================================
+   GRID DE CATEGORIAS
+========================================== */
+
+.grid-categorias-vista {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(auto-fit, minmax(210px, 1fr));
+
+    gap: 22px;
+
+    perspective: 1500px;
+
+}
+
+
+/* ==========================================
+   TARJETAS DE CATEGORIAS
+========================================== */
+
+.tarjeta-categoria-vista {
+
+    --color-categoria: #245c9f;
+
+    --rotacion-x: 0deg;
+
+    --rotacion-y: 0deg;
+
+    --elevacion: 0px;
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 410px;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    border: 1px solid #e4e9ef;
+
+    border-radius: 16px;
+
+    background: #f2f4f7;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transform:
+
+        translateY(var(--elevacion))
+
+        rotateX(var(--rotacion-x))
+
+        rotateY(var(--rotacion-y));
+
+    transition:
+
+        transform .3s ease-out,
+
+        box-shadow .4s ease,
+
+        border-color .3s ease,
+
+        background .3s ease;
+
+}
+
+.tarjeta-categoria-vista:hover {
+
+    --elevacion: -7px;
+
+    background: #ffffff;
+
+    border-color: #d5e1ef;
+
+    box-shadow:
+
+        0 22px 45px rgba(16, 36, 63, .12);
+
+}
+
+.tarjeta-categoria-vista.activa {
+
+    border-color: var(--color-categoria);
+
+    box-shadow:
+
+        0 0 0 1px var(--color-categoria),
+
+        0 12px 30px rgba(16, 36, 63, .08);
+
+}
+
+
+/* ==========================================
+   IMAGEN DE CATEGORIA
+========================================== */
+
+.visual-categoria {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    min-height: 200px;
+
+    max-height: 340px;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    flex-shrink: 0;
+
+}
+
+.visual-categoria::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 85%;
+
+    height: 85%;
+
+    top: 8%;
+
+    left: 8%;
+
+    border-radius: 45% 55% 48% 52%;
+
+    background: #ffffff;
+
+    transform: rotate(-12deg);
+
+    transition: transform .6s ease;
+
+}
+
+.tarjeta-categoria-vista:hover
+.visual-categoria::before {
+
+    transform: rotate(5deg) scale(1.08);
+
+}
+
+.foto-categoria {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    transition: transform .7s ease;
+
+}
+
+.tarjeta-categoria-vista:hover
+.foto-categoria {
+
+    transform: scale(1.06);
+
+}
+
+
+/* ==========================================
+   COLLAGE DE PRODUCTOS REALES
+========================================== */
+
+.collage-categoria {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+}
+
+.producto-collage {
+
+    position: absolute;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 54%;
+
+    height: 54%;
+
+    padding: 12px;
+
+    border-radius: 16px;
+
+    background: white;
+
+    box-shadow:
+
+        0 8px 22px rgba(16, 36, 63, .08);
+
+    transition:
+
+        transform .5s ease,
+
+        box-shadow .4s ease;
+
+}
+
+.producto-collage img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+}
+
+.producto-collage.uno {
+
+    top: 18%;
+
+    left: 8%;
+
+    transform: rotate(-12deg);
+
+}
+
+.producto-collage.dos {
+
+    top: 12%;
+
+    right: 6%;
+
+    transform: rotate(10deg);
+
+}
+
+.producto-collage.tres {
+
+    bottom: 7%;
+
+    left: 27%;
+
+    z-index: 3;
+
+    transform: rotate(-3deg);
+
+}
+
+.collage-categoria[data-total="1"]
+.producto-collage {
+
+    width: 76%;
+
+    height: 76%;
+
+    left: 12%;
+
+    top: 12%;
+
+    transform: rotate(-5deg);
+
+}
+
+.collage-categoria[data-total="2"]
+.producto-collage.uno {
+
+    top: 23%;
+
+}
+
+.collage-categoria[data-total="2"]
+.producto-collage.dos {
+
+    top: 12%;
+
+}
+
+.tarjeta-categoria-vista:hover
+.producto-collage.uno {
+
+    transform:
+
+        translate(-4px, -7px)
+
+        rotate(-10deg);
+
+}
+
+.tarjeta-categoria-vista:hover
+.producto-collage.dos {
+
+    transform:
+
+        translate(5px, -8px)
+
+        rotate(14deg);
+
+}
+
+.tarjeta-categoria-vista:hover
+.producto-collage.tres {
+
+    transform:
+
+        translateY(-9px)
+
+        rotate(3deg);
+
+}
+
+
+/* ==========================================
+   DECORACIONES
+========================================== */
+
+.decoracion-categoria {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+}
+
+.trazo-categoria {
+
+    position: absolute;
+
+    width: 45px;
+
+    height: 6px;
+
+    top: 20px;
+
+    left: 16px;
+
+    background: var(--color-categoria);
+
+    border-radius: 20px;
+
+    transform: rotate(-18deg);
+
+    transition: transform .5s ease;
+
+}
+
+.puntos-categoria {
+
+    position: absolute;
+
+    right: 12px;
+
+    bottom: 12px;
+
+    width: 48px;
+
+    height: 48px;
+
+    background-image:
+
+        radial-gradient(
+
+            var(--color-categoria) 1.6px,
+
+            transparent 1.6px
+
+        );
+
+    background-size: 10px 10px;
+
+    opacity: .5;
+
+    transition: transform .5s ease;
+
+}
+
+.icono-categoria {
+
+    position: absolute;
+
+    right: 17px;
+
+    top: 17px;
+
+    color: var(--color-categoria);
+
+    font-size: 26px;
+
+    transition: transform .5s ease;
+
+}
+
+.tarjeta-categoria-vista:hover
+.trazo-categoria {
+
+    transform:
+
+        rotate(-30deg)
+
+        translateX(6px);
+
+}
+
+.tarjeta-categoria-vista:hover
+.puntos-categoria {
+
+    transform:
+
+        translate(-5px, -8px)
+
+        rotate(10deg);
+
+}
+
+.tarjeta-categoria-vista:hover
+.icono-categoria {
+
+    transform:
+
+        scale(1.15)
+
+        rotate(12deg);
+
+}
+
+
+/* ==========================================
+   IMAGEN NO DISPONIBLE
+========================================== */
+
+.placeholder-categoria {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    z-index: 2;
+
+    color: #91a5bd;
+
+}
+
+.placeholder-categoria i {
+
+    font-size: 50px;
+
+}
+
+.placeholder-categoria span {
+
+    font-size: 12px;
+
+}
+
+
+/* ==========================================
+   TEXTOS DE LAS TARJETAS
+========================================== */
+
+.info-categoria-vista {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    flex: 1;
+
+    gap: 9px;
+
+    width: 100%;
+
+    padding: 24px 14px 25px;
+
+}
+
+.info-categoria-vista h3 {
+
+    font-family: "Manrope", Arial, sans-serif;
+
+    font-size: clamp(20px, 2vw, 26px);
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    letter-spacing: -.8px;
+
+    color: var(--azul-oscuro);
+
+    overflow-wrap: anywhere;
+
+}
+
+.info-categoria-vista p {
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+    line-height: 1.6;
+
+    color: var(--gris);
+
+}
+
+.info-categoria-vista small {
+
+    color: var(--azul-principal);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    margin-bottom: 9px;
+
+}
+
+.flecha-categoria {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 41px;
+
+    height: 41px;
+
+    margin-top: auto;
+
+    background: #e3eefb;
+
+    border-radius: 50%;
+
+    color: var(--azul-principal);
+
+    font-size: 20px;
+
+    transition:
+
+        background .3s ease,
+
+        color .3s ease,
+
+        transform .3s ease;
+
+}
+
+.tarjeta-categoria-vista:hover
+.flecha-categoria,
+
+.tarjeta-categoria-vista.activa
+.flecha-categoria {
+
+    background: var(--azul-principal);
+
+    color: white;
+
+    transform: translateX(3px);
+
+}
+
+
+/* ==========================================
+   PRODUCTOS DE LA CATEGORIA
+========================================== */
+
+#productosCategoria {
+
+    scroll-margin-top: 15px;
+
+}
+
+.cabecera-productos-categoria {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 24px;
+
+    margin-bottom: 35px;
+
+}
+
+.cabecera-productos-categoria h2 {
+
+    font-family: "Manrope", Arial, sans-serif;
+
+    font-size: clamp(28px, 3vw, 42px);
+
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+
+    color: var(--azul-oscuro);
+
+}
+
+.cabecera-productos-categoria p {
+
+    margin-top: 12px;
+
+    color: var(--gris);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+/* ==========================================
+   ANIMACIONES
+========================================== */
+
+.entrada-categoria {
+
+    animation: entradaCategoria .65s ease both;
+
+    animation-delay: var(--retraso, 0ms);
+
+}
+
+@keyframes entradaCategoria {
+
+    from {
+
+        opacity: 0;
+
+        translate: 0 20px;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        translate: 0 0;
+
+    }
+
+}
+
+.entrada-producto-categoria {
+
+    animation: entradaProductoCategoria .5s ease both;
+
+    animation-delay: var(--retraso, 0ms);
+
+}
+
+@keyframes entradaProductoCategoria {
+
+    from {
+
+        opacity: 0;
+
+        translate: 0 15px;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        translate: 0 0;
+
+    }
+
+}
+
+
+/* ==========================================
+   PANTALLAS MEDIANAS
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .categorias-layout {
+
+        grid-template-columns: 200px minmax(0, 1fr);
+
+        gap: 28px;
+
+    }
+
+    .grid-categorias-vista {
+
+        grid-template-columns:
+
+            repeat(auto-fit, minmax(180px, 1fr));
+
+        gap: 16px;
+
+    }
+
+    .panel-categorias h1 {
+
+        font-size: 32px;
+
+    }
+
+}
+
+
+/* ==========================================
+   TABLETAS Y CELULARES
+========================================== */
+
+@media (max-width: 768px) {
+
+    .seccion-categorias {
+
+        padding-block: 35px;
+
+    }
+
+    .categorias-layout {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+    }
+
+    .panel-categorias {
+
+        position: static;
+
+        padding: 0;
+
+    }
+
+    .panel-descripcion {
+
+        max-width: none;
+
+    }
+
+    .lista-categorias-menu {
+
+        display: grid;
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .enlaces-categorias {
+
+        flex-direction: row;
+
+        flex-wrap: wrap;
+
+    }
+
+    .grid-categorias-vista {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .tarjeta-categoria-vista {
+
+        min-height: 330px;
+
+        transform: none;
+
+    }
+
+    .visual-categoria {
+
+        min-height: 170px;
+
+    }
+
+    .info-categoria-vista {
+
+        padding: 18px 10px;
+
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .grid-categorias-vista {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .visual-categoria {
+
+        max-height: 300px;
+
+    }
+
+    .lista-categorias-menu {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .panel-categorias h1 {
+
+        font-size: 34px;
+
+    }
+
+}
+
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+.tarjeta-categoria-vista:focus-visible,
+
+.boton-categoria-menu:focus-visible {
+
+    outline: 3px solid var(--azul-principal);
+
+    outline-offset: 4px;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tarjeta-categoria-vista,
+
+    .tarjeta-categoria-vista *,
+
+    .entrada-categoria,
+
+    .entrada-producto-categoria {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+    .tarjeta-categoria-vista {
+
+        transform: none !important;
+
+    }
+
+}

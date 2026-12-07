@@ -1,0 +1,814 @@
+/* =====================================
+   PORTADA NOSOTROS
+===================================== */
+
+.nosotros-portada {
+
+    background: linear-gradient(
+        120deg,
+        #edf5fc,
+        #d8e9fa
+    );
+
+    padding: 65px 0;
+
+    overflow: hidden;
+
+}
+
+.nosotros-portada-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: center;
+
+    gap: 55px;
+
+}
+
+.nosotros-presentacion {
+
+    min-width: 0;
+
+    animation: entradaNosotros .7s ease both;
+
+}
+
+.nosotros-presentacion h1 {
+
+    font-size: clamp(38px, 4.5vw, 68px);
+
+    font-weight: 800;
+
+    letter-spacing: -2.5px;
+
+    line-height: 1.1;
+
+    color: var(--azul-oscuro);
+
+}
+
+.nosotros-presentacion p {
+
+    margin: 25px 0 30px;
+
+    max-width: 540px;
+
+    font-size: 16px;
+
+    line-height: 1.9;
+
+    color: #40546b;
+
+}
+
+
+/* =====================================
+   IMAGEN PRINCIPAL DEL LAPIZ
+===================================== */
+
+.nosotros-fotografia {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 500px;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    border-radius: 25px;
+
+    background: #10243f;
+
+    box-shadow: 0 20px 45px rgba(16, 36, 63, .15);
+
+    animation: entradaNosotros .9s ease both;
+
+    transition: box-shadow .4s ease;
+
+}
+
+.nosotros-fotografia img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: 85% center;
+
+    transform-origin: 85% center;
+
+    transition: transform .8s ease;
+
+}
+
+.nosotros-fotografia:hover img {
+
+    transform: scale(1.04);
+
+}
+
+.nosotros-fotografia:hover {
+
+    box-shadow: 0 25px 55px rgba(16, 36, 63, .23);
+
+}
+
+
+/* =====================================
+   QUIENES SOMOS
+===================================== */
+
+.historia-grid {
+
+    display: grid;
+
+    grid-template-columns: .85fr 1.15fr;
+
+    align-items: center;
+
+    gap: 75px;
+
+}
+
+.historia-logo {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 380px;
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    background: #f2f6fb;
+
+    overflow: hidden;
+
+    transition:
+
+        transform .4s ease,
+        box-shadow .4s ease;
+
+}
+
+.historia-logo:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 15px 35px rgba(16, 36, 63, .08);
+
+}
+
+.historia-logo img {
+
+    width: 190px;
+
+    height: 190px;
+
+    object-fit: contain;
+
+    transition: transform .5s ease;
+
+}
+
+.historia-logo:hover img {
+
+    transform: scale(1.07);
+
+}
+
+.historia-logo h2 {
+
+    margin-top: 25px;
+
+    font-size: 36px;
+
+    font-weight: 800;
+
+    letter-spacing: 5px;
+
+    color: var(--azul-oscuro);
+
+}
+
+.historia-logo p {
+
+    margin-top: 8px;
+
+    font-size: 14px;
+
+    color: var(--gris);
+
+}
+
+.historia-texto h2 {
+
+    font-size: clamp(30px, 3.5vw, 48px);
+
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+
+    color: var(--azul-oscuro);
+
+}
+
+.historia-texto p {
+
+    margin-top: 20px;
+
+    color: var(--gris);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+}
+
+
+/* =====================================
+   MISION Y VISION
+===================================== */
+
+.proposito-seccion {
+
+    background: #f6f8fb;
+
+}
+
+.proposito-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+
+}
+
+.proposito-card {
+
+    position: relative;
+
+    padding: 40px;
+
+    border: 1px solid var(--borde);
+
+    border-radius: 22px;
+
+    background: white;
+
+    transition:
+
+        transform .3s ease,
+        box-shadow .4s ease,
+        border-color .3s ease;
+
+}
+
+.proposito-card:hover {
+
+    transform: translateY(-7px);
+
+    border-color: #c9ddf3;
+
+    box-shadow: 0 15px 35px rgba(16, 36, 63, .09);
+
+}
+
+.proposito-icono {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 65px;
+
+    height: 65px;
+
+    margin-bottom: 25px;
+
+    border-radius: 18px;
+
+    background: #e8f1fc;
+
+    color: var(--azul-principal);
+
+    font-size: 30px;
+
+    transition:
+
+        transform .35s ease,
+        background .35s ease,
+        color .35s ease;
+
+}
+
+.proposito-card:hover .proposito-icono {
+
+    transform: rotate(-8deg) scale(1.08);
+
+    background: var(--azul-principal);
+
+    color: white;
+
+}
+
+.proposito-card h3 {
+
+    margin-bottom: 18px;
+
+    font-family: "Manrope", Arial, sans-serif;
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+    letter-spacing: -.6px;
+
+    color: var(--azul-oscuro);
+
+}
+
+.proposito-card p {
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    color: var(--gris);
+
+}
+
+
+/* =====================================
+   VALORES
+===================================== */
+
+.valores-nosotros-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+.valor-card {
+
+    padding: 35px 22px;
+
+    text-align: center;
+
+    border: 1px solid var(--borde);
+
+    border-radius: 18px;
+
+    background: white;
+
+    transition:
+
+        background .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+
+}
+
+.valor-card:hover {
+
+    background: #f4f8fd;
+
+    transform: translateY(-6px);
+
+    border-color: #c9ddf3;
+
+    box-shadow: 0 12px 25px rgba(16, 36, 63, .08);
+
+}
+
+.valor-card i {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 65px;
+
+    height: 65px;
+
+    margin: 0 auto 22px;
+
+    border-radius: 50%;
+
+    background: #e8f1fc;
+
+    color: var(--azul-principal);
+
+    font-size: 28px;
+
+    transition:
+
+        transform .3s ease,
+        background .3s ease,
+        color .3s ease;
+
+}
+
+.valor-card:hover i {
+
+    transform: scale(1.12);
+
+    background: var(--azul-principal);
+
+    color: white;
+
+}
+
+.valor-card h3 {
+
+    margin-bottom: 15px;
+
+    font-size: 20px;
+
+    font-weight: 800;
+
+    color: var(--azul-oscuro);
+
+}
+
+.valor-card p {
+
+    color: var(--gris);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =====================================
+   BANNER FINAL
+===================================== */
+
+.nosotros-banner {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    padding: 65px 35px;
+
+    text-align: center;
+
+    color: white;
+
+    border-radius: 25px;
+
+    background: linear-gradient(
+        120deg,
+        #10243f,
+        #245c9f
+    );
+
+}
+
+.nosotros-banner::before {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    width: 350px;
+
+    height: 350px;
+
+    top: -180px;
+
+    right: -100px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .06);
+
+    pointer-events: none;
+
+}
+
+.nosotros-banner::after {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    width: 300px;
+
+    height: 300px;
+
+    bottom: -190px;
+
+    left: -60px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .05);
+
+    pointer-events: none;
+
+}
+
+.nosotros-banner .etiqueta {
+
+    color: #c9e1fa;
+
+}
+
+.nosotros-banner h2 {
+
+    font-size: clamp(30px, 4vw, 48px);
+
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+
+    line-height: 1.2;
+
+}
+
+.nosotros-banner p {
+
+    margin: 20px 0 30px;
+
+    font-size: 15px;
+
+    color: #d7e4f2;
+
+}
+
+.nosotros-banner .btn-blanco {
+
+    transition:
+
+        transform .3s ease,
+        background .3s ease;
+
+}
+
+.nosotros-banner .btn-blanco:hover {
+
+    transform: translateY(-3px);
+
+    background: #e8f1fc;
+
+}
+
+
+/* =====================================
+   ANIMACIONES
+===================================== */
+
+@keyframes entradaNosotros {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(22px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =====================================
+   PANTALLAS MEDIANAS
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .nosotros-portada-grid,
+
+    .historia-grid {
+
+        gap: 30px;
+
+    }
+
+    .nosotros-fotografia {
+
+        height: 420px;
+
+    }
+
+    .nosotros-presentacion h1 {
+
+        font-size: 45px;
+
+    }
+
+    .valores-nosotros-grid {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* =====================================
+   TABLETAS Y CELULARES
+===================================== */
+
+@media (max-width: 768px) {
+
+    .nosotros-portada {
+
+        padding: 40px 0;
+
+    }
+
+    .nosotros-portada-grid,
+
+    .historia-grid,
+
+    .proposito-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .nosotros-presentacion h1 {
+
+        font-size: 40px;
+
+        letter-spacing: -1px;
+
+    }
+
+    .nosotros-presentacion p {
+
+        font-size: 15px;
+
+    }
+
+    .nosotros-fotografia {
+
+        height: 380px;
+
+        border-radius: 20px;
+
+    }
+
+    .nosotros-fotografia img {
+
+        object-position: 85% center;
+
+        transform-origin: 85% center;
+
+    }
+
+    .historia-logo {
+
+        min-height: 300px;
+
+        padding: 25px;
+
+    }
+
+    .historia-logo img {
+
+        width: 150px;
+
+        height: 150px;
+
+    }
+
+    .proposito-card {
+
+        padding: 28px;
+
+    }
+
+    .nosotros-banner {
+
+        padding: 40px 25px;
+
+    }
+
+}
+
+
+/* =====================================
+   CELULARES PEQUEÑOS
+===================================== */
+
+@media (max-width: 480px) {
+
+    .nosotros-presentacion h1 {
+
+        font-size: 35px;
+
+    }
+
+    .nosotros-fotografia {
+
+        height: 320px;
+
+    }
+
+    .nosotros-fotografia img {
+
+        object-position: 85% center;
+
+    }
+
+    .valores-nosotros-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .historia-texto h2 {
+
+        font-size: 30px;
+
+    }
+
+    .historia-logo h2 {
+
+        font-size: 28px;
+
+    }
+
+    .nosotros-banner h2 {
+
+        font-size: 29px;
+
+    }
+
+}
+
+
+/* =====================================
+   ACCESIBILIDAD
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nosotros-portada *,
+
+    .historia-grid *,
+
+    .proposito-card,
+
+    .valor-card,
+
+    .valor-card i,
+
+    .proposito-icono,
+
+    .nosotros-banner .btn-blanco {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        transform: none !important;
+
+    }
+
+}

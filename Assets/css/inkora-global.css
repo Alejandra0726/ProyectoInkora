@@ -1,0 +1,423 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   1. IDENTIDAD VISUAL INKORA
+======================================== */
+
+body.inkora-ui {
+
+    --azul-oscuro: #10243f;
+    --azul-principal: #245c9f;
+    --azul-claro: #c9e1fa;
+
+    --color-principal: #245c9f;
+    --color-hover: #10243f;
+    --color-suave: #e8f1fc;
+
+    --blanco: #ffffff;
+    --fondo: #f6f8fb;
+    --texto: #18212d;
+    --gris: #64748b;
+    --borde: #e1e7ef;
+
+    --exito: #16875b;
+    --error: #c51629;
+    --advertencia: #d97706;
+
+    --radio: 12px;
+    --sombra: 0 5px 20px rgba(16, 36, 63, .06);
+
+    --fuente-principal: "Inter", Arial, sans-serif;
+    --fuente-titulos: "Manrope", Arial, sans-serif;
+
+    font-family: var(--fuente-principal);
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+/* ========================================
+   2. IDENTIDAD DEL PROVEEDOR KORES
+======================================== */
+
+body.inkora-ui.inkora-kores {
+
+    --color-principal: #c51629;
+    --color-hover: #991423;
+    --color-suave: #fff0f1;
+
+    --azul-oscuro: #202025;
+    --azul-principal: #c51629;
+    --azul-claro: #f4c7cd;
+
+    --fondo: #f8f8f8;
+    --texto: #242424;
+    --borde: #e4e5ea;
+
+}
+
+/* ========================================
+   3. TIPOGRAFIA
+======================================== */
+
+.inkora-ui h1,
+.inkora-ui h2,
+.inkora-ui h3,
+.inkora-ui h4 {
+
+    font-family: var(--fuente-titulos);
+    line-height: 1.2;
+    letter-spacing: -.025em;
+
+}
+
+.inkora-ui h1 {
+    font-weight: 800;
+}
+
+.inkora-ui h2 {
+    font-weight: 700;
+}
+
+.inkora-ui h3 {
+    font-weight: 600;
+}
+
+.inkora-ui button,
+.inkora-ui input,
+.inkora-ui select,
+.inkora-ui textarea {
+
+    font-family: var(--fuente-principal);
+
+}
+
+/* ========================================
+   4. BOTONES
+======================================== */
+
+.inkora-ui .btn-principal {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 24px;
+    border: 1px solid var(--color-principal);
+    border-radius: var(--radio);
+
+    background: var(--color-principal);
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: all .25s ease;
+
+}
+
+.inkora-ui .btn-principal:hover {
+
+    background: var(--color-hover);
+    border-color: var(--color-hover);
+    transform: translateY(-2px);
+
+}
+
+.inkora-ui .btn-secundario {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 24px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+
+    background: white;
+    color: var(--color-principal);
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: all .25s ease;
+
+}
+
+.inkora-ui .btn-secundario:hover {
+
+    background: var(--color-suave);
+    border-color: var(--color-principal);
+
+}
+
+.inkora-ui .btn-eliminar {
+
+    padding: 10px 18px;
+    border: 1px solid #f4c7cd;
+    border-radius: 10px;
+
+    background: #fff0f1;
+    color: var(--error);
+
+    font-weight: 600;
+    cursor: pointer;
+
+}
+
+.inkora-ui .btn-eliminar:hover {
+
+    background: var(--error);
+    color: white;
+
+}
+
+/* ========================================
+   5. FORMULARIOS
+======================================== */
+
+.inkora-ui .campo-formulario {
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+}
+
+.inkora-ui .campo-formulario label {
+
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto);
+
+}
+
+.inkora-ui .campo-formulario input,
+.inkora-ui .campo-formulario select,
+.inkora-ui .campo-formulario textarea {
+
+    width: 100%;
+    padding: 13px 15px;
+    box-sizing: border-box;
+
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+
+    background: white;
+    color: var(--texto);
+
+    font-size: 14px;
+    outline: none;
+
+    transition: border-color .25s,
+                box-shadow .25s;
+
+}
+
+.inkora-ui .campo-formulario input:focus,
+.inkora-ui .campo-formulario select:focus,
+.inkora-ui .campo-formulario textarea:focus {
+
+    border-color: var(--color-principal);
+    box-shadow: 0 0 0 3px var(--color-suave);
+
+}
+
+.inkora-ui .formulario-grid {
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+}
+
+/* ========================================
+   6. TARJETAS
+======================================== */
+
+.inkora-ui .tarjeta-global {
+
+    padding: 25px;
+
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+
+    box-shadow: var(--sombra);
+
+}
+
+/* ========================================
+   7. TABLAS
+======================================== */
+
+.inkora-ui .contenedor-tabla {
+
+    width: 100%;
+    overflow-x: auto;
+
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+
+}
+
+.inkora-ui .tabla-global {
+
+    width: 100%;
+    border-collapse: collapse;
+
+}
+
+.inkora-ui .tabla-global th {
+
+    padding: 16px;
+
+    background: var(--color-suave);
+    color: var(--texto);
+
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+
+}
+
+.inkora-ui .tabla-global td {
+
+    padding: 16px;
+
+    border-bottom: 1px solid var(--borde);
+
+    color: var(--texto);
+    font-size: 13px;
+
+}
+
+.inkora-ui .tabla-global tbody tr:hover {
+
+    background: var(--fondo);
+
+}
+
+/* ========================================
+   8. ESTADOS
+======================================== */
+
+.inkora-ui .estado {
+
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+}
+
+.inkora-ui .estado-activo {
+
+    background: #e7f7ef;
+    color: #16875b;
+
+}
+
+.inkora-ui .estado-pendiente {
+
+    background: #fff4db;
+    color: #a16207;
+
+}
+
+.inkora-ui .estado-inactivo {
+
+    background: #fff0f1;
+    color: #c51629;
+
+}
+
+/* ========================================
+   9. ANIMACIONES
+======================================== */
+
+@keyframes inkora-aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.inkora-ui .animacion-entrada {
+
+    animation: inkora-aparecer .5s ease both;
+
+}
+
+/* ========================================
+   10. ACCESIBILIDAD
+======================================== */
+
+.inkora-ui a:focus-visible,
+.inkora-ui button:focus-visible {
+
+    outline: 3px solid var(--color-principal);
+    outline-offset: 4px;
+
+}
+
+.inkora-ui [hidden] {
+
+    display: none !important;
+
+}
+
+/* ========================================
+   11. DISEÑO RESPONSIVO
+======================================== */
+
+@media (max-width: 768px) {
+
+    .inkora-ui .formulario-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .inkora-ui .tarjeta-global {
+
+        padding: 18px;
+
+    }
+
+    .inkora-ui .tabla-global th,
+    .inkora-ui .tabla-global td {
+
+        padding: 12px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .inkora-ui *,
+    .inkora-ui *::before,
+    .inkora-ui *::after {
+
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+
+    }
+}
