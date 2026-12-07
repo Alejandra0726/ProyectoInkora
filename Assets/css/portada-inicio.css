@@ -1,0 +1,205 @@
+/* PORTADA PRINCIPAL */
+
+.hero-inicio {
+
+    position: relative;
+
+    isolation: isolate;
+
+    min-height: calc(100vh - 86px);
+
+    display: flex;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    background: #dcebf9;
+
+}
+
+/* IMAGEN DE FONDO */
+
+.hero-inicio::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -2;
+
+    background-image:
+
+        url("../img/inkora-hero-premium.png");
+
+    background-size: cover;
+
+    background-position: center right;
+
+    background-repeat: no-repeat;
+
+    animation: movimientoPortada 18s ease-in-out infinite alternate;
+
+}
+
+/* DEGRADADO */
+
+.hero-inicio::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background: linear-gradient(
+
+        90deg,
+
+        #dcebf9 0%,
+
+        rgba(220, 235, 249, .97) 20%,
+
+        rgba(220, 235, 249, .65) 42%,
+
+        rgba(220, 235, 249, .05) 75%
+
+    );
+
+}
+
+/* CONTENIDO */
+
+.hero-inicio .hero-contenedor {
+
+    padding-block: 80px;
+
+}
+
+.hero-inicio .hero-texto {
+
+    max-width: 580px;
+
+}
+
+.hero-inicio h1 {
+
+    font-family: "Manrope", Arial, sans-serif;
+
+    font-size: clamp(45px, 5vw, 80px);
+
+    font-weight: 800;
+
+    letter-spacing: -3px;
+
+    line-height: 1.08;
+
+    color: var(--azul-oscuro);
+
+}
+
+.hero-inicio p {
+
+    font-size: 17px;
+
+    line-height: 1.9;
+
+    margin: 26px 0 32px;
+
+    max-width: 470px;
+
+}
+
+/* ANIMACION DE FONDO */
+
+@keyframes movimientoPortada {
+
+    from {
+
+        transform: scale(1);
+
+    }
+
+    to {
+
+        transform: scale(1.045);
+
+    }
+
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 768px) {
+
+    .hero-inicio {
+
+        min-height: 620px;
+
+    }
+
+    .hero-inicio::before {
+
+        background-position: 65% center;
+
+    }
+
+    .hero-inicio::after {
+
+        background: linear-gradient(
+
+            90deg,
+
+            rgba(220, 235, 249, .98),
+
+            rgba(220, 235, 249, .75)
+
+        );
+
+    }
+
+    .hero-inicio h1 {
+
+        font-size: 44px;
+
+        letter-spacing: -1.5px;
+
+    }
+
+    .hero-inicio p {
+
+        font-size: 15px;
+
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .hero-inicio h1 {
+
+        font-size: 38px;
+
+    }
+
+    .hero-inicio .hero-contenedor {
+
+        padding-block: 45px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-inicio::before {
+
+        animation: none;
+
+    }
+
+}

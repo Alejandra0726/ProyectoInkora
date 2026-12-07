@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Categorías | INKORA</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/inicio-premium.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/categorias-premium.css">
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header id="encabezado"></header>
+
+    <main>
+
+        <!-- CATEGORIAS -->
+
+        <section class="contenedor seccion seccion-categorias">
+
+            <div class="categorias-layout">
+
+                <!-- MENU LATERAL -->
+
+                <aside class="panel-categorias">
+
+                    <span class="panel-etiqueta">
+                        EXPLORA INKORA
+                    </span>
+
+                    <h1>Categorías</h1>
+
+                    <div class="linea-decorativa"></div>
+
+                    <p class="panel-descripcion">
+                        Todo para tus grandes ideas.
+                    </p>
+
+                    <div class="separador-categorias"></div>
+
+                    <!-- CATEGORIAS DINAMICAS -->
+
+                    <div id="listaCategoriasMenu"
+                         class="lista-categorias-menu">
+
+                        <p>Cargando categorías...</p>
+
+                    </div>
+
+                    <div class="separador-categorias"></div>
+
+                    <!-- ENLACES -->
+
+                    <nav class="enlaces-categorias">
+
+                        <a href="Productos.html">
+
+                            <i class="bi bi-book"></i>
+
+                            Ver catálogo
+
+                            <i class="bi bi-arrow-up-right flecha-enlace"></i>
+
+                        </a>
+
+                        <a href="Ofertas.html">
+
+                            <i class="bi bi-tag"></i>
+
+                            Consultar ofertas
+
+                            <i class="bi bi-arrow-up-right flecha-enlace"></i>
+
+                        </a>
+
+                    </nav>
+
+                </aside>
+
+                <!-- TARJETAS -->
+
+                <div class="contenido-categorias">
+
+                    <p id="mensajeCategorias"
+                       class="mensaje"
+                       role="status">
+
+                        Cargando categorías...
+
+                    </p>
+
+                    <div id="listaCategoriasVista"
+                         class="grid-categorias-vista">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PRODUCTOS FILTRADOS -->
+
+        <section class="fondo-suave seccion"
+                 id="productosCategoria">
+
+            <div class="contenedor">
+
+                <div class="cabecera-productos-categoria">
+
+                    <div>
+
+                        <span class="etiqueta">
+
+                            COLECCIÓN INKORA
+
+                        </span>
+
+                        <h2 id="tituloCategoriaActiva">
+
+                            Explora nuestros productos
+
+                        </h2>
+
+                        <p id="descripcionCategoriaActiva">
+
+                            Selecciona una categoría
+                            para descubrir sus productos.
+
+                        </p>
+
+                    </div>
+
+                    <a href="Productos.html"
+                       class="btn-secundario"
+                       id="enlaceCategoria">
+
+                        Ver catálogo
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <p id="mensajeProductosCategoria"
+                   class="mensaje"
+                   role="status">
+
+                    Cargando productos...
+
+                </p>
+
+                <div id="listaProductosCategoria"
+                     class="productos-grid">
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PAGINA -->
+
+    <footer id="piePagina"></footer>
+
+    <script src="../../Controlador/NavegacionPublica.js"></script>
+
+    <script src="../../Controlador/CategoriasPublicas.js"></script>
+
+</body>
+
+</html>
