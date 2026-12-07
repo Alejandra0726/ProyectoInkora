@@ -32,7 +32,7 @@
 
                 <strong>Gestión de productos</strong>
 
-                <span>Proveedor · Kores</span>
+                <span id="nombreProveedor"></span>
 
             </header>
 
@@ -40,12 +40,12 @@
 
                 <div class="panel-heading">
 
-                    <span>CATÁLOGO KORES</span>
+                    <span>MI CATÁLOGO</span>
 
                     <h1>Mis productos</h1>
 
                     <p>
-                        Consulta los productos asociados a tu cuenta.
+                        Administra los productos asociados a tu marca.
                     </p>
 
                 </div>
@@ -55,9 +55,9 @@
                     <div class="toolbar">
 
                         <input type="search"
+                               id="buscarProducto"
                                placeholder="Buscar producto..."
-                               aria-label="Buscar producto"
-                               disabled>
+                               aria-label="Buscar producto">
 
                         <a href="CrearProducto.html"
                            class="panel-btn">
@@ -77,6 +77,7 @@
                             <thead>
 
                                 <tr>
+
                                     <th>ID</th>
                                     <th>Imagen</th>
                                     <th>Producto</th>
@@ -85,127 +86,12 @@
                                     <th>Stock</th>
                                     <th>Estado</th>
                                     <th>Acciones</th>
+
                                 </tr>
 
                             </thead>
 
-                            <tbody>
-
-                                <tr>
-
-                                    <td>1</td>
-
-                                    <td>
-
-                                        <img class="producto-img"
-                                             src="../../Assets/img/crayolas-inkora.png"
-                                             alt="Colores">
-
-                                    </td>
-
-                                    <td>Colores</td>
-                                    <td>Colores</td>
-                                    <td>$12.000</td>
-                                    <td>18</td>
-
-                                    <td>
-
-                                        <span class="estado verde">
-                                            Disponible
-                                        </span>
-
-                                    </td>
-
-                                    <td>
-
-                                        <a href="Precios.html"
-                                           class="panel-btn">
-
-                                            <i class="bi bi-pencil"></i>
-
-                                            Precio
-
-                                        </a>
-
-                                    </td>
-
-                                </tr>
-
-                                <tr>
-
-                                    <td>2</td>
-
-                                    <td>
-
-                                        <img class="producto-img"
-                                             src="../../Assets/img/categoria-escolar.webp"
-                                             alt="Escolar">
-
-                                    </td>
-
-                                    <td>Artículos escolares</td>
-                                    <td>Escolar</td>
-                                    <td>$8.500</td>
-                                    <td>8</td>
-
-                                    <td>
-
-                                        <span class="estado amarillo">
-                                            Stock bajo
-                                        </span>
-
-                                    </td>
-
-                                    <td>
-
-                                        <a href="StockBajo.html"
-                                           class="panel-btn">
-
-                                            Consultar stock
-
-                                        </a>
-
-                                    </td>
-
-                                </tr>
-
-                                <tr>
-
-                                    <td>3</td>
-
-                                    <td>
-
-                                        <img class="producto-img"
-                                             src="../../Assets/img/categoria-oficina.webp"
-                                             alt="Oficina">
-
-                                    </td>
-
-                                    <td>Artículos de oficina</td>
-                                    <td>Oficina</td>
-                                    <td>$15.000</td>
-                                    <td>0</td>
-
-                                    <td>
-
-                                        <span class="estado rojo">
-                                            Agotado
-                                        </span>
-
-                                    </td>
-
-                                    <td>
-
-                                        <a href="NuevaSolicitud.html"
-                                           class="panel-btn">
-
-                                            Reposición
-
-                                        </a>
-
-                                    </td>
-
-                                </tr>
+                            <tbody id="listaProductos">
 
                             </tbody>
 
@@ -215,12 +101,10 @@
 
                 </section>
 
-                <p class="demo-note">
-                    Productos, precios e imágenes ilustrativos.
-                </p>
-
                 <footer class="panel-footer">
+
                     © 2026 INKORA · Proveedores
+
                 </footer>
 
             </div>
@@ -230,6 +114,8 @@
     </div>
 
     <script src="../../Controlador/VistasProveedor.js"></script>
+
+    <script src="../../Controlador/ProductosProveedor.js"></script>
 
 </body>
 

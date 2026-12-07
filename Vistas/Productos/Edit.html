@@ -50,41 +50,39 @@
 
                 <section class="panel-card">
 
-                    <img src="../../Assets/img/crayolas-inkora.png"
-                         class="producto-img"
-                         alt="Crayolas">
-
                     <h2>Información del producto</h2>
 
                     <form id="FormProducto">
 
                         <input type="hidden"
-                               id="id_producto"
-                               value="1">
+                               id="id_producto">
 
                         <div class="form-grid">
 
                             <div class="form-group">
 
-                                <label>Nombre del producto</label>
+                                <label for="nombre">
+                                    Nombre del producto
+                                </label>
 
                                 <input type="text"
                                        id="nombre"
-                                       value="Crayolas">
+                                       maxlength="100"
+                                       required>
 
                             </div>
 
                             <div class="form-group">
 
-                                <label>Categoría</label>
+                                <label for="id_categoria">
+                                    Categoría
+                                </label>
 
-                                <select id="id_categoria">
+                                <select id="id_categoria" required>
 
-                                    <option selected>Colores</option>
-                                    <option>Escolar</option>
-                                    <option>Oficina</option>
-                                    <option>Escritura</option>
-                                    <option>Pegamentos</option>
+                                    <option value="">
+                                        Selecciona una categoría
+                                    </option>
 
                                 </select>
 
@@ -92,42 +90,60 @@
 
                             <div class="form-group">
 
-                                <label>Precio de venta</label>
+                                <label for="precio_venta">
+                                    Precio de venta
+                                </label>
 
                                 <input type="number"
                                        id="precio_venta"
-                                       value="12000">
+                                       min="0"
+                                       max="99999999.99"
+                                       step="0.01"
+                                       required>
 
                             </div>
 
                             <div class="form-group">
 
-                                <label>Stock disponible</label>
+                                <label for="stock">
+                                    Stock disponible
+                                </label>
 
                                 <input type="number"
                                        id="stock"
-                                       value="18">
+                                       min="0"
+                                       max="2147483647"
+                                       step="1"
+                                       required>
 
                             </div>
 
                             <div class="form-group">
 
-                                <label>Stock mínimo</label>
+                                <label for="stock_minimo">
+                                    Stock mínimo
+                                </label>
 
                                 <input type="number"
                                        id="stock_minimo"
-                                       value="10">
+                                       min="0"
+                                       max="2147483647"
+                                       step="1"
+                                       required>
 
                             </div>
 
                             <div class="form-group">
 
-                                <label>Proveedor</label>
+                                <label for="id_proveedor">
+                                    Proveedor
+                                </label>
 
                                 <select id="id_proveedor">
 
-                                    <option selected>Kores</option>
-                                    <option>Faber Castell</option>
+                                    <option value="">
+                                        Sin proveedor asignado
+                                    </option>
 
                                 </select>
 
@@ -135,19 +151,24 @@
 
                             <div class="form-group full">
 
-                                <label>URL de la imagen</label>
+                                <label for="imagen_url">
+                                    URL de la imagen
+                                </label>
 
-                                <input type="text"
+                                <input type="url"
                                        id="imagen_url"
-                                       value="crayolas-inkora.png">
+                                       maxlength="500">
 
                             </div>
 
                             <div class="form-group full">
 
-                                <label>Descripción</label>
+                                <label for="descripcion">
+                                    Descripción
+                                </label>
 
-                                <textarea id="descripcion">Set de colores para actividades creativas.</textarea>
+                                <textarea id="descripcion"
+                                          maxlength="255"></textarea>
 
                             </div>
 
@@ -155,7 +176,8 @@
 
                         <div class="form-actions">
 
-                            <button type="button"
+                            <button type="submit"
+                                    id="btnGuardar"
                                     class="panel-btn"
                                     disabled>
 
@@ -179,7 +201,9 @@
                 </section>
 
                 <footer class="panel-footer">
+
                     © 2026 INKORA
+
                 </footer>
 
             </div>
@@ -189,6 +213,8 @@
     </div>
 
     <script src="../../Controlador/VistasAdministrador.js"></script>
+
+    <script src="../../Controlador/Productos.js"></script>
 
 </body>
 

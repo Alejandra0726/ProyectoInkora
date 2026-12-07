@@ -1,104 +1,308 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <title>Proveedores | INKORA</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../../Assets/css/vistas-admin-proveedor.css">
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+        href="../../Assets/css/vistas-admin-proveedor.css">
+
+    <link rel="stylesheet"
+        href="../../Assets/css/proveedores-admin.css">
 
 </head>
 
-<body>
+<body class="proveedores-admin">
 
     <div class="panel-layout">
 
-        <aside class="panel-sidebar" id="menuAdministrador"></aside>
+        <aside class="panel-sidebar"
+            id="menuAdministrador">
+        </aside>
 
         <main class="panel-main">
 
             <header class="panel-topbar">
+
                 <strong>Gestión de proveedores</strong>
-                <span>Administrador</span>
+
+                <span>
+                    <i class="bi bi-person-circle"></i>
+                    Administrador
+                </span>
+
             </header>
 
             <div class="panel-content">
 
                 <div class="panel-heading">
+
                     <span>GESTIÓN INKORA</span>
+
                     <h1>Proveedores</h1>
-                    <p>Consulta los proveedores asociados a nuestra papelería.</p>
+
+                    <p>
+                        Administra las empresas y marcas
+                        asociadas a INKORA.
+                    </p>
+
                 </div>
 
-                <section class="panel-banner">
 
-                    <span>INKORA · ALIANZAS</span>
+                <div class="proveedores-indicadores">
 
-                    <h1>Trabajamos con grandes marcas</h1>
+                    <article class="proveedores-indicador">
 
-                    <p>Productos de calidad para estudiar, trabajar y crear.</p>
+                        <i class="bi bi-truck"></i>
+
+                        <div>
+
+                            <p>Proveedores registrados</p>
+
+                            <strong id="totalProveedores">—</strong>
+
+                        </div>
+
+                    </article>
+
+                    <article class="proveedores-indicador">
+
+                        <i class="bi bi-box-seam"></i>
+
+                        <div>
+
+                            <p>Productos asociados</p>
+
+                            <strong id="totalProductos">—</strong>
+
+                        </div>
+
+                    </article>
+
+                    <article class="proveedores-indicador">
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        <div>
+
+                            <p>Proveedores sin productos</p>
+
+                            <strong id="sinProductos">—</strong>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- FORMULARIO -->
+
+                <section class="panel-card"
+                    id="seccionFormulario"
+                    hidden>
+
+                    <h2 id="tituloFormulario">
+                        Nuevo proveedor
+                    </h2>
+
+                    <form id="FormProveedor">
+
+                        <input type="hidden"
+                            id="id_proveedor">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="nombre">
+                                    Nombre de la empresa / Marca
+                                </label>
+
+                                <input type="text"
+                                    id="nombre"
+                                    maxlength="100"
+                                    required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="nit">
+                                    NIT
+                                </label>
+
+                                <input type="text"
+                                    id="nit"
+                                    maxlength="30"
+                                    required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="telefono">
+                                    Teléfono
+                                </label>
+
+                                <input type="tel"
+                                    id="telefono"
+                                    maxlength="15"
+                                    required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="correo">
+                                    Correo electrónico
+                                </label>
+
+                                <input type="email"
+                                    id="correo"
+                                    maxlength="100"
+                                    required>
+
+                            </div>
+
+
+                            <div class="form-group full">
+
+                                <label for="direccion">
+                                    Dirección
+                                </label>
+
+                                <input type="text"
+                                    id="direccion"
+                                    maxlength="150"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONTRASEÑAS -->
+
+                        <div id="camposContrasena"
+                            class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="contrasena">
+                                    Contraseña
+                                </label>
+
+                                <input type="password"
+                                    id="contrasena"
+                                    minlength="8"
+                                    maxlength="72"
+                                    autocomplete="new-password"
+                                    required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="confirmarContrasena">
+                                    Confirmar contraseña
+                                </label>
+
+                                <input type="password"
+                                    id="confirmarContrasena"
+                                    minlength="8"
+                                    maxlength="72"
+                                    autocomplete="new-password"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                id="btnGuardar"
+                                class="panel-btn">
+
+                                Guardar proveedor
+
+                            </button>
+
+                            <button type="button"
+                                id="btnCancelar"
+                                class="panel-btn secondary">
+
+                                Cancelar
+
+                            </button>
+
+                        </div>
+
+                    </form>
 
                 </section>
 
+
+                <!-- LISTADO -->
+
                 <section class="panel-card">
+
+                    <h2>Proveedores registrados</h2>
 
                     <div class="toolbar">
 
-                        <input type="search" placeholder="Buscar proveedor..." aria-label="Buscar proveedor" disabled>
+                        <input type="search"
+                            id="buscarProveedor"
+                            placeholder="Buscar nombre, NIT o correo...">
 
-                        <a href="CrearUsuario.html" class="panel-btn">
-                            <i class="bi bi-person-plus"></i>
-                            Crear cuenta
-                        </a>
+                        <button type="button"
+                            id="btnNuevo"
+                            class="panel-btn">
+
+                            <i class="bi bi-plus-lg"></i>
+
+                            Nuevo proveedor
+
+                        </button>
 
                     </div>
 
+
                     <div class="table-container">
 
-                        <table class="panel-table">
+                        <table class="proveedores-tabla">
 
                             <thead>
+
                                 <tr>
-                                    <th>ID</th>
-                                    <th>Proveedor</th>
+
+                                    <th>Empresa</th>
                                     <th>NIT</th>
-                                    <th>Teléfono</th>
-                                    <th>Correo</th>
+                                    <th>Contacto</th>
                                     <th>Dirección</th>
+                                    <th>Productos</th>
+                                    <th>Acciones</th>
+
                                 </tr>
+
                             </thead>
 
-                            <tbody>
-
-                                <tr>
-                                    <td>1</td>
-                                    <td><strong>Kores</strong></td>
-                                    <td>000000001</td>
-                                    <td>3000000000</td>
-                                    <td>kores@example.com</td>
-                                    <td>Dirección de prueba</td>
-                                </tr>
-
-                                <tr>
-                                    <td>2</td>
-                                    <td><strong>Faber Castell</strong></td>
-                                    <td>000000002</td>
-                                    <td>3000000001</td>
-                                    <td>faber@example.com</td>
-                                    <td>Dirección de prueba</td>
-                                </tr>
-
-                                <tr>
-                                    <td>3</td>
-                                    <td><strong>OFFI-ESCO</strong></td>
-                                    <td>000000003</td>
-                                    <td>3000000002</td>
-                                    <td>offiesco@example.com</td>
-                                    <td>Dirección de prueba</td>
-                                </tr>
+                            <tbody id="listaProveedores">
 
                             </tbody>
 
@@ -106,12 +310,15 @@
 
                     </div>
 
+                    <p id="cantidadResultados"></p>
+
                 </section>
 
-                <p class="demo-note">Los datos de contacto son ficticios.</p>
 
                 <footer class="panel-footer">
+
                     © 2026 INKORA
+
                 </footer>
 
             </div>
@@ -122,5 +329,8 @@
 
     <script src="../../Controlador/VistasAdministrador.js"></script>
 
+    <script src="../../Controlador/Proveedores.js"></script>
+
 </body>
+
 </html>
