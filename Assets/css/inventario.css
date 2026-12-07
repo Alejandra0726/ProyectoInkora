@@ -1,0 +1,534 @@
+/* =========================================
+   INVENTARIO ADMINISTRADOR
+========================================= */
+
+.inventario-admin .panel-main {
+    min-width: 0;
+}
+
+.inventario-admin .panel-content {
+    padding: 25px;
+}
+
+.inventario-admin .panel-heading {
+    margin-bottom: 25px;
+}
+
+.inventario-admin .panel-heading h1 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.inventario-admin .panel-heading p {
+    font-size: 14px;
+}
+
+
+/* =========================================
+   INDICADORES
+========================================= */
+
+.inventario-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.inventario-indicador {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 20px;
+    background: #0b263c;
+    border: 1px solid #20465e;
+    border-radius: 14px;
+}
+
+.indicador-icono {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    background: rgba(18, 184, 230, 0.10);
+    color: #12b8e6;
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+.indicador-icono.alerta {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.indicador-icono.agotado {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.12);
+}
+
+.inventario-indicador p {
+    margin: 0 0 8px;
+    color: #a9beca;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.inventario-indicador strong {
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   TARJETA PRINCIPAL
+========================================= */
+
+.inventario-card {
+    background: #0b263c;
+    border: 1px solid #20465e;
+    border-radius: 15px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.inventario-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.inventario-encabezado h2 {
+    color: white;
+    font-size: 20px;
+    margin: 0 0 6px;
+}
+
+.inventario-encabezado p {
+    color: #a9beca;
+    font-size: 12px;
+    margin: 0;
+}
+
+
+/* =========================================
+   BUSCADOR Y FILTROS
+========================================= */
+
+.inventario-filtros {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.inventario-buscador {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #20465e;
+    border-radius: 9px;
+    background: #041525;
+    padding: 0 14px;
+    min-width: 0;
+}
+
+.inventario-buscador i {
+    color: #12b8e6;
+}
+
+.inventario-admin .inventario-buscador input {
+    border: none;
+    background: transparent;
+    outline: none;
+    color: white;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 0;
+    margin: 0;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.inventario-admin .inventario-filtros select {
+    width: 100%;
+    padding: 12px 14px;
+    background: #041525;
+    border: 1px solid #20465e;
+    border-radius: 9px;
+    color: white;
+    font-size: 13px;
+    outline: none;
+}
+
+.inventario-buscador:focus-within {
+    border-color: #12b8e6;
+}
+
+.inventario-filtros select:focus {
+    border-color: #12b8e6;
+}
+
+
+/* =========================================
+   TABLA
+========================================= */
+
+.inventario-tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.inventario-tabla {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.inventario-tabla th {
+    background: #102d44;
+    padding: 14px 8px;
+    color: #12b8e6;
+    text-transform: uppercase;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-align: left;
+    white-space: normal;
+}
+
+.inventario-tabla td {
+    padding: 16px 8px;
+    border-bottom: 1px solid #20465e;
+    color: #e7eef5;
+    font-size: 12px;
+    vertical-align: middle;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.inventario-tabla tbody tr:hover {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.inventario-tabla th:nth-child(1) {
+    width: 27%;
+}
+
+.inventario-tabla th:nth-child(2) {
+    width: 11%;
+}
+
+.inventario-tabla th:nth-child(3) {
+    width: 12%;
+}
+
+.inventario-tabla th:nth-child(4) {
+    width: 11%;
+}
+
+.inventario-tabla th:nth-child(5) {
+    width: 8%;
+}
+
+.inventario-tabla th:nth-child(6) {
+    width: 10%;
+}
+
+.inventario-tabla th:nth-child(7) {
+    width: 11%;
+}
+
+.inventario-tabla th:nth-child(8) {
+    width: 10%;
+}
+
+.inventario-tabla th:nth-child(n+5),
+.inventario-tabla td:nth-child(n+5) {
+    text-align: center;
+}
+
+
+/* =========================================
+   INFORMACION DEL PRODUCTO
+========================================= */
+
+.inventario-producto {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.inventario-imagen {
+    width: 45px;
+    height: 50px;
+    flex-shrink: 0;
+    background: white;
+    border-radius: 7px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #73808e;
+}
+
+.inventario-imagen img {
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+    box-sizing: border-box;
+    object-fit: contain;
+}
+
+.inventario-producto-info {
+    min-width: 0;
+}
+
+.inventario-producto-info strong {
+    display: block;
+    color: white;
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.inventario-producto-info small {
+    display: block;
+    margin-top: 5px;
+    color: #92a9ba;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   CAMPOS DE STOCK
+========================================= */
+
+.inventario-admin .inventario-tabla input.stock-input {
+    width: 100% !important;
+    max-width: 100px;
+    min-width: 0 !important;
+    height: 35px;
+    padding: 5px 3px !important;
+    margin: 0;
+    box-sizing: border-box;
+    border: 1px solid #20465e;
+    border-radius: 7px;
+    background: #041525;
+    color: white;
+    font-size: 13px;
+    text-align: center;
+    appearance: textfield;
+    outline: none;
+}
+
+.inventario-admin .inventario-tabla input.stock-input:disabled {
+    background: transparent !important;
+    border-color: transparent !important;
+    opacity: 1;
+    color: white;
+    -webkit-text-fill-color: white;
+}
+
+.stock-input::-webkit-inner-spin-button,
+.stock-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.inventario-admin .inventario-tabla input.stock-input:focus {
+    border-color: #12b8e6;
+}
+
+
+/* =========================================
+   ESTADOS
+========================================= */
+
+.inventario-estado {
+    display: inline-block;
+    padding: 6px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.inventario-estado.disponible {
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+}
+
+.inventario-estado.bajo {
+    background: rgba(245, 158, 11, 0.12);
+    color: #f59e0b;
+}
+
+.inventario-estado.agotado {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+}
+
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.inventario-admin .btn-inventario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #20465e;
+    border-radius: 8px;
+    background: #102d44;
+    color: white;
+    padding: 10px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.inventario-admin .btn-inventario:hover {
+    border-color: #12b8e6;
+    color: #12b8e6;
+}
+
+.inventario-acciones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.inventario-admin .btn-accion-inventario {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(18, 184, 230, 0.12);
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: #12b8e6;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.inventario-admin .btn-accion-inventario:hover {
+    background: #12b8e6;
+    color: white;
+}
+
+.inventario-admin .btn-accion-inventario.guardar {
+    color: #22c55e;
+    background: rgba(34, 197, 94, 0.12);
+}
+
+.inventario-admin .btn-accion-inventario.cancelar {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.12);
+}
+
+.inventario-admin button[hidden] {
+    display: none !important;
+}
+
+.inventario-admin button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   MENSAJES Y PIE
+========================================= */
+
+#mensajeInventario {
+    font-size: 13px;
+    color: #ef7777;
+}
+
+#mensajeInventario:empty {
+    display: none;
+}
+
+.inventario-pie {
+    padding-top: 18px;
+    color: #92a9ba;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1350px) {
+
+    .inventario-indicador {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .indicador-icono {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+
+    .inventario-indicador strong {
+        font-size: 24px;
+    }
+
+}
+
+@media (max-width: 1100px) {
+
+    .inventario-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .inventario-admin .panel-content {
+        padding: 15px;
+    }
+
+    .inventario-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .inventario-indicador {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .inventario-filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .inventario-encabezado {
+        flex-wrap: wrap;
+    }
+
+    .inventario-card {
+        padding: 15px;
+    }
+
+}

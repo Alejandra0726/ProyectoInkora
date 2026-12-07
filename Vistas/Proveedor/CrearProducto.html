@@ -8,7 +8,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Nuevo producto | INKORA</title>
+    <title>Gestionar producto | INKORA</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -30,9 +30,9 @@
 
             <header class="panel-topbar">
 
-                <strong>Registro de productos</strong>
+                <strong>Gestión de productos</strong>
 
-                <span>Proveedor · Kores</span>
+                <span id="nombreProveedor"></span>
 
             </header>
 
@@ -42,11 +42,9 @@
 
                     <span>GESTIÓN DE PRODUCTOS</span>
 
-                    <h1>Nuevo producto</h1>
+                    <h1 id="tituloProducto">Nuevo producto</h1>
 
-                    <p>
-                        Registra la información de un nuevo producto.
-                    </p>
+                    <p>Administra la información de tus productos.</p>
 
                 </div>
 
@@ -66,9 +64,11 @@
 
                                 <input type="text"
                                        id="nombre"
-                                       placeholder="Nombre del producto">
+                                       maxlength="100"
+                                       required>
 
                             </div>
+
 
                             <div class="form-group">
 
@@ -76,21 +76,32 @@
                                     Categoría
                                 </label>
 
-                                <select id="id_categoria">
+                                <select id="id_categoria" required>
 
                                     <option value="">
                                         Seleccionar categoría
                                     </option>
 
-                                    <option>Escolar</option>
-                                    <option>Oficina</option>
-                                    <option>Colores</option>
-                                    <option>Escritura</option>
-                                    <option>Pegamentos</option>
-
                                 </select>
 
                             </div>
+
+
+                            <div class="form-group">
+
+                                <label for="precio_compra">
+                                    Precio de compra
+                                </label>
+
+                                <input type="number"
+                                       id="precio_compra"
+                                       min="0"
+                                       max="99999999.99"
+                                       step="0.01"
+                                       required>
+
+                            </div>
+
 
                             <div class="form-group">
 
@@ -101,23 +112,28 @@
                                 <input type="number"
                                        id="precio_venta"
                                        min="0"
+                                       max="99999999.99"
                                        step="0.01"
-                                       placeholder="0">
+                                       required>
 
                             </div>
+
 
                             <div class="form-group">
 
                                 <label for="stock">
-                                    Stock inicial
+                                    Stock disponible
                                 </label>
 
                                 <input type="number"
                                        id="stock"
                                        min="0"
-                                       placeholder="0">
+                                       max="2147483647"
+                                       step="1"
+                                       required>
 
                             </div>
+
 
                             <div class="form-group">
 
@@ -128,22 +144,26 @@
                                 <input type="number"
                                        id="stock_minimo"
                                        min="0"
-                                       placeholder="0">
+                                       max="2147483647"
+                                       step="1"
+                                       value="10"
+                                       required>
 
                             </div>
 
-                            <div class="form-group">
+
+                            <div class="form-group full">
 
                                 <label for="proveedor">
-                                    Proveedor
+                                    Proveedor / Marca
                                 </label>
 
                                 <input type="text"
                                        id="proveedor"
-                                       value="Kores"
                                        readonly>
 
                             </div>
+
 
                             <div class="form-group full">
 
@@ -153,9 +173,11 @@
 
                                 <input type="url"
                                        id="imagen_url"
+                                       maxlength="500"
                                        placeholder="https://...">
 
                             </div>
+
 
                             <div class="form-group full">
 
@@ -164,19 +186,20 @@
                                 </label>
 
                                 <textarea id="descripcion"
+                                          maxlength="255"
                                           placeholder="Escribe las características del producto"></textarea>
 
                             </div>
 
                         </div>
 
+
                         <div class="form-actions">
 
-                            <button type="button"
+                            <button type="submit"
+                                    id="btnGuardar"
                                     class="panel-btn"
                                     disabled>
-
-                                <i class="bi bi-check-circle"></i>
 
                                 Registrar producto
 
@@ -195,12 +218,10 @@
 
                 </section>
 
-                <p class="demo-note">
-                    Formulario visual. No registra productos reales.
-                </p>
-
                 <footer class="panel-footer">
+
                     © 2026 INKORA · Proveedores
+
                 </footer>
 
             </div>
@@ -210,6 +231,8 @@
     </div>
 
     <script src="../../Controlador/VistasProveedor.js"></script>
+
+    <script src="../../Controlador/ProductosProveedor.js"></script>
 
 </body>
 

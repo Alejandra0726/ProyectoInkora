@@ -33,8 +33,11 @@
                 <strong>Gestión de productos</strong>
 
                 <span>
+
                     <i class="bi bi-person-circle"></i>
+
                     Administrador
+
                 </span>
 
             </header>
@@ -48,7 +51,8 @@
                     <h1>Productos</h1>
 
                     <p>
-                        Administra los productos de nuestra papelería.
+                        Consulta y supervisa los productos
+                        registrados por nuestros proveedores.
                     </p>
 
                 </div>
@@ -61,7 +65,7 @@
 
                         <p>Productos registrados</p>
 
-                        <strong>120</strong>
+                        <strong id="totalProductos">—</strong>
 
                     </div>
 
@@ -71,7 +75,7 @@
 
                         <p>Stock bajo</p>
 
-                        <strong>8</strong>
+                        <strong id="totalStockBajo">—</strong>
 
                     </div>
 
@@ -81,7 +85,7 @@
 
                         <p>Productos agotados</p>
 
-                        <strong>3</strong>
+                        <strong id="totalAgotados">—</strong>
 
                     </div>
 
@@ -92,13 +96,16 @@
                     <div class="toolbar">
 
                         <input type="search"
-                               placeholder="Buscar producto...">
+                               id="buscarProducto"
+                               placeholder="Buscar producto..."
+                               aria-label="Buscar producto">
 
-                        <a href="Create.html" class="panel-btn">
+                        <a href="../Dashboard/Inventario.html"
+                           class="panel-btn">
 
-                            <i class="bi bi-plus-lg"></i>
+                            <i class="bi bi-boxes"></i>
 
-                            Nuevo producto
+                            Ver inventario
 
                         </a>
 
@@ -111,114 +118,28 @@
                             <thead>
 
                                 <tr>
+
                                     <th>ID</th>
+
                                     <th>Imagen</th>
+
                                     <th>Producto</th>
+
                                     <th>Categoría</th>
+
+                                    <th>Proveedor / Marca</th>
+
                                     <th>Precio</th>
+
                                     <th>Stock</th>
+
                                     <th>Acciones</th>
+
                                 </tr>
 
                             </thead>
 
-                            <tbody>
-
-                                <tr>
-
-                                    <td>1</td>
-
-                                    <td>
-                                        <img class="producto-img"
-                                             src="../../Assets/img/crayolas-inkora.png"
-                                             alt="Crayolas">
-                                    </td>
-
-                                    <td>Crayolas</td>
-                                    <td>Colores</td>
-                                    <td>$12.000</td>
-                                    <td>18</td>
-
-                                    <td>
-
-                                        <a href="Edit.html"
-                                           class="panel-btn">
-                                            <i class="bi bi-pencil"></i>
-                                        </a>
-
-                                        <button type="button"
-                                                class="panel-btn danger"
-                                                disabled>
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-
-                                    </td>
-
-                                </tr>
-
-                                <tr>
-
-                                    <td>2</td>
-
-                                    <td>
-                                        <img class="producto-img"
-                                             src="../../Assets/img/categoria-escolar.webp"
-                                             alt="Artículos escolares">
-                                    </td>
-
-                                    <td>Cuadernos escolares</td>
-                                    <td>Escolar</td>
-                                    <td>$8.500</td>
-                                    <td>8</td>
-
-                                    <td>
-
-                                        <a href="Edit.html"
-                                           class="panel-btn">
-                                            <i class="bi bi-pencil"></i>
-                                        </a>
-
-                                        <button type="button"
-                                                class="panel-btn danger"
-                                                disabled>
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-
-                                    </td>
-
-                                </tr>
-
-                                <tr>
-
-                                    <td>3</td>
-
-                                    <td>
-                                        <img class="producto-img"
-                                             src="../../Assets/img/categoria-oficina.webp"
-                                             alt="Artículos de oficina">
-                                    </td>
-
-                                    <td>Artículos de oficina</td>
-                                    <td>Oficina</td>
-                                    <td>$15.000</td>
-                                    <td>0</td>
-
-                                    <td>
-
-                                        <a href="Edit.html"
-                                           class="panel-btn">
-                                            <i class="bi bi-pencil"></i>
-                                        </a>
-
-                                        <button type="button"
-                                                class="panel-btn danger"
-                                                disabled>
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-
-                                    </td>
-
-                                </tr>
+                            <tbody id="listaProductos">
 
                             </tbody>
 
@@ -228,12 +149,10 @@
 
                 </section>
 
-                <p class="demo-note">
-                    Vista de demostración. Datos ilustrativos.
-                </p>
-
                 <footer class="panel-footer">
+
                     © 2026 INKORA
+
                 </footer>
 
             </div>
@@ -243,6 +162,8 @@
     </div>
 
     <script src="../../Controlador/VistasAdministrador.js"></script>
+
+    <script src="../../Controlador/Productos.js"></script>
 
 </body>
 
