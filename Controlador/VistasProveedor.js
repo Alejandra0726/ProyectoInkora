@@ -1,10 +1,11 @@
 const menuProveedor = document.getElementById("menuProveedor");
 
-if (menuProveedor) {
+
+if(menuProveedor){
 
     menuProveedor.innerHTML = `
 
-        <div class="kores-sidebar-brand">
+        <a href="Dashboard.html" class="proveedor-marca">
 
             <img src="../../Assets/img/logo-inkora.png"
                  alt="INKORA">
@@ -17,233 +18,226 @@ if (menuProveedor) {
 
             </div>
 
-        </div>
+        </a>
 
-        <div class="kores-company">
 
-            <div class="kores-company-logo">
+        <div class="proveedor-identidad">
 
-                Kores
+            <div class="proveedor-identidad-nombre"
+                 id="marcaProveedor">
+
+                Proveedor
 
             </div>
 
-            <p>PORTAL DEL PROVEEDOR</p>
+            <small>PORTAL DEL PROVEEDOR</small>
 
         </div>
 
-        <div class="sidebar-label">
 
-            MENÚ PRINCIPAL
+        <nav class="proveedor-menu">
 
-        </div>
-
-        <nav class="panel-menu">
+            <p>MENÚ PRINCIPAL</p>
 
             <a href="Dashboard.html">
 
-                <i class="bi bi-grid-1x2"></i>
+                <i class="bi bi-grid"></i>
 
-                <span>Resumen</span>
+                Resumen
 
             </a>
+
 
             <a href="Productos.html">
 
                 <i class="bi bi-box-seam"></i>
 
-                <span>Mis productos</span>
+                Mis productos
 
             </a>
+
 
             <a href="CrearProducto.html">
 
                 <i class="bi bi-plus-square"></i>
 
-                <span>Nuevo producto</span>
+                Nuevo producto
 
             </a>
+
 
             <a href="Precios.html">
 
                 <i class="bi bi-tags"></i>
 
-                <span>Gestión de precios</span>
+                Gestión de precios
 
             </a>
+
 
             <a href="StockBajo.html">
 
                 <i class="bi bi-exclamation-triangle"></i>
 
-                <span>Stock bajo</span>
+                Stock bajo
 
             </a>
 
-        </nav>
 
-        <div class="sidebar-separator"></div>
+            <p>GESTIÓN DE REPOSICIÓN</p>
 
-        <div class="sidebar-label">
-
-            GESTIÓN DE REPOSICIÓN
-
-        </div>
-
-        <nav class="panel-menu">
 
             <a href="Solicitudes.html">
 
-                <i class="bi bi-clipboard2-check"></i>
+                <i class="bi bi-clipboard-check"></i>
 
-                <span>Solicitudes</span>
+                Solicitudes
 
             </a>
+
 
             <a href="NuevaSolicitud.html">
 
                 <i class="bi bi-file-earmark-plus"></i>
 
-                <span>Nueva solicitud</span>
+                Nueva solicitud
 
             </a>
 
         </nav>
 
-        <div class="kores-sidebar-bottom">
 
-            <div class="kores-slogan">
+        <div class="proveedor-footer">
 
-                <strong>Kores.</strong>
+            <strong>INKORA</strong>
 
-                <p>
-
-                    Libera<br>
-
-                    tus ideas.
-
-                </p>
-
-                <i class="bi bi-pencil"></i>
-
-                <div class="kores-slogan-line"></div>
-
-            </div>
+            <p>Crea · Imprime · Inspira</p>
 
             <a href="../Account/Login.html"
-               class="kores-logout">
+               class="proveedor-salir">
 
-                <i class="bi bi-box-arrow-right"></i>
+                <i class="bi bi-box-arrow-left"></i>
 
-                <span>Volver al login</span>
+                Volver al inicio de sesión
 
             </a>
+
+            <small>© 2026 INKORA</small>
 
         </div>
 
     `;
 
+
     const paginaActual = window.location.pathname
         .split("/")
         .pop();
 
-    menuProveedor.querySelectorAll("nav a")
-        .forEach(enlace => {
 
-            const paginaEnlace =
-                enlace.getAttribute("href");
+    const enlaces = menuProveedor.querySelectorAll("nav a");
 
-            if (paginaEnlace === paginaActual) {
 
-                enlace.classList.add("active");
+    enlaces.forEach(enlace => {
 
-                enlace.setAttribute(
-                    "aria-current",
-                    "page"
-                );
+        if(enlace.getAttribute("href") === paginaActual){
 
-            }
+            enlace.classList.add("active");
 
-        });
+        }
+
+    });
 
 }
 
 
-// MANEJO DE IMÁGENES
+// CONSULTAR PROVEEDOR AUTENTICADO
 
-const imagenesProveedor = document.querySelectorAll(
+async function cargarIdentidadProveedor(){
 
-    ".premium-product-image img, .kores-hero-image img"
+    try{
 
-);
+        const respuesta = await fetch(
 
-imagenesProveedor.forEach(imagen => {
+            "../../Modelo/gestionarProductos.php?filtro=proveedor"
 
-    function imagenCargada() {
-
-        imagen.hidden = false;
-
-        const icono = imagen.parentElement.querySelector(
-            ".image-placeholder"
         );
 
-        if (icono) {
+        const resultado = await respuesta.json();
 
-            icono.hidden = true;
+
+        if(respuesta.status === 401){
+
+            window.location.href = "../Account/Login.html";
+
+            return;
 
         }
 
-    }
 
-    function imagenNoEncontrada() {
+        if(respuesta.status === 403){
 
-        const respaldo = imagen.dataset.fallback;
+            window.location.href =
+                "../Account/AccesoDenegado.html";
 
-        if (respaldo) {
+            return;
 
-            delete imagen.dataset.fallback;
+        }
 
-            imagen.src = respaldo;
 
-        } else {
+        if(!respuesta.ok || !resultado.success){
 
-            imagen.hidden = true;
-
-            const icono = imagen.parentElement.querySelector(
-                ".image-placeholder"
+            throw new Error(
+                resultado.mensaje || "Error al consultar proveedor"
             );
 
-            if (icono) {
+        }
 
-                icono.hidden = false;
 
-            }
+        const nombre = resultado.proveedor.nombre;
+
+
+        const marca = document.getElementById("marcaProveedor");
+
+
+        if(marca){
+
+            marca.textContent = nombre;
 
         }
 
-    }
 
-    imagen.addEventListener(
-        "load",
-        imagenCargada
-    );
+        const nombreProveedor =
+            document.getElementById("nombreProveedor");
 
-    imagen.addEventListener(
-        "error",
-        imagenNoEncontrada
-    );
 
-    if (imagen.complete) {
+        if(nombreProveedor){
 
-        if (imagen.naturalWidth === 0) {
-
-            imagenNoEncontrada();
-
-        } else {
-
-            imagenCargada();
+            nombreProveedor.textContent = nombre;
 
         }
 
+
+        const bienvenida =
+            document.getElementById("bienvenidaProveedor");
+
+
+        if(bienvenida){
+
+            bienvenida.textContent = "Bienvenido, " + nombre;
+
+        }
+
+    }catch(error){
+
+        console.error(error.message);
+
     }
 
-});
+}
+
+
+if(menuProveedor){
+
+    cargarIdentidadProveedor();
+
+}

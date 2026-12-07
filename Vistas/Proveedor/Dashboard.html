@@ -5,7 +5,8 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Proveedor | INKORA</title>
 
@@ -13,391 +14,227 @@
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet"
-          href="../../Assets/css/inkora-rediseño.css">
+          href="../../Assets/css/proveedor.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/proveedor-general.css">
 
 </head>
 
-<body class="panel-claro">
+<body class="proveedor">
 
-    <div class="nuevo-panel">
+    <div class="panel-layout">
 
-        <!-- MENU LATERAL -->
-
-        <aside class="nuevo-sidebar">
-
-            <a href="Dashboard.html" class="nueva-marca">
-
-                <img src="../../Assets/img/logo-inkora.png"
-                     alt="INKORA">
-
-                <strong>INKORA</strong>
-
-            </a>
-
-            <nav>
-
-                <a href="Dashboard.html" class="active">
-
-                    <i class="bi bi-grid"></i>
-
-                    Resumen
-
-                </a>
-
-                <a href="Productos.html">
-
-                    <i class="bi bi-box-seam"></i>
-
-                    Mis productos
-
-                </a>
-
-                <a href="StockBajo.html">
-
-                    <i class="bi bi-exclamation-triangle"></i>
-
-                    Stock bajo
-
-                </a>
-
-                <a href="Precios.html">
-
-                    <i class="bi bi-tags"></i>
-
-                    Precios
-
-                </a>
-
-                <a href="Solicitudes.html">
-
-                    <i class="bi bi-clipboard-check"></i>
-
-                    Solicitudes
-
-                </a>
-
-                <a href="NuevaSolicitud.html">
-
-                    <i class="bi bi-file-earmark-plus"></i>
-
-                    Nueva solicitud
-
-                </a>
-
-            </nav>
-
-            <div class="nuevo-sidebar-final">
-
-                Proveedor · Kores
-
-                <a href="../Account/Login.html">
-
-                    <i class="bi bi-box-arrow-right"></i>
-
-                    Volver al login
-
-                </a>
-
-            </div>
-
+        <aside class="panel-sidebar"
+               id="menuProveedor">
         </aside>
 
-        <!-- CONTENIDO -->
+        <main class="panel-main">
 
-        <main class="nuevo-panel-main">
+            <header class="panel-topbar">
 
-            <header class="panel-encabezado">
+                <strong>Portal del proveedor</strong>
 
-                <div>
-
-                    <h1>Panel del proveedor</h1>
-
-                    <p>Productos, precios y solicitudes en un vistazo.</p>
-
-                </div>
-
-                <a href="CrearProducto.html" class="btn-azul">
-
-                    Nuevo producto
-
-                </a>
+                <span id="nombreProveedor"></span>
 
             </header>
 
-            <!-- INDICADORES -->
+            <div class="panel-content">
 
-            <section class="nuevos-indicadores">
+                <section class="proveedor-bienvenida">
 
-                <article class="nuevo-indicador">
+                    <div>
 
-                    <p>Productos activos</p>
+                        <span>PORTAL DE PROVEEDORES</span>
 
-                    <strong>46</strong>
+                        <h1 id="bienvenidaProveedor">
+                            Bienvenido
+                        </h1>
 
-                    <small>3 sin movimiento</small>
+                        <p>
+                            Gestiona tus productos, precios,
+                            inventario y solicitudes de reposición.
+                        </p>
 
-                </article>
+                        <a href="Productos.html" class="panel-btn">
 
-                <article class="nuevo-indicador">
+                            <i class="bi bi-box-seam"></i>
 
-                    <p>Solicitudes abiertas</p>
+                            Ver mis productos
 
-                    <strong>7</strong>
-
-                    <small class="alerta">2 urgentes</small>
-
-                </article>
-
-                <article class="nuevo-indicador">
-
-                    <p>Entregas del mes</p>
-
-                    <strong>21</strong>
-
-                    <small>+4 frente al mes anterior</small>
-
-                </article>
-
-                <article class="nuevo-indicador">
-
-                    <p>Stock bajo</p>
-
-                    <strong>5</strong>
-
-                    <small class="alerta">
-
-                        Revisa tus existencias
-
-                    </small>
-
-                </article>
-
-            </section>
-
-            <div class="nuevo-panel-grid">
-
-                <!-- SOLICITUDES -->
-
-                <section class="nueva-tarjeta">
-
-                    <div class="nueva-tarjeta-titulo">
-
-                        <h2>Solicitudes de INKORA</h2>
-
-                        <a href="Solicitudes.html">Ver todo</a>
+                        </a>
 
                     </div>
 
-                    <div class="nueva-tabla-contenedor">
+                    <img src="../../Assets/img/logo-inkora.png"
+                         alt="INKORA">
 
-                        <table class="nueva-tabla">
+                </section>
 
-                            <thead>
 
-                                <tr>
+                <!-- INDICADORES -->
 
-                                    <th>Producto</th>
+                <div class="proveedor-indicadores">
 
-                                    <th>Cantidad</th>
+                    <article class="proveedor-indicador">
 
-                                    <th>Fecha</th>
+                        <i class="bi bi-box-seam"></i>
 
-                                    <th>Estado</th>
+                        <div>
 
-                                </tr>
+                            <p>Mis productos</p>
 
-                            </thead>
+                            <strong id="totalProductos">—</strong>
 
-                            <tbody>
+                        </div>
 
-                                <tr>
+                    </article>
 
-                                    <td>Grafitos HB</td>
 
-                                    <td>120</td>
+                    <article class="proveedor-indicador">
 
-                                    <td>04 dic</td>
+                        <i class="bi bi-boxes"></i>
 
-                                    <td>
+                        <div>
 
-                                        <span class="nuevo-estado amarillo">
+                            <p>Unidades disponibles</p>
 
-                                            Nueva
+                            <strong id="totalUnidades">—</strong>
 
-                                        </span>
+                        </div>
 
-                                    </td>
+                    </article>
 
-                                </tr>
 
-                                <tr>
+                    <article class="proveedor-indicador">
 
-                                    <td>Kolores x24</td>
+                        <i class="bi bi-exclamation-triangle"></i>
 
-                                    <td>60</td>
+                        <div>
 
-                                    <td>03 dic</td>
+                            <p>Stock bajo</p>
 
-                                    <td>
+                            <strong id="totalStockBajo">—</strong>
 
-                                        <span class="nuevo-estado verde">
+                        </div>
 
-                                            Aceptada
+                    </article>
 
-                                        </span>
 
-                                    </td>
+                    <article class="proveedor-indicador">
 
-                                </tr>
+                        <i class="bi bi-box"></i>
 
-                                <tr>
+                        <div>
 
-                                    <td>High Liner Pastel</td>
+                            <p>Productos agotados</p>
 
-                                    <td>200</td>
+                            <strong id="totalAgotados">—</strong>
 
-                                    <td>02 dic</td>
+                        </div>
 
-                                    <td>
+                    </article>
 
-                                        <span class="nuevo-estado verde">
+                </div>
 
-                                            Enviada
 
-                                        </span>
+                <!-- PRODUCTOS -->
 
-                                    </td>
+                <section class="panel-card">
 
-                                </tr>
+                    <div class="proveedor-seccion-titulo">
 
-                                <tr>
+                        <h2>Mi catálogo</h2>
 
-                                    <td>Barra adhesiva</td>
+                        <a href="Productos.html" class="panel-btn">
 
-                                    <td>40</td>
+                            Ver todos
 
-                                    <td>01 dic</td>
+                        </a>
 
-                                    <td>
+                    </div>
 
-                                        <span class="nuevo-estado rojo">
+                    <p id="mensajeResumen" role="status"></p>
 
-                                            Rechazada
-
-                                        </span>
-
-                                    </td>
-
-                                </tr>
-
-                            </tbody>
-
-                        </table>
+                    <div class="proveedor-productos"
+                         id="productosResumen">
 
                     </div>
 
                 </section>
 
-                <!-- STOCK BAJO -->
 
-                <section class="nueva-tarjeta">
+                <!-- ACCESOS RAPIDOS -->
 
-                    <div class="nueva-tarjeta-titulo">
+                <section class="panel-card">
 
-                        <h2>Productos con stock bajo</h2>
+                    <h2>Accesos rápidos</h2>
 
-                    </div>
+                    <div class="proveedor-accesos">
 
-                    <div class="stock-contenido">
+                        <a href="CrearProducto.html">
 
-                        <div class="stock-item">
+                            <i class="bi bi-plus-square"></i>
 
-                            <div class="stock-texto">
+                            <strong>Registrar producto</strong>
 
-                                <span>Kolores x24</span>
+                            <small>Amplía tu catálogo</small>
 
-                                <span>12 uds.</span>
+                        </a>
 
-                            </div>
 
-                            <div class="stock-barra">
+                        <a href="Precios.html">
 
-                                <span class="stock-12 critico"></span>
+                            <i class="bi bi-tags"></i>
 
-                            </div>
+                            <strong>Gestionar precios</strong>
 
-                        </div>
+                            <small>Consulta y actualiza valores</small>
 
-                        <div class="stock-item">
+                        </a>
 
-                            <div class="stock-texto">
 
-                                <span>Grafitos HB</span>
+                        <a href="StockBajo.html">
 
-                                <span>34 uds.</span>
+                            <i class="bi bi-exclamation-triangle"></i>
 
-                            </div>
+                            <strong>Revisar existencias</strong>
 
-                            <div class="stock-barra">
+                            <small>Consulta productos con stock bajo</small>
 
-                                <span class="stock-34"></span>
+                        </a>
 
-                            </div>
 
-                        </div>
+                        <a href="Solicitudes.html">
 
-                        <div class="stock-item">
+                            <i class="bi bi-clipboard-check"></i>
 
-                            <div class="stock-texto">
+                            <strong>Solicitudes</strong>
 
-                                <span>High Liner Pastel</span>
+                            <small>Gestiona tus reposiciones</small>
 
-                                <span>8 uds.</span>
-
-                            </div>
-
-                            <div class="stock-barra">
-
-                                <span class="stock-8 critico"></span>
-
-                            </div>
-
-                        </div>
-
-                        <div class="stock-item">
-
-                            <div class="stock-texto">
-
-                                <span>Barra adhesiva</span>
-
-                                <span>95 uds.</span>
-
-                            </div>
-
-                            <div class="stock-barra">
-
-                                <span class="stock-95"></span>
-
-                            </div>
-
-                        </div>
+                        </a>
 
                     </div>
 
                 </section>
+
+
+                <footer class="panel-footer">
+
+                    © 2026 INKORA · Proveedores
+
+                </footer>
 
             </div>
-
-            <p class="nota-demo">
-
-                Cifras y productos de ejemplo. La información real
-                se consultará posteriormente desde MySQL.
-
-            </p>
 
         </main>
 
     </div>
+
+    <script src="../../Controlador/VistasProveedor.js"></script>
+
+    <script src="../../Controlador/DashboardProveedor.js"></script>
 
 </body>
 

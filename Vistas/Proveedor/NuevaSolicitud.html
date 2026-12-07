@@ -30,9 +30,9 @@
 
             <header class="panel-topbar">
 
-                <strong>Nueva solicitud</strong>
+                <strong>Nueva solicitud de reposición</strong>
 
-                <span>Proveedor · Kores</span>
+                <span id="nombreProveedor"></span>
 
             </header>
 
@@ -40,81 +40,71 @@
 
                 <div class="panel-heading">
 
-                    <span>GESTIÓN DE INVENTARIO</span>
+                    <span>GESTIÓN DE REPOSICIÓN</span>
 
-                    <h1>Solicitar reposición</h1>
+                    <h1>Nueva solicitud</h1>
 
                     <p>
-                        Envía una solicitud al administrador de INKORA.
+                        Envía una solicitud de reposición
+                        al administrador de INKORA.
                     </p>
 
                 </div>
 
+
                 <section class="panel-card">
 
-                    <h2>
+                    <h2>Información de la solicitud</h2>
 
-                        <i class="bi bi-clipboard-plus"></i>
+                    <p id="mensajeSolicitud" role="status"></p>
 
-                        Información de la solicitud
-
-                    </h2>
 
                     <form id="FormSolicitud">
 
                         <div class="form-grid">
 
-                            <div class="form-group">
-
-                                <label for="proveedor">
-                                    Proveedor
-                                </label>
-
-                                <input type="text"
-                                       id="proveedor"
-                                       value="Kores"
-                                       readonly>
-
-                            </div>
-
-                            <div class="form-group">
-
-                                <label for="fechaSolicitud">
-                                    Fecha de solicitud
-                                </label>
-
-                                <input type="date"
-                                       id="fechaSolicitud">
-
-                            </div>
-
                             <div class="form-group full">
 
                                 <label for="id_producto">
-                                    Seleccionar producto
+                                    Producto
                                 </label>
 
-                                <select id="id_producto">
+                                <select id="id_producto" required>
 
                                     <option value="">
-                                        Seleccionar producto
-                                    </option>
-
-                                    <option value="1">
-                                        Colores
-                                    </option>
-
-                                    <option value="2">
-                                        Artículos escolares
-                                    </option>
-
-                                    <option value="3">
-                                        Artículos de oficina
+                                        Selecciona un producto
                                     </option>
 
                                 </select>
 
                             </div>
+
+
+                            <div class="form-group">
+
+                                <label for="stockActual">
+                                    Stock actual
+                                </label>
+
+                                <input type="text"
+                                       id="stockActual"
+                                       readonly>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="stockMinimo">
+                                    Stock mínimo
+                                </label>
+
+                                <input type="text"
+                                       id="stockMinimo"
+                                       readonly>
+
+                            </div>
+
 
                             <div class="form-group">
 
@@ -125,40 +115,47 @@
                                 <input type="number"
                                        id="cantidad"
                                        min="1"
-                                       placeholder="Cantidad de unidades">
+                                       max="2147483647"
+                                       step="1"
+                                       placeholder="Cantidad"
+                                       required>
 
                             </div>
 
+
                             <div class="form-group">
 
-                                <label for="estado">
-                                    Estado inicial
+                                <label for="proveedor">
+                                    Proveedor
                                 </label>
 
                                 <input type="text"
-                                       id="estado"
-                                       value="Pendiente"
+                                       id="proveedor"
                                        readonly>
 
                             </div>
 
+
                             <div class="form-group full">
 
                                 <label for="observacion">
-                                    Observaciones
+                                    Observación
                                 </label>
 
                                 <textarea id="observacion"
-                                          placeholder="Explica el motivo de la solicitud"></textarea>
+                                          maxlength="255"
+                                          placeholder="Describe el motivo de la solicitud"></textarea>
 
                             </div>
 
                         </div>
 
+
                         <div class="form-actions">
 
-                            <button type="button"
+                            <button type="submit"
                                     class="panel-btn"
+                                    id="btnEnviar"
                                     disabled>
 
                                 <i class="bi bi-send"></i>
@@ -180,12 +177,11 @@
 
                 </section>
 
-                <p class="demo-note">
-                    Formulario de demostración. No envía solicitudes reales.
-                </p>
 
                 <footer class="panel-footer">
+
                     © 2026 INKORA · Proveedores
+
                 </footer>
 
             </div>
@@ -195,6 +191,8 @@
     </div>
 
     <script src="../../Controlador/VistasProveedor.js"></script>
+
+    <script src="../../Controlador/NuevaSolicitud.js"></script>
 
 </body>
 

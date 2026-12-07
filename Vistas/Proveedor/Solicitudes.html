@@ -8,7 +8,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Solicitudes | INKORA</title>
+    <title>Mis solicitudes | INKORA</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -32,7 +32,7 @@
 
                 <strong>Solicitudes de reposición</strong>
 
-                <span>Proveedor · Kores</span>
+                <span id="nombreProveedor"></span>
 
             </header>
 
@@ -50,43 +50,63 @@
 
                 </div>
 
-                <div class="panel-grid">
 
-                    <article class="indicador">
+                <!-- INDICADORES -->
+
+                <div class="proveedor-indicadores">
+
+                    <article class="proveedor-indicador">
+
+                        <i class="bi bi-clipboard"></i>
+
+                        <div>
+                            <p>Total solicitudes</p>
+                            <strong id="totalSolicitudes">—</strong>
+                        </div>
+
+                    </article>
+
+                    <article class="proveedor-indicador">
 
                         <i class="bi bi-clock-history"></i>
 
-                        <p>Pendientes</p>
-
-                        <strong>2</strong>
+                        <div>
+                            <p>Pendientes</p>
+                            <strong id="totalPendientes">—</strong>
+                        </div>
 
                     </article>
 
-                    <article class="indicador">
+                    <article class="proveedor-indicador">
 
                         <i class="bi bi-check-circle"></i>
 
-                        <p>Aprobadas</p>
-
-                        <strong>4</strong>
+                        <div>
+                            <p>Aprobadas</p>
+                            <strong id="totalAprobadas">—</strong>
+                        </div>
 
                     </article>
 
-                    <article class="indicador">
+                    <article class="proveedor-indicador">
 
                         <i class="bi bi-x-circle"></i>
 
-                        <p>Rechazadas</p>
-
-                        <strong>1</strong>
+                        <div>
+                            <p>Rechazadas</p>
+                            <strong id="totalRechazadas">—</strong>
+                        </div>
 
                     </article>
 
                 </div>
 
+
+                <!-- HISTORIAL -->
+
                 <section class="panel-card">
 
-                    <div class="toolbar">
+                    <div class="proveedor-seccion-titulo">
 
                         <h2>Historial de solicitudes</h2>
 
@@ -101,6 +121,36 @@
 
                     </div>
 
+
+                    <div class="toolbar">
+
+                        <input type="search"
+                               id="buscarSolicitud"
+                               placeholder="Buscar producto...">
+
+                        <select id="filtroEstado">
+
+                            <option value="todos">
+                                Todos los estados
+                            </option>
+
+                            <option value="pendiente">
+                                Pendientes
+                            </option>
+
+                            <option value="aprobado">
+                                Aprobadas
+                            </option>
+
+                            <option value="rechazado">
+                                Rechazadas
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
                     <div class="table-container">
 
                         <table class="panel-table">
@@ -112,70 +162,14 @@
                                     <th>Fecha</th>
                                     <th>Producto</th>
                                     <th>Cantidad</th>
+                                    <th>Observación</th>
                                     <th>Estado</th>
                                     <th>Respuesta</th>
                                 </tr>
 
                             </thead>
 
-                            <tbody>
-
-                                <tr>
-
-                                    <td>001</td>
-                                    <td>04/12/2026</td>
-                                    <td>Colores</td>
-                                    <td>24</td>
-
-                                    <td>
-
-                                        <span class="estado amarillo">
-                                            Pendiente
-                                        </span>
-
-                                    </td>
-
-                                    <td>Sin respuesta</td>
-
-                                </tr>
-
-                                <tr>
-
-                                    <td>002</td>
-                                    <td>03/12/2026</td>
-                                    <td>Artículos escolares</td>
-                                    <td>15</td>
-
-                                    <td>
-
-                                        <span class="estado verde">
-                                            Aprobada
-                                        </span>
-
-                                    </td>
-
-                                    <td>Solicitud autorizada</td>
-
-                                </tr>
-
-                                <tr>
-
-                                    <td>003</td>
-                                    <td>02/12/2026</td>
-                                    <td>Artículos de oficina</td>
-                                    <td>10</td>
-
-                                    <td>
-
-                                        <span class="estado rojo">
-                                            Rechazada
-                                        </span>
-
-                                    </td>
-
-                                    <td>Revisar cantidad solicitada</td>
-
-                                </tr>
+                            <tbody id="listaSolicitudes">
 
                             </tbody>
 
@@ -183,14 +177,15 @@
 
                     </div>
 
+                    <p id="mensajeSolicitudes"></p>
+
                 </section>
 
-                <p class="demo-note">
-                    Solicitudes y respuestas de demostración.
-                </p>
 
                 <footer class="panel-footer">
+
                     © 2026 INKORA · Proveedores
+
                 </footer>
 
             </div>
@@ -200,6 +195,8 @@
     </div>
 
     <script src="../../Controlador/VistasProveedor.js"></script>
+
+    <script src="../../Controlador/SolicitudesProveedor.js"></script>
 
 </body>
 
