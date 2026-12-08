@@ -2,11 +2,8 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Nueva solicitud | INKORA</title>
 
@@ -16,145 +13,383 @@
     <link rel="stylesheet"
           href="../../Assets/css/proveedor.css">
 
+    <link rel="stylesheet"
+          href="../../Assets/css/proveedor-premium.css?v=7">
 </head>
 
-<body class="proveedor">
+<body class="ip-body">
 
-    <div class="panel-layout">
+    <div class="ip-layout">
 
-        <aside class="panel-sidebar"
-               id="menuProveedor">
-        </aside>
+        <aside class="ip-sidebar" id="menuProveedor"></aside>
 
-        <main class="panel-main">
+        <main class="ip-main">
 
-            <header class="panel-topbar">
+            <div class="ip-content">
 
-                <strong>Nueva solicitud de reposición</strong>
+                <!-- ENCABEZADO -->
 
-                <span id="nombreProveedor"></span>
+                <section class="ip-page-heading">
 
-            </header>
+                    <div>
 
-            <div class="panel-content">
+                        <span class="ip-eyebrow">
+                            GESTIÓN DE REPOSICIÓN
+                        </span>
 
-                <div class="panel-heading">
+                        <h1>Nueva solicitud.</h1>
 
-                    <span>GESTIÓN DE REPOSICIÓN</span>
+                        <p>
+                            Gestiona las necesidades de inventario
+                            y mantén disponibles tus productos.
+                        </p>
 
-                    <h1>Nueva solicitud</h1>
+                    </div>
 
-                    <p>
-                        Envía una solicitud de reposición
-                        al administrador de INKORA.
-                    </p>
+                    <a href="Solicitudes.html"
+                       class="ip-button ip-secondary">
 
-                </div>
+                        <i class="bi bi-arrow-left"></i>
 
+                        Ver mis solicitudes
 
-                <section class="panel-card">
+                    </a>
 
-                    <h2>Información de la solicitud</h2>
-
-                    <p id="mensajeSolicitud" role="status"></p>
-
-
-                    <form id="FormSolicitud">
-
-                        <div class="form-grid">
-
-                            <div class="form-group full">
-
-                                <label for="id_producto">
-                                    Producto
-                                </label>
-
-                                <select id="id_producto" required>
-
-                                    <option value="">
-                                        Selecciona un producto
-                                    </option>
-
-                                </select>
-
-                            </div>
+                </section>
 
 
-                            <div class="form-group">
+                <!-- FORMULARIO -->
 
-                                <label for="stockActual">
-                                    Stock actual
-                                </label>
+                <form id="FormSolicitud">
 
-                                <input type="text"
-                                       id="stockActual"
-                                       readonly>
+                    <div class="ip-editor-layout">
 
-                            </div>
+                        <div class="ip-editor-main">
+
+                            <!-- PRODUCTO -->
+
+                            <section class="ip-card">
+
+                                <div class="ip-form-section-heading">
+
+                                    <span class="ip-step-number">01</span>
+
+                                    <div>
+
+                                        <h2>Selecciona el producto</h2>
+
+                                        <p>
+                                            Identifica el producto que necesita reposición.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-grid">
+
+                                    <div class="form-group full">
+
+                                        <label for="id_producto">
+                                            Producto
+                                        </label>
+
+                                        <select id="id_producto" required>
+
+                                            <option value="">
+                                                Selecciona un producto
+                                            </option>
+
+                                        </select>
+
+                                        <small>
+                                            Selecciona un producto de tu catálogo.
+                                        </small>
+
+                                    </div>
+
+                                    <div class="form-group full">
+
+                                        <label for="proveedor">
+                                            Proveedor
+                                        </label>
+
+                                        <input type="text"
+                                               id="proveedor"
+                                               readonly>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
 
 
-                            <div class="form-group">
+                            <!-- INVENTARIO ACTUAL -->
 
-                                <label for="stockMinimo">
-                                    Stock mínimo
-                                </label>
+                            <section class="ip-card">
 
-                                <input type="text"
-                                       id="stockMinimo"
-                                       readonly>
+                                <div class="ip-form-section-heading">
 
-                            </div>
+                                    <span class="ip-step-number">02</span>
+
+                                    <div>
+
+                                        <h2>Estado de inventario</h2>
+
+                                        <p>
+                                            Consulta las existencias del producto seleccionado.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-grid">
+
+                                    <div class="form-group ip-stock-field">
+
+                                        <label for="stockActual">
+                                            Stock actual
+                                        </label>
+
+                                        <input type="text"
+                                               id="stockActual"
+                                               readonly>
+
+                                        <small>Unidades disponibles.</small>
+
+                                    </div>
+
+                                    <div class="form-group ip-stock-field">
+
+                                        <label for="stockMinimo">
+                                            Stock mínimo
+                                        </label>
+
+                                        <input type="text"
+                                               id="stockMinimo"
+                                               readonly>
+
+                                        <small>
+                                            Límite registrado de existencias.
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
 
 
-                            <div class="form-group">
+                            <!-- INFORMACION SOLICITUD -->
 
-                                <label for="cantidad">
-                                    Cantidad solicitada
-                                </label>
+                            <section class="ip-card">
 
-                                <input type="number"
-                                       id="cantidad"
-                                       min="1"
-                                       max="2147483647"
-                                       step="1"
-                                       placeholder="Cantidad"
-                                       required>
+                                <div class="ip-form-section-heading">
 
-                            </div>
+                                    <span class="ip-step-number">03</span>
 
+                                    <div>
 
-                            <div class="form-group">
+                                        <h2>Detalles de reposición</h2>
 
-                                <label for="proveedor">
-                                    Proveedor
-                                </label>
+                                        <p>
+                                            Indica la cantidad y el motivo de tu solicitud.
+                                        </p>
 
-                                <input type="text"
-                                       id="proveedor"
-                                       readonly>
+                                    </div>
 
-                            </div>
+                                </div>
 
+                                <div class="form-grid">
 
-                            <div class="form-group full">
+                                    <div class="form-group full">
 
-                                <label for="observacion">
-                                    Observación
-                                </label>
+                                        <label for="cantidad">
+                                            Cantidad solicitada
+                                        </label>
 
-                                <textarea id="observacion"
-                                          maxlength="255"
-                                          placeholder="Describe el motivo de la solicitud"></textarea>
+                                        <input type="number"
+                                               id="cantidad"
+                                               min="1"
+                                               max="2147483647"
+                                               step="1"
+                                               placeholder="Número de unidades"
+                                               required>
 
-                            </div>
+                                        <small>
+                                            Ingresa la cantidad de unidades requeridas.
+                                        </small>
+
+                                    </div>
+
+                                    <div class="form-group full">
+
+                                        <label for="observacion">
+                                            Observación
+                                        </label>
+
+                                        <textarea id="observacion"
+                                                  maxlength="255"
+                                                  placeholder="Describe el motivo de la solicitud."></textarea>
+
+                                        <small>
+                                            Máximo 255 caracteres.
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
 
                         </div>
 
 
-                        <div class="form-actions">
+                        <!-- INFORMACION LATERAL -->
+
+                        <aside class="ip-editor-side">
+
+                            <section class="ip-card ip-request-summary">
+
+                                <div class="ip-request-art">
+
+                                    <i class="bi bi-clipboard-check"></i>
+
+                                </div>
+
+                                <span class="ip-eyebrow">
+                                    REPOSICIÓN COMERCIAL
+                                </span>
+
+                                <h2>Mantén tu catálogo disponible.</h2>
+
+                                <p>
+                                    La gestión oportuna de tus existencias
+                                    ayuda a mantener la continuidad comercial.
+                                </p>
+
+                            </section>
+
+
+                            <section class="ip-card">
+
+                                <div class="ip-card-header">
+
+                                    <div>
+
+                                        <h2>Proceso de solicitud</h2>
+
+                                        <p>Conoce los siguientes pasos.</p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="ip-timeline">
+
+                                    <div class="ip-timeline-item">
+
+                                        <span>
+
+                                            <i class="bi bi-send"></i>
+
+                                        </span>
+
+                                        <div>
+
+                                            <h3>Envío de información</h3>
+
+                                            <p>
+                                                Registra los datos de la reposición.
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="ip-timeline-item">
+
+                                        <span>
+
+                                            <i class="bi bi-clock-history"></i>
+
+                                        </span>
+
+                                        <div>
+
+                                            <h3>Revisión</h3>
+
+                                            <p>
+                                                El administrador revisa tu solicitud.
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="ip-timeline-item">
+
+                                        <span>
+
+                                            <i class="bi bi-clipboard-check"></i>
+
+                                        </span>
+
+                                        <div>
+
+                                            <h3>Respuesta</h3>
+
+                                            <p>
+                                                Consulta el resultado en Mis solicitudes.
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+                        </aside>
+
+                    </div>
+
+
+                    <!-- MENSAJES -->
+
+                    <p id="mensajeSolicitud"
+                       class="ip-feedback"
+                       role="status"></p>
+
+
+                    <!-- BOTONES -->
+
+                    <div class="ip-form-bottom">
+
+                        <div>
+
+                            <strong>Enviar al administrador</strong>
+
+                            <p>
+                                Verifica la información antes de continuar.
+                            </p>
+
+                        </div>
+
+                        <div class="ip-form-buttons">
+
+                            <a href="Solicitudes.html"
+                               class="panel-btn secondary ip-secondary">
+
+                                Cancelar
+
+                            </a>
 
                             <button type="submit"
-                                    class="panel-btn"
+                                    class="panel-btn ip-primary"
                                     id="btnEnviar"
                                     disabled>
 
@@ -164,23 +399,17 @@
 
                             </button>
 
-                            <a href="Solicitudes.html"
-                               class="panel-btn secondary">
-
-                                Cancelar
-
-                            </a>
-
                         </div>
 
-                    </form>
+                    </div>
 
-                </section>
+                </form>
 
+                <footer class="ip-footer">
 
-                <footer class="panel-footer">
+                    <strong>INKORA</strong>
 
-                    © 2026 INKORA · Proveedores
+                    <p>Gestión de reposición</p>
 
                 </footer>
 
@@ -190,7 +419,7 @@
 
     </div>
 
-    <script src="../../Controlador/VistasProveedor.js"></script>
+    <script src="../../Controlador/VistasProveedor.js?v=7"></script>
 
     <script src="../../Controlador/NuevaSolicitud.js"></script>
 

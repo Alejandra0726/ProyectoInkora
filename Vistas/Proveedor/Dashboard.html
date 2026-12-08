@@ -2,228 +2,460 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Proveedor | INKORA</title>
+    <title>Portal de proveedores | INKORA</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet"
-          href="../../Assets/css/proveedor.css">
-
-    <link rel="stylesheet"
-          href="../../Assets/css/proveedor-general.css">
-
+          href="../../Assets/css/proveedor-premium.css?v=6">
 </head>
 
-<body class="proveedor">
+<body class="ip-body">
 
-    <div class="panel-layout">
+    <header class="ip-header">
 
-        <aside class="panel-sidebar"
-               id="menuProveedor">
-        </aside>
+        <div class="ip-header-left">
 
-        <main class="panel-main">
+            <button type="button"
+                    id="toggleMenuProveedor"
+                    class="ip-icon-button"
+                    aria-label="Mostrar u ocultar menú"
+                    aria-controls="menuProveedor"
+                    aria-expanded="true">
+                <i class="bi bi-list"></i>
+            </button>
 
-            <header class="panel-topbar">
+            <a href="Dashboard.html" class="ip-logo">
+                <img src="../../Assets/img/logo-inkora.png" alt="INKORA">
+                <div>
+                    <strong>INKORA</strong>
+                    <span>Crea, imprime, inspira.</span>
+                </div>
+            </a>
 
-                <strong>Portal del proveedor</strong>
+        </div>
 
-                <span id="nombreProveedor"></span>
+        <div class="ip-header-center">
+            <strong>INKORA</strong>
+            <i class="bi bi-chevron-right"></i>
+            <span>Portal de proveedores</span>
+        </div>
 
-            </header>
+        <div class="ip-header-right">
 
-            <div class="panel-content">
+            <span id="fechaActualProveedor" class="ip-fecha"></span>
 
-                <section class="proveedor-bienvenida">
+            <div class="ip-header-separator"></div>
+
+            <div class="ip-account">
+
+                <div class="ip-avatar">
+                    <i class="bi bi-building"></i>
+                </div>
+
+                <div class="ip-account-info">
+                    <strong id="nombreProveedor" data-nombre-proveedor>
+                        Proveedor
+                    </strong>
+                    <small>Aliado comercial</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="ip-overlay" id="overlayProveedor" hidden></div>
+
+    <div class="ip-layout">
+
+        <aside class="ip-sidebar" id="menuProveedor"></aside>
+
+        <main class="ip-main">
+
+            <div class="ip-content">
+
+                <div class="ip-breadcrumb">
+                    Portal de proveedores
+                    <i class="bi bi-chevron-right"></i>
+                    <span>Resumen general</span>
+                </div>
+
+                <section class="ip-page-heading">
 
                     <div>
+                        <span class="ip-eyebrow">TU ESPACIO COMERCIAL</span>
 
-                        <span>PORTAL DE PROVEEDORES</span>
-
-                        <h1 id="bienvenidaProveedor">
-                            Bienvenido
+                        <h1>
+                            Bienvenido,
+                            <span data-nombre-proveedor>Proveedor</span>.
                         </h1>
 
                         <p>
-                            Gestiona tus productos, precios,
-                            inventario y solicitudes de reposición.
+                            Todo lo que necesitas para gestionar tu negocio.
+                        </p>
+                    </div>
+
+                    <a href="CrearProducto.html"
+                       class="ip-button ip-primary">
+                        <i class="bi bi-plus-lg"></i>
+                        Nuevo producto
+                    </a>
+
+                </section>
+
+                <!-- PORTADA COMERCIAL -->
+
+                <section class="ip-hero">
+
+                    <div class="ip-hero-content">
+
+                        <span class="ip-hero-label">
+                            <span></span>
+                            ALIANZAS COMERCIALES
+                        </span>
+
+                        <h2>Grandes productos. Grandes posibilidades.</h2>
+
+                        <p>
+                            Impulsa tu catálogo y transforma
+                            cada oportunidad en crecimiento.
                         </p>
 
-                        <a href="Productos.html" class="panel-btn">
-
-                            <i class="bi bi-box-seam"></i>
-
-                            Ver mis productos
-
+                        <a href="Productos.html"
+                           class="ip-button ip-brand-button">
+                            Explorar mi catálogo
+                            <i class="bi bi-arrow-right"></i>
                         </a>
 
                     </div>
 
-                    <img src="../../Assets/img/logo-inkora.png"
-                         alt="INKORA">
+                    <div class="ip-hero-visual" id="carruselProveedor">
+
+                        <span class="ip-hero-brand" data-nombre-proveedor>
+                            Proveedor
+                        </span>
+
+                        <div class="ip-hero-placeholder"
+                             id="carruselProveedorVacio">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                        <img id="imagenCarruselProveedor"
+                             alt="Producto del proveedor"
+                             hidden>
+
+                        <div class="ip-carousel-caption"
+                             id="nombreCarruselProveedor">
+                        </div>
+
+                        <div class="ip-carousel-controls"
+                             id="controlesCarruselProveedor"
+                             hidden>
+
+                            <button type="button"
+                                    id="anteriorProveedor"
+                                    aria-label="Anterior">
+                                <i class="bi bi-chevron-left"></i>
+                            </button>
+
+                            <button type="button"
+                                    id="pausarProveedor"
+                                    aria-label="Pausar carrusel">
+                                <i class="bi bi-pause-fill"></i>
+                            </button>
+
+                            <button type="button"
+                                    id="siguienteProveedor"
+                                    aria-label="Siguiente">
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+
+                        </div>
+
+                        <div id="indicadoresCarruselProveedor"
+                             class="ip-carousel-dots">
+                        </div>
+
+                    </div>
 
                 </section>
-
 
                 <!-- INDICADORES -->
 
-                <div class="proveedor-indicadores">
+                <section class="ip-indicators">
 
-                    <article class="proveedor-indicador">
+                    <a href="Productos.html" class="ip-indicator">
 
-                        <i class="bi bi-box-seam"></i>
-
-                        <div>
-
-                            <p>Mis productos</p>
-
-                            <strong id="totalProductos">—</strong>
-
+                        <div class="ip-indicator-top">
+                            <span class="ip-indicator-icon blue">
+                                <i class="bi bi-box-seam"></i>
+                            </span>
+                            <i class="bi bi-arrow-up-right"></i>
                         </div>
 
-                    </article>
+                        <p>Mis productos</p>
+                        <strong id="totalProductosProveedor">—</strong>
+                        <small>Referencias registradas</small>
 
+                    </a>
 
-                    <article class="proveedor-indicador">
+                    <a href="Productos.html" class="ip-indicator">
 
-                        <i class="bi bi-boxes"></i>
-
-                        <div>
-
-                            <p>Unidades disponibles</p>
-
-                            <strong id="totalUnidades">—</strong>
-
+                        <div class="ip-indicator-top">
+                            <span class="ip-indicator-icon purple">
+                                <i class="bi bi-boxes"></i>
+                            </span>
+                            <i class="bi bi-arrow-up-right"></i>
                         </div>
 
-                    </article>
+                        <p>Unidades en inventario</p>
+                        <strong id="totalUnidadesProveedor">—</strong>
+                        <small>Existencias actuales</small>
 
+                    </a>
 
-                    <article class="proveedor-indicador">
+                    <a href="StockBajo.html" class="ip-indicator">
 
-                        <i class="bi bi-exclamation-triangle"></i>
-
-                        <div>
-
-                            <p>Stock bajo</p>
-
-                            <strong id="totalStockBajo">—</strong>
-
+                        <div class="ip-indicator-top">
+                            <span class="ip-indicator-icon orange">
+                                <i class="bi bi-exclamation-triangle"></i>
+                            </span>
+                            <i class="bi bi-arrow-up-right"></i>
                         </div>
 
-                    </article>
+                        <p>Stock bajo</p>
+                        <strong id="totalStockBajoProveedor">—</strong>
+                        <small>Requieren atención</small>
 
+                    </a>
 
-                    <article class="proveedor-indicador">
+                    <a href="StockBajo.html" class="ip-indicator">
 
-                        <i class="bi bi-box"></i>
-
-                        <div>
-
-                            <p>Productos agotados</p>
-
-                            <strong id="totalAgotados">—</strong>
-
+                        <div class="ip-indicator-top">
+                            <span class="ip-indicator-icon red">
+                                <i class="bi bi-box"></i>
+                            </span>
+                            <i class="bi bi-arrow-up-right"></i>
                         </div>
 
-                    </article>
+                        <p>Agotados</p>
+                        <strong id="totalAgotadosProveedor">—</strong>
+                        <small>Sin existencias</small>
 
-                </div>
-
-
-                <!-- PRODUCTOS -->
-
-                <section class="panel-card">
-
-                    <div class="proveedor-seccion-titulo">
-
-                        <h2>Mi catálogo</h2>
-
-                        <a href="Productos.html" class="panel-btn">
-
-                            Ver todos
-
-                        </a>
-
-                    </div>
-
-                    <p id="mensajeResumen" role="status"></p>
-
-                    <div class="proveedor-productos"
-                         id="productosResumen">
-
-                    </div>
+                    </a>
 
                 </section>
 
+                <!-- INVENTARIO Y REPOSICION -->
 
-                <!-- ACCESOS RAPIDOS -->
+                <section class="ip-analysis">
 
-                <section class="panel-card">
+                    <article class="ip-card">
 
-                    <h2>Accesos rápidos</h2>
+                        <div class="ip-card-header">
+                            <div>
+                                <h2>Estado del inventario</h2>
+                                <p>Disponibilidad de tus productos.</p>
+                            </div>
+                            <i class="bi bi-bar-chart"></i>
+                        </div>
 
-                    <div class="proveedor-accesos">
+                        <div class="ip-chart">
 
-                        <a href="CrearProducto.html">
+                            <div class="ip-chart-row">
 
-                            <i class="bi bi-plus-square"></i>
+                                <div class="ip-chart-label">
+                                    <span>Disponibles</span>
+                                    <strong id="cantidadDisponible">—</strong>
+                                </div>
 
-                            <strong>Registrar producto</strong>
+                                <div class="ip-chart-track">
+                                    <span id="barraDisponible"
+                                          class="ip-chart-fill disponible">
+                                    </span>
+                                </div>
 
-                            <small>Amplía tu catálogo</small>
+                            </div>
 
+                            <div class="ip-chart-row">
+
+                                <div class="ip-chart-label">
+                                    <span>Stock bajo</span>
+                                    <strong id="cantidadStockBajo">—</strong>
+                                </div>
+
+                                <div class="ip-chart-track">
+                                    <span id="barraStockBajo"
+                                          class="ip-chart-fill bajo">
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <div class="ip-chart-row">
+
+                                <div class="ip-chart-label">
+                                    <span>Agotados</span>
+                                    <strong id="cantidadAgotado">—</strong>
+                                </div>
+
+                                <div class="ip-chart-track">
+                                    <span id="barraAgotado"
+                                          class="ip-chart-fill agotado">
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <p id="avisoInventarioProveedor"
+                           class="ip-inventory-note"
+                           hidden>
+                        </p>
+
+                        <a href="StockBajo.html" class="ip-text-link">
+                            Consultar inventario
+                            <i class="bi bi-arrow-right"></i>
                         </a>
 
+                    </article>
 
-                        <a href="Precios.html">
+                    <article class="ip-card">
 
-                            <i class="bi bi-tags"></i>
-
-                            <strong>Gestionar precios</strong>
-
-                            <small>Consulta y actualiza valores</small>
-
-                        </a>
-
-
-                        <a href="StockBajo.html">
-
-                            <i class="bi bi-exclamation-triangle"></i>
-
-                            <strong>Revisar existencias</strong>
-
-                            <small>Consulta productos con stock bajo</small>
-
-                        </a>
-
-
-                        <a href="Solicitudes.html">
-
+                        <div class="ip-card-header">
+                            <div>
+                                <h2>Gestión de reposición</h2>
+                                <p>Organiza tus solicitudes comerciales.</p>
+                            </div>
                             <i class="bi bi-clipboard-check"></i>
+                        </div>
 
-                            <strong>Solicitudes</strong>
+                        <div class="ip-empty">
 
-                            <small>Gestiona tus reposiciones</small>
+                            <i class="bi bi-clipboard-data"></i>
 
+                            <p>
+                                Consulta el historial y realiza
+                                seguimiento a tus solicitudes.
+                            </p>
+
+                            <a href="Solicitudes.html" class="ip-text-link">
+                                Ver mis solicitudes
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+
+                            <a href="NuevaSolicitud.html"
+                               class="ip-button ip-primary">
+                                Nueva solicitud
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- CATALOGO -->
+
+                <section>
+
+                    <div class="ip-section-heading">
+
+                        <div>
+                            <span class="ip-eyebrow">TU COLECCIÓN</span>
+                            <h2>Descubre tu catálogo.</h2>
+                            <p>
+                                Productos de
+                                <strong data-nombre-proveedor>tu marca</strong>.
+                            </p>
+                        </div>
+
+                        <a href="Productos.html" class="ip-text-link">
+                            Ver todos
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                    <div id="mensajeCatalogoProveedor"
+                         class="ip-empty">
+                        <i class="bi bi-box-seam"></i>
+                        <p>Cargando productos...</p>
+                    </div>
+
+                    <div id="catalogoProveedorDashboard"
+                         class="ip-product-grid">
+                    </div>
+
+                </section>
+
+                <!-- ACCESOS DIRECTOS -->
+
+                <section>
+
+                    <div class="ip-section-heading">
+                        <div>
+                            <span class="ip-eyebrow">HERRAMIENTAS</span>
+                            <h2>Gestiona tu negocio.</h2>
+                        </div>
+                    </div>
+
+                    <div class="ip-quick-grid">
+
+                        <a href="CrearProducto.html" class="ip-quick-card">
+                            <i class="bi bi-plus-square"></i>
+                            <h3>Registrar producto</h3>
+                            <p>Amplía tu catálogo comercial.</p>
+                            <span>
+                                Comenzar
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+                        </a>
+
+                        <a href="Precios.html" class="ip-quick-card">
+                            <i class="bi bi-tags"></i>
+                            <h3>Precios</h3>
+                            <p>Actualiza tus valores comerciales.</p>
+                            <span>
+                                Gestionar
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+                        </a>
+
+                        <a href="StockBajo.html" class="ip-quick-card">
+                            <i class="bi bi-boxes"></i>
+                            <h3>Inventario</h3>
+                            <p>Supervisa tus existencias.</p>
+                            <span>
+                                Consultar
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+                        </a>
+
+                        <a href="Solicitudes.html" class="ip-quick-card">
+                            <i class="bi bi-clipboard-check"></i>
+                            <h3>Solicitudes</h3>
+                            <p>Gestiona la reposición.</p>
+                            <span>
+                                Revisar
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
                         </a>
 
                     </div>
 
                 </section>
 
-
-                <footer class="panel-footer">
-
-                    © 2026 INKORA · Proveedores
-
+                <footer class="ip-footer">
+                    <strong>INKORA</strong>
+                    <p>Portal de aliados comerciales</p>
                 </footer>
 
             </div>
@@ -232,10 +464,9 @@
 
     </div>
 
-    <script src="../../Controlador/VistasProveedor.js"></script>
-
+    <script src="../../Controlador/ProveedorVisual.js"></script>
+    <script src="../../Controlador/VistasProveedor.js?v=6"></script>
     <script src="../../Controlador/DashboardProveedor.js"></script>
 
 </body>
-
 </html>

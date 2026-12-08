@@ -2,13 +2,10 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Stock bajo | INKORA</title>
+    <title>Control de stock | INKORA</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -16,163 +13,266 @@
     <link rel="stylesheet"
           href="../../Assets/css/proveedor.css">
 
+    <link rel="stylesheet"
+          href="../../Assets/css/proveedor-premium.css?v=7">
 </head>
 
-<body class="proveedor">
+<body class="ip-body">
 
-    <div class="panel-layout">
+    <div class="ip-layout">
 
-        <aside class="panel-sidebar"
-               id="menuProveedor">
-        </aside>
+        <aside class="ip-sidebar" id="menuProveedor"></aside>
 
-        <main class="panel-main">
+        <main class="ip-main">
 
-            <header class="panel-topbar">
+            <div class="ip-content">
 
-                <strong>Control de existencias</strong>
+                <!-- ENCABEZADO -->
 
-                <span id="nombreProveedor"></span>
+                <section class="ip-page-heading">
 
-            </header>
+                    <div>
 
-            <div class="panel-content">
+                        <span class="ip-eyebrow">
+                            GESTIÓN DE INVENTARIO
+                        </span>
 
-                <div class="panel-heading">
+                        <h1>Control de existencias.</h1>
 
-                    <span>GESTIÓN DE INVENTARIO</span>
+                        <p>
+                            Conoce la disponibilidad de tus productos
+                            y anticipa tus necesidades de reposición.
+                        </p>
 
-                    <h1>Stock bajo</h1>
+                    </div>
 
-                    <p>
-                        Identifica los productos que necesitan reposición.
-                    </p>
+                    <a href="NuevaSolicitud.html"
+                       class="ip-button ip-primary">
 
-                </div>
+                        <i class="bi bi-plus-lg"></i>
+
+                        Solicitar reposición
+
+                    </a>
+
+                </section>
 
 
-                <!-- INDICADORES -->
+                <!-- INDICADORES REALES -->
 
-                <div class="proveedor-indicadores">
+                <section class="ip-indicators">
 
-                    <article class="proveedor-indicador">
+                    <article class="ip-indicator">
 
-                        <i class="bi bi-box-seam"></i>
+                        <div class="ip-indicator-top">
 
-                        <div>
+                            <span class="ip-indicator-icon blue">
 
-                            <p>Mis productos</p>
+                                <i class="bi bi-box-seam"></i>
 
-                            <strong id="totalProductos">—</strong>
+                            </span>
 
                         </div>
+
+                        <p>Mis productos</p>
+
+                        <strong id="totalProductos">—</strong>
+
+                        <small>Referencias registradas</small>
 
                     </article>
 
 
-                    <article class="proveedor-indicador">
+                    <article class="ip-indicator">
 
-                        <i class="bi bi-check-circle"></i>
+                        <div class="ip-indicator-top">
 
-                        <div>
+                            <span class="ip-indicator-icon green">
 
-                            <p>Productos disponibles</p>
+                                <i class="bi bi-check-circle"></i>
 
-                            <strong id="totalDisponibles">—</strong>
+                            </span>
 
                         </div>
+
+                        <p>Disponibles</p>
+
+                        <strong id="totalDisponibles">—</strong>
+
+                        <small>Existencias suficientes</small>
 
                     </article>
 
 
-                    <article class="proveedor-indicador">
+                    <article class="ip-indicator">
 
-                        <i class="bi bi-exclamation-triangle"></i>
+                        <div class="ip-indicator-top">
 
-                        <div>
+                            <span class="ip-indicator-icon orange">
 
-                            <p>Stock bajo</p>
+                                <i class="bi bi-exclamation-triangle"></i>
 
-                            <strong id="totalStockBajo">—</strong>
+                            </span>
 
                         </div>
+
+                        <p>Stock bajo</p>
+
+                        <strong id="totalStockBajo">—</strong>
+
+                        <small>Requieren atención</small>
 
                     </article>
 
 
-                    <article class="proveedor-indicador">
+                    <article class="ip-indicator">
 
-                        <i class="bi bi-x-circle"></i>
+                        <div class="ip-indicator-top">
 
-                        <div>
+                            <span class="ip-indicator-icon red">
 
-                            <p>Agotados</p>
+                                <i class="bi bi-x-circle"></i>
 
-                            <strong id="totalAgotados">—</strong>
+                            </span>
 
                         </div>
 
+                        <p>Agotados</p>
+
+                        <strong id="totalAgotados">—</strong>
+
+                        <small>Sin unidades disponibles</small>
+
                     </article>
 
-                </div>
+                </section>
 
 
-                <!-- LISTADO DE PRODUCTOS -->
+                <!-- MENSAJE INFORMATIVO -->
 
-                <section class="panel-card">
+                <section class="ip-information-strip">
 
-                    <h2>Control de existencias</h2>
+                    <span class="ip-information-icon">
 
-                    <p id="mensajeStock" role="status"></p>
+                        <i class="bi bi-boxes"></i>
 
-                    <div class="toolbar">
+                    </span>
 
-                        <input type="search"
-                               id="buscarProducto"
-                               placeholder="Buscar producto..."
-                               aria-label="Buscar producto">
+                    <div>
 
-                        <select id="filtroEstado"
-                                aria-label="Filtrar estado">
+                        <h3>Anticípate a la demanda.</h3>
 
-                            <option value="atencion">
-                                Necesitan reposición
-                            </option>
+                        <p>
+                            Revisa el stock mínimo de cada producto
+                            y solicita reposición cuando sea necesario.
+                        </p>
 
-                            <option value="todos">
-                                Todos los productos
-                            </option>
+                    </div>
 
-                            <option value="disponible">
-                                Disponibles
-                            </option>
+                    <a href="Solicitudes.html" class="ip-text-link">
 
-                            <option value="bajo">
-                                Stock bajo
-                            </option>
+                        Ver solicitudes
 
-                            <option value="agotado">
-                                Agotados
-                            </option>
+                        <i class="bi bi-arrow-right"></i>
 
-                        </select>
+                    </a>
 
-                        <button type="button"
-                                class="panel-btn"
-                                id="btnActualizar">
+                </section>
 
-                            <i class="bi bi-arrow-clockwise"></i>
 
-                            Actualizar
+                <!-- TABLA DE INVENTARIO -->
 
-                        </button>
+                <section class="ip-card panel-card">
+
+                    <div class="ip-card-header">
+
+                        <div>
+
+                            <h2>Disponibilidad de productos</h2>
+
+                            <p>
+                                Consulta y filtra el estado de tus existencias.
+                            </p>
+
+                        </div>
+
+                        <span class="ip-module-label">
+
+                            <i class="bi bi-boxes"></i>
+
+                            Inventario
+
+                        </span>
+
+                    </div>
+
+                    <p id="mensajeStock"
+                       class="ip-feedback"
+                       role="status"></p>
+
+
+                    <!-- FILTROS -->
+
+                    <div class="toolbar ip-filter-toolbar">
+
+                        <div class="ip-search">
+
+                            <i class="bi bi-search"></i>
+
+                            <input type="search"
+                                   id="buscarProducto"
+                                   placeholder="Buscar producto..."
+                                   aria-label="Buscar producto">
+
+                        </div>
+
+                        <div class="ip-filter-group">
+
+                            <select id="filtroEstado"
+                                    aria-label="Filtrar estado">
+
+                                <option value="atencion">
+                                    Necesitan reposición
+                                </option>
+
+                                <option value="todos">
+                                    Todos los productos
+                                </option>
+
+                                <option value="disponible">
+                                    Disponibles
+                                </option>
+
+                                <option value="bajo">
+                                    Stock bajo
+                                </option>
+
+                                <option value="agotado">
+                                    Agotados
+                                </option>
+
+                            </select>
+
+                            <button type="button"
+                                    class="panel-btn secondary ip-secondary"
+                                    id="btnActualizar">
+
+                                <i class="bi bi-arrow-clockwise"></i>
+
+                                Actualizar
+
+                            </button>
+
+                        </div>
 
                     </div>
 
 
-                    <div class="table-container">
+                    <!-- TABLA -->
 
-                        <table class="panel-table">
+                    <div class="table-container ip-table-container">
+
+                        <table class="panel-table ip-table ip-table-stock">
 
                             <thead>
 
@@ -202,14 +302,68 @@
 
                     </div>
 
-                    <p id="cantidadResultados"></p>
+                    <div class="ip-table-bottom">
+
+                        <p id="cantidadResultados"></p>
+
+                        <span>Inventario comercial</span>
+
+                    </div>
 
                 </section>
 
 
-                <footer class="panel-footer">
+                <!-- ACCESOS -->
 
-                    © 2026 INKORA · Proveedores
+                <section class="ip-catalog-shortcuts">
+
+                    <a href="Productos.html" class="ip-shortcut">
+
+                        <span class="ip-shortcut-icon">
+
+                            <i class="bi bi-box-seam"></i>
+
+                        </span>
+
+                        <div>
+
+                            <strong>Mi catálogo</strong>
+
+                            <p>Administra todos tus productos.</p>
+
+                        </div>
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    <a href="NuevaSolicitud.html" class="ip-shortcut">
+
+                        <span class="ip-shortcut-icon">
+
+                            <i class="bi bi-clipboard-plus"></i>
+
+                        </span>
+
+                        <div>
+
+                            <strong>Nueva reposición</strong>
+
+                            <p>Gestiona las necesidades de inventario.</p>
+
+                        </div>
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </section>
+
+                <footer class="ip-footer">
+
+                    <strong>INKORA</strong>
+
+                    <p>Gestión de inventario</p>
 
                 </footer>
 
@@ -219,7 +373,7 @@
 
     </div>
 
-    <script src="../../Controlador/VistasProveedor.js"></script>
+    <script src="../../Controlador/VistasProveedor.js?v=7"></script>
 
     <script src="../../Controlador/StockBajo.js"></script>
 

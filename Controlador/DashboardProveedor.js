@@ -1,281 +1,263 @@
-const productosResumen =
-    document.getElementById("productosResumen");
+(function () {
 
-const mensajeResumen =
-    document.getElementById("mensajeResumen");
+    "use strict";
 
-let productos = [];
+    async function solicitarApi(filtro) {
 
-
-async function solicitarApi(metodo){
-
-    const opciones = {
-
-        method: metodo,
-
-        headers: {
-            "Content-Type": "application/json"
-        }
-
-    };
-
-    const respuesta = await fetch(
-
-        "../../Modelo/gestionarProductos.php?filtro=misProductos",
-
-        opciones
-
-    );
-
-    const resultado = await respuesta.json();
-
-    if(respuesta.status === 401){
-
-        window.location.href = "../Account/Login.html";
-
-        throw new Error("Debes iniciar sesión");
-
-    }
-
-    if(respuesta.status === 403){
-
-        window.location.href = "../Account/AccesoDenegado.html";
-
-        throw new Error("Acceso denegado");
-
-    }
-
-    if(!respuesta.ok || !resultado.success){
-
-        throw new Error(
-
-            resultado.mensaje || "Error en la solicitud"
-
+        const respuesta = await fetch(
+            "../../Modelo/gestionarProductos.php?filtro=" + filtro,
+            {
+                method: "GET",
+                credentials: "same-origin",
+                cache: "no-store"
+            }
         );
 
-    }
+        if (respuesta.status === 401) {
 
-    return resultado;
+            window.location.href = "../Account/Login.html";
 
-}
-
-
-// CARGAR INFORMACION
-
-async function cargarDashboard(){
-
-    try{
-
-        const resultado = await solicitarApi("GET");
-
-        productos = resultado.productos;
-
-        document.getElementById("bienvenidaProveedor").textContent =
-
-            "Bienvenido, " + resultado.proveedor;
-
-
-        document.getElementById("nombreProveedor").textContent =
-
-            resultado.proveedor;
-
-
-        mostrarIndicadores();
-
-        mostrarProductos();
-
-    }catch(error){
-
-        mensajeResumen.textContent = error.message;
-
-    }
-
-}
-
-
-// MOSTRAR INDICADORES
-
-function mostrarIndicadores(){
-
-    let unidades = 0;
-
-    let stockBajo = 0;
-
-    let agotados = 0;
-
-
-    productos.forEach(producto => {
-
-        unidades += Number(producto.stock);
-
-
-        if(Number(producto.stock) === 0){
-
-            agotados++;
-
-        }else if(Number(producto.stock) <= Number(producto.stock_minimo)){
-
-            stockBajo++;
+            return null;
 
         }
 
-    });
+        if (respuesta.status === 403) {
 
+            window.location.href =
+                "../Account/AccesoDenegado.html";
 
-    document.getElementById("totalProductos").textContent =
+            return null;
 
-        productos.length;
+        }
 
+        const resultado = await respuesta.json();
 
-    document.getElementById("totalUnidades").textContent =
+        if (!respuesta.ok || !resultado.success) {
 
-        unidades;
+            throw new Error(
+                resultado.mensaje || "Error al consultar el proveedor"
+            );
 
+        }
 
-    document.getElementById("totalStockBajo").textContent =
-
-        stockBajo;
-
-
-    document.getElementById("totalAgotados").textContent =
-
-        agotados;
-
-}
-
-
-// MOSTRAR PRODUCTOS
-
-function mostrarProductos(){
-
-    productosResumen.replaceChildren();
-
-
-    if(productos.length === 0){
-
-        mensajeResumen.textContent =
-
-            "Todavía no tienes productos registrados.";
-
-        return;
+        return resultado;
 
     }
 
-    mensajeResumen.textContent = "";
+
+    function escribir(id, valor) {
+
+        const elemento = document.getElementById(id);
+
+        if (elemento) {
+
+            elemento.textContent = valor;
+
+        }
+
+    }
 
 
-    productos.slice(0, 4).forEach(producto => {
+    function actualizarBarra(id, cantidad, total) {
 
-        const tarjeta = document.createElement("article");
+        const barra = document.getElementById(id);
 
-        tarjeta.className = "proveedor-producto";
+        if (!barra) {
+            return;
+        }
+
+        const porcentaje = total > 0
+            ? cantidad / total * 100
+            : 0;
+
+        barra.style.width = porcentaje + "%";
+
+        barra.title = porcentaje.toFixed(1) + "%";
+
+    }
 
 
-        // IMAGEN
+    // CALCULAR INDICADORES REALES
 
-        const contenedorImagen = document.createElement("div");
+    function mostrarIndicadores(productos) {
 
-        contenedorImagen.className = "proveedor-producto-imagen";
+        let disponibles = 0;
+        let stockBajo = 0;
+        let agotados = 0;
+        let unidades = 0;
+        let sinClasificar = 0;
+
+        productos.forEach(producto => {
+
+            if (
+                producto.stock == null ||
+                producto.stock === ""
+            ) {
+
+                sinClasificar++;
+                return;
+
+            }
+
+            const stock = Number(producto.stock);
+
+            const stockMinimo = Number(
+                producto.stock_minimo
+            );
+
+            if (!Number.isFinite(stock) || stock < 0) {
+
+                sinClasificar++;
+                return;
+
+            }
+
+            unidades += stock;
+
+            if (stock === 0) {
+
+                agotados++;
+
+            } else if (
+                producto.stock_minimo == null ||
+                producto.stock_minimo === "" ||
+                !Number.isFinite(stockMinimo) ||
+                stockMinimo < 0
+            ) {
+
+                sinClasificar++;
+
+            } else if (stock <= stockMinimo) {
+
+                stockBajo++;
+
+            } else {
+
+                disponibles++;
+
+            }
+
+        });
+
+        escribir("totalProductosProveedor", productos.length);
+
+        escribir("totalStockBajoProveedor", stockBajo);
+
+        escribir("totalUnidadesProveedor", unidades);
+
+        escribir("totalAgotadosProveedor", agotados);
+
+        escribir("cantidadDisponible", disponibles);
+
+        escribir("cantidadStockBajo", stockBajo);
+
+        escribir("cantidadAgotado", agotados);
+
+        actualizarBarra(
+            "barraDisponible",
+            disponibles,
+            productos.length
+        );
+
+        actualizarBarra(
+            "barraStockBajo",
+            stockBajo,
+            productos.length
+        );
+
+        actualizarBarra(
+            "barraAgotado",
+            agotados,
+            productos.length
+        );
+
+        const aviso = document.getElementById(
+            "avisoInventarioProveedor"
+        );
+
+        if (aviso) {
+
+            aviso.hidden = sinClasificar === 0;
+
+            aviso.textContent =
+                `${sinClasificar} productos sin información suficiente de stock.`;
+
+        }
+
+    }
 
 
-        if(producto.imagen_url){
+    // CARGAR DASHBOARD
 
-            const imagen = document.createElement("img");
+    async function cargarDashboard() {
 
-            imagen.src = producto.imagen_url;
+        const mensaje = document.getElementById(
+            "mensajeCatalogoProveedor"
+        );
 
-            imagen.alt = producto.nombre;
+        try {
 
-            imagen.addEventListener("error", function(){
+            if (!window.InkoraProveedorVisual) {
 
-                contenedorImagen.textContent = "Sin imagen";
+                throw new Error(
+                    "No se encontró ProveedorVisual.js"
+                );
+
+            }
+
+            const resultado = await solicitarApi(
+                "misProductos"
+            );
+
+            if (!resultado) {
+                return;
+            }
+
+            if (!Array.isArray(resultado.productos)) {
+
+                throw new Error(
+                    "La respuesta no contiene el catálogo"
+                );
+
+            }
+
+            const productos = resultado.productos;
+
+            const proveedor =
+                typeof resultado.proveedor === "string"
+
+                    ? { nombre: resultado.proveedor }
+
+                    : resultado.proveedor;
+
+            window.InkoraProveedorVisual.actualizar({
+
+                proveedor: proveedor,
+
+                productos: productos
 
             });
 
-            contenedorImagen.appendChild(imagen);
+            mostrarIndicadores(productos);
 
-        }else{
+        } catch (error) {
 
-            contenedorImagen.textContent = "Sin imagen";
+            console.error(error);
 
-        }
+            if (mensaje) {
 
+                mensaje.hidden = false;
 
-        // INFORMACION
+                mensaje.textContent =
+                    "No se pudo cargar el catálogo: " +
+                    error.message;
 
-        const informacion = document.createElement("div");
-
-        informacion.className = "proveedor-producto-info";
-
-
-        const nombre = document.createElement("h3");
-
-        nombre.textContent = producto.nombre;
-
-
-        const categoria = document.createElement("p");
-
-        categoria.textContent = producto.nombre_categoria;
-
-
-        const precio = document.createElement("strong");
-
-        precio.textContent = "$ " +
-
-            Number(producto.precio_venta).toLocaleString("es-CO");
-
-
-        const stock = document.createElement("p");
-
-        stock.textContent = "Stock: " + producto.stock;
-
-
-        // ESTADO
-
-        const estado = document.createElement("span");
-
-
-        if(Number(producto.stock) === 0){
-
-            estado.className = "estado rojo";
-
-            estado.textContent = "Agotado";
-
-        }else if(Number(producto.stock) <= Number(producto.stock_minimo)){
-
-            estado.className = "estado amarillo";
-
-            estado.textContent = "Stock bajo";
-
-        }else{
-
-            estado.className = "estado verde";
-
-            estado.textContent = "Disponible";
+            }
 
         }
 
+    }
 
-        informacion.appendChild(nombre);
+    cargarDashboard();
 
-        informacion.appendChild(categoria);
-
-        informacion.appendChild(precio);
-
-        informacion.appendChild(stock);
-
-        informacion.appendChild(estado);
-
-
-        tarjeta.appendChild(contenedorImagen);
-
-        tarjeta.appendChild(informacion);
-
-        productosResumen.appendChild(tarjeta);
-
-    });
-
-}
-
-
-cargarDashboard();
+})();
