@@ -7,11 +7,16 @@ header("Content-Type: application/json; charset=UTF-8");
 require_once __DIR__ . "/Producto.php";
 
 
+// LEER DATOS
+
 function leerDatos(){
 
     $datos = json_decode(
+
         file_get_contents("php://input"),
+
         true
+
     );
 
     if(json_last_error() !== JSON_ERROR_NONE ||
@@ -27,6 +32,8 @@ function leerDatos(){
 
 }
 
+
+// VALIDAR IDENTIFICADOR
 
 function validarId($id){
 
@@ -53,6 +60,8 @@ function validarId($id){
 }
 
 
+// VALIDAR PRECIO
+
 function validarPrecio($precio){
 
     if(!is_numeric($precio) ||
@@ -70,6 +79,8 @@ function validarPrecio($precio){
 
 }
 
+
+// VALIDAR STOCK
 
 function validarStock($stock){
 
@@ -94,7 +105,9 @@ function validarStock($stock){
         http_response_code(400);
 
         throw new Exception(
+
             "Ingrese una cantidad de stock válida"
+
         );
 
     }
@@ -103,6 +116,8 @@ function validarStock($stock){
 
 }
 
+
+// VALIDAR PRODUCTO
 
 function validarProducto($datos){
 
@@ -133,7 +148,11 @@ function validarProducto($datos){
 
         http_response_code(400);
 
-        throw new Exception("Ingrese una descripción válida");
+        throw new Exception(
+
+            "Ingrese una descripción válida"
+
+        );
 
     }
 
@@ -158,7 +177,9 @@ function validarProducto($datos){
         http_response_code(400);
 
         throw new Exception(
+
             "Ingrese una URL de imagen válida"
+
         );
 
     }
@@ -179,9 +200,6 @@ function validarProducto($datos){
         "stock" =>
             validarStock($datos["stock"] ?? null),
 
-        "stock_minimo" =>
-            validarStock($datos["stock_minimo"] ?? null),
-
         "id_categoria" =>
             validarId($datos["id_categoria"] ?? null),
 
@@ -199,10 +217,16 @@ try{
     $filtro = $_GET["filtro"] ?? "todos";
 
 
+    // VALIDAR METODO
+
     if(!in_array(
+
         $metodo,
+
         ["GET", "POST", "PUT", "DELETE"],
+
         true
+
     )){
 
         http_response_code(405);
@@ -219,13 +243,16 @@ try{
     $proveedor = null;
 
 
-    // VALIDAR SESION Y PERMISOS
+    // VALIDAR SESION
 
     if($metodo !== "GET" || $filtro !== "todos"){
 
         if(!isset(
+
             $_SESSION["id_usuario"],
+
             $_SESSION["rol"]
+
         )){
 
             http_response_code(401);
@@ -234,10 +261,15 @@ try{
 
         }
 
+
         if(!in_array(
+
             $rol,
+
             ["Administrador", "Proveedor"],
+
             true
+
         )){
 
             http_response_code(403);
@@ -258,7 +290,9 @@ try{
        ($metodo !== "GET" || $filtro !== "todos")){
 
         $proveedor = $producto->obtenerProveedor(
+
             $_SESSION["id_usuario"]
+
         );
 
         if(!$proveedor){
@@ -266,7 +300,9 @@ try{
             http_response_code(403);
 
             throw new Exception(
+
                 "La cuenta no tiene un proveedor asociado"
+
             );
 
         }
@@ -344,7 +380,9 @@ try{
 
                         "productos" =>
                             $producto->obtenerProductosProveedor(
+
                                 $idProveedor
+
                             )
 
                     ];
@@ -412,18 +450,31 @@ try{
                 http_response_code(403);
 
                 throw new Exception(
+
                     "Solo los proveedores pueden registrar productos"
+
                 );
 
             }
 
+
             $datos = validarProducto(leerDatos());
+
+
+            // STOCK MINIMO AUTOMATICO
+
+            $datos["stock_minimo"] = 10;
+
+
+            // PROVEEDOR AUTENTICADO
 
             $datos["id_proveedor"] = $idProveedor;
 
 
             if(!$producto->verificarCategoria(
+
                 $datos["id_categoria"]
+
             )){
 
                 http_response_code(400);
@@ -438,7 +489,9 @@ try{
                 http_response_code(500);
 
                 throw new Exception(
+
                     "No se pudo registrar el producto"
+
                 );
 
             }
@@ -448,7 +501,9 @@ try{
 
                 "success" => true,
 
-                "mensaje" => "Producto registrado correctamente"
+                "mensaje" =>
+
+                    "Producto registrado correctamente"
 
             ];
 
@@ -463,7 +518,9 @@ try{
             $datos = leerDatos();
 
             $idProducto = validarId(
+
                 $datos["id_producto"] ?? null
+
             );
 
 
@@ -488,25 +545,33 @@ try{
 
                     "precio_compra" =>
                         validarPrecio(
+
                             $datos["precio_compra"] ?? null
+
                         ),
 
                     "precio_venta" =>
                         validarPrecio(
+
                             $datos["precio_venta"] ?? null
+
                         )
 
                 ];
 
 
                 if(!$producto->actualizarPrecios(
+
                     $datosPrecios
+
                 )){
 
                     http_response_code(404);
 
                     throw new Exception(
+
                         "El producto no existe o no pertenece a tu catálogo"
+
                     );
 
                 }
@@ -517,6 +582,7 @@ try{
                     "success" => true,
 
                     "mensaje" =>
+
                         "Precios actualizados correctamente"
 
                 ];
@@ -531,7 +597,9 @@ try{
                     http_response_code(403);
 
                     throw new Exception(
+
                         "El administrador solo puede actualizar existencias"
+
                     );
 
                 }
@@ -543,12 +611,16 @@ try{
 
                     "stock" =>
                         validarStock(
+
                             $datos["stock"] ?? null
+
                         ),
 
                     "stock_minimo" =>
                         validarStock(
+
                             $datos["stock_minimo"] ?? null
+
                         )
 
                 ];
@@ -559,7 +631,9 @@ try{
                     http_response_code(404);
 
                     throw new Exception(
+
                         "Producto no encontrado"
+
                     );
 
                 }
@@ -570,6 +644,7 @@ try{
                     "success" => true,
 
                     "mensaje" =>
+
                         "Stock actualizado correctamente"
 
                 ];
@@ -595,14 +670,21 @@ try{
                 $datos["id_proveedor"] = $idProveedor;
 
 
+                // NO SE RECIBE NI SE MODIFICA EL STOCK MINIMO
+
+
                 if(!$producto->verificarCategoria(
+
                     $datos["id_categoria"]
+
                 )){
 
                     http_response_code(400);
 
                     throw new Exception(
+
                         "La categoría no existe"
+
                     );
 
                 }
@@ -613,7 +695,9 @@ try{
                     http_response_code(404);
 
                     throw new Exception(
+
                         "El producto no existe o no pertenece a tu catálogo"
+
                     );
 
                 }
@@ -624,6 +708,7 @@ try{
                     "success" => true,
 
                     "mensaje" =>
+
                         "Producto actualizado correctamente"
 
                 ];
@@ -641,14 +726,18 @@ try{
             $datos = leerDatos();
 
             $idProducto = validarId(
+
                 $datos["id_producto"] ?? null
+
             );
 
 
             if($rol === "Administrador"){
 
                 $eliminado = $producto->eliminar(
+
                     $idProducto
+
                 );
 
             }else{
@@ -669,7 +758,9 @@ try{
                 http_response_code(404);
 
                 throw new Exception(
+
                     "Producto no encontrado o sin permisos"
+
                 );
 
             }
@@ -680,6 +771,7 @@ try{
                 "success" => true,
 
                 "mensaje" =>
+
                     "Producto eliminado correctamente"
 
             ];
@@ -708,6 +800,7 @@ try{
             "success" => false,
 
             "mensaje" =>
+
                 "El producto tiene registros relacionados o existe una relación inválida"
 
         ]);
@@ -728,6 +821,12 @@ try{
 
 
 }catch(Exception $error){
+
+    if(http_response_code() < 400){
+
+        http_response_code(500);
+
+    }
 
     echo json_encode([
 

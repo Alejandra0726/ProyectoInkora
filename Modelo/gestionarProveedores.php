@@ -3,7 +3,12 @@
 session_start();
 
 header("Content-Type: application/json; charset=UTF-8");
+header("Cache-Control: no-store");
 
+require_once __DIR__ . "/Proveedor.php";
+
+
+// LEER DATOS
 
 function leerDatos(){
 
@@ -25,6 +30,8 @@ function leerDatos(){
 
 }
 
+
+// VALIDAR ID
 
 function validarId($id){
 
@@ -51,16 +58,14 @@ function validarId($id){
 }
 
 
+// VALIDAR PROVEEDOR
+
 function validarProveedor($datos){
 
     $nombre = $datos["nombre"] ?? null;
-
     $nit = $datos["nit"] ?? null;
-
     $telefono = $datos["telefono"] ?? null;
-
     $correo = $datos["correo"] ?? null;
-
     $direccion = $datos["direccion"] ?? null;
 
 
@@ -87,7 +92,6 @@ function validarProveedor($datos){
 
 
     if(!is_string($telefono) ||
-       strlen($telefono) > 30 ||
        !preg_match('/^\d{7,15}$/', trim($telefono))){
 
         http_response_code(400);
@@ -122,19 +126,17 @@ function validarProveedor($datos){
     return [
 
         "nombre" => trim($nombre),
-
         "nit" => trim($nit),
-
         "telefono" => trim($telefono),
-
         "correo" => trim($correo),
-
         "direccion" => trim($direccion)
 
     ];
 
 }
 
+
+// VALIDAR CONTRASEÑA
 
 function validarContrasena($datos){
 
@@ -145,12 +147,13 @@ function validarContrasena($datos){
 
     if(!is_string($contrasena) ||
        strlen($contrasena) < 8 ||
-       strlen($contrasena) > 72){
+       strlen($contrasena) > 72 ||
+       strpos($contrasena, "\0") !== false){
 
         http_response_code(400);
 
         throw new Exception(
-            "La contraseña debe tener entre 8 y 72 caracteres como máximo en bytes"
+            "Ingrese una contraseña válida de mínimo 8 caracteres"
         );
 
     }
@@ -171,6 +174,8 @@ function validarContrasena($datos){
 
 try{
 
+    // VALIDAR SESION
+
     if(!isset($_SESSION["id_usuario"], $_SESSION["rol"])){
 
         http_response_code(401);
@@ -179,6 +184,8 @@ try{
 
     }
 
+
+    // VALIDAR PERMISOS
 
     if($_SESSION["rol"] !== "Administrador"){
 
@@ -191,23 +198,13 @@ try{
 
     $metodo = $_SERVER["REQUEST_METHOD"];
 
-
-    if(!in_array($metodo, ["GET", "POST", "PUT", "DELETE"], true)){
-
-        http_response_code(405);
-
-        throw new Exception("Método HTTP no permitido");
-
-    }
-
-
-    require_once __DIR__ . "/Proveedor.php";
-
     $proveedor = new Proveedor();
 
 
     switch($metodo){
 
+
+        // CONSULTAR PROVEEDORES
 
         case "GET":
 
@@ -226,15 +223,16 @@ try{
 
 
 
+        // REGISTRAR PROVEEDOR
+
         case "POST":
 
             $datosRecibidos = leerDatos();
 
             $datos = validarProveedor($datosRecibidos);
 
-            $datos["contrasena"] = validarContrasena(
-                $datosRecibidos
-            );
+            $datos["contrasena"] =
+                validarContrasena($datosRecibidos);
 
 
             if($proveedor->verificarCorreo($datos["correo"])){
@@ -259,7 +257,15 @@ try{
             }
 
 
-            $proveedor->guardar($datos);
+            if(!$proveedor->guardar($datos)){
+
+                http_response_code(500);
+
+                throw new Exception(
+                    "No se pudo registrar el proveedor"
+                );
+
+            }
 
 
             $resultado = [
@@ -275,6 +281,8 @@ try{
             break;
 
 
+
+        // EDITAR PROVEEDOR
 
         case "PUT":
 
@@ -304,8 +312,10 @@ try{
 
 
             if($proveedor->verificarCorreo(
+
                 $datos["correo"],
                 $registro["id_usuario"]
+
             )){
 
                 http_response_code(409);
@@ -318,8 +328,10 @@ try{
 
 
             if($proveedor->verificarNit(
+
                 $datos["nit"],
                 $idProveedor
+
             )){
 
                 http_response_code(409);
@@ -354,6 +366,8 @@ try{
 
 
 
+        // ELIMINAR PROVEEDOR
+
         case "DELETE":
 
             $datos = leerDatos();
@@ -363,9 +377,18 @@ try{
             );
 
 
-            if(!$proveedor->eliminar($idProveedor)){
+            if(!$proveedor->obtenerProveedor($idProveedor)){
 
                 http_response_code(404);
+
+                throw new Exception("Proveedor no encontrado");
+
+            }
+
+
+            if(!$proveedor->eliminar($idProveedor)){
+
+                http_response_code(409);
 
                 throw new Exception(
                     "No se pudo eliminar el proveedor"
@@ -386,6 +409,14 @@ try{
 
             break;
 
+
+
+        default:
+
+            http_response_code(405);
+
+            throw new Exception("Método no permitido");
+
     }
 
 
@@ -401,36 +432,57 @@ try{
 
         http_response_code(409);
 
-        echo json_encode([
+        if(($_SERVER["REQUEST_METHOD"] ?? "") === "DELETE"){
 
-            "success" => false,
+            $mensaje =
+                "No se puede eliminar el proveedor porque tiene registros asociados";
 
-            "mensaje" => "Existen registros relacionados o datos duplicados"
+        }else{
 
-        ]);
+            $mensaje = "El correo o NIT ya está registrado";
+
+        }
 
     }else{
 
         http_response_code(500);
 
-        echo json_encode([
-
-            "success" => false,
-
-            "mensaje" => "Error en la base de datos"
-
-        ]);
+        $mensaje = "Error en la base de datos";
 
     }
 
-
-}catch(Exception $error){
 
     echo json_encode([
 
         "success" => false,
 
-        "mensaje" => $error->getMessage()
+        "mensaje" => $mensaje
+
+    ]);
+
+
+}catch(Throwable $error){
+
+    if(http_response_code() < 400){
+
+        http_response_code(500);
+
+        error_log($error->getMessage());
+
+        $mensaje = "Error interno del servidor";
+
+    }else{
+
+        $mensaje = $error->getMessage();
+
+    }
+
+
+    echo json_encode([
+
+        "success" => false,
+
+        "mensaje" => $mensaje
 
     ]);
 

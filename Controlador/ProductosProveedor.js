@@ -7,12 +7,22 @@ const formularioProducto =
 const buscarProducto =
     document.getElementById("buscarProducto");
 
+const campoStockMinimo =
+    document.getElementById("stock_minimo");
+
+const btnGuardar =
+    document.getElementById("btnGuardar");
+
 let productos = [];
 
 let productoEditar = null;
 
+const STOCK_MINIMO = 10;
 
-async function solicitarApi(metodo, datos, filtro = "misProductos") {
+
+// SOLICITAR API
+
+async function solicitarApi(metodo, datos, filtro = "misProductos"){
 
     const opciones = {
 
@@ -24,7 +34,7 @@ async function solicitarApi(metodo, datos, filtro = "misProductos") {
 
     };
 
-    if (datos) {
+    if(datos){
 
         opciones.body = JSON.stringify(datos);
 
@@ -40,7 +50,7 @@ async function solicitarApi(metodo, datos, filtro = "misProductos") {
 
     const resultado = await respuesta.json();
 
-    if (respuesta.status === 401) {
+    if(respuesta.status === 401){
 
         window.location.href = "../Account/Login.html";
 
@@ -48,10 +58,21 @@ async function solicitarApi(metodo, datos, filtro = "misProductos") {
 
     }
 
-    if (!respuesta.ok || !resultado.success) {
+    if(respuesta.status === 403){
+
+        window.location.href =
+            "../Account/AccesoDenegado.html";
+
+        throw new Error("Acceso denegado");
+
+    }
+
+    if(!respuesta.ok || !resultado.success){
 
         throw new Error(
+
             resultado.mensaje || "Error en la solicitud"
+
         );
 
     }
@@ -61,35 +82,62 @@ async function solicitarApi(metodo, datos, filtro = "misProductos") {
 }
 
 
-function mostrarNombreProveedor(nombre) {
+// MOSTRAR NOMBRE DEL PROVEEDOR
 
-    document.getElementById("nombreProveedor").textContent =
-        nombre;
+function mostrarNombreProveedor(nombre){
 
-    const campoProveedor = document.getElementById("proveedor");
+    const nombreProveedor =
+        document.getElementById("nombreProveedor");
 
-    if (campoProveedor) {
+    const proveedor =
+        document.getElementById("proveedor");
 
-        campoProveedor.value = nombre;
+    const marcaProveedor =
+        document.getElementById("marcaProveedor");
+
+    if(nombreProveedor){
+
+        nombreProveedor.textContent = nombre;
 
     }
 
-    const logoProveedor = document.querySelector(
-        ".kores-company-logo"
-    );
+    if(proveedor){
 
-    if (logoProveedor) {
+        proveedor.value = nombre;
 
-        logoProveedor.textContent = nombre;
+    }
+
+    if(marcaProveedor){
+
+        marcaProveedor.textContent = nombre;
 
     }
 
 }
 
 
-async function cargarProductos() {
+// BLOQUEAR STOCK MINIMO
 
-    try {
+function bloquearStockMinimo(valor = STOCK_MINIMO){
+
+    if(campoStockMinimo){
+
+        campoStockMinimo.value = valor;
+
+        campoStockMinimo.readOnly = true;
+
+        campoStockMinimo.disabled = true;
+
+    }
+
+}
+
+
+// CARGAR PRODUCTOS
+
+async function cargarProductos(){
+
+    try{
 
         const resultado = await solicitarApi("GET");
 
@@ -97,9 +145,9 @@ async function cargarProductos() {
 
         mostrarNombreProveedor(resultado.proveedor);
 
-        mostrarProductos(productos);
+        filtrarProductos();
 
-    } catch (error) {
+    }catch(error){
 
         alert(error.message);
 
@@ -108,11 +156,22 @@ async function cargarProductos() {
 }
 
 
-function mostrarProductos(productosFiltrados) {
+// FORMATO DE PRECIO
+
+function formatoPrecio(precio){
+
+    return "$ " + Number(precio).toLocaleString("es-CO");
+
+}
+
+
+// MOSTRAR PRODUCTOS
+
+function mostrarProductos(productosFiltrados){
 
     listaProductos.replaceChildren();
 
-    if (productosFiltrados.length === 0) {
+    if(productosFiltrados.length === 0){
 
         const fila = document.createElement("tr");
 
@@ -120,7 +179,7 @@ function mostrarProductos(productosFiltrados) {
 
         celda.colSpan = 8;
 
-        celda.textContent = "No tienes productos registrados";
+        celda.textContent = "No se encontraron productos";
 
         fila.appendChild(celda);
 
@@ -130,20 +189,23 @@ function mostrarProductos(productosFiltrados) {
 
     }
 
-
     productosFiltrados.forEach(producto => {
 
         const fila = document.createElement("tr");
 
+
+        // ID
 
         const id = document.createElement("td");
 
         id.textContent = producto.id_producto;
 
 
+        // IMAGEN
+
         const imagenCelda = document.createElement("td");
 
-        if (producto.imagen_url) {
+        if(producto.imagen_url){
 
             const imagen = document.createElement("img");
 
@@ -153,7 +215,7 @@ function mostrarProductos(productosFiltrados) {
 
             imagen.className = "producto-img";
 
-            imagen.addEventListener("error", function () {
+            imagen.addEventListener("error", function(){
 
                 imagenCelda.textContent = "Sin imagen";
 
@@ -161,51 +223,65 @@ function mostrarProductos(productosFiltrados) {
 
             imagenCelda.appendChild(imagen);
 
-        } else {
+        }else{
 
             imagenCelda.textContent = "Sin imagen";
 
         }
 
 
+        // NOMBRE
+
         const nombre = document.createElement("td");
 
         nombre.textContent = producto.nombre;
 
+
+        // CATEGORIA
 
         const categoria = document.createElement("td");
 
         categoria.textContent = producto.nombre_categoria;
 
 
+        // PRECIO
+
         const precio = document.createElement("td");
 
-        precio.textContent = "$ " +
-            Number(producto.precio_venta).toLocaleString("es-CO");
+        precio.textContent = formatoPrecio(
 
+            producto.precio_venta
+
+        );
+
+
+        // STOCK
 
         const stock = document.createElement("td");
 
         stock.textContent = producto.stock;
 
 
+        // ESTADO
+
         const estadoCelda = document.createElement("td");
 
         const estado = document.createElement("span");
 
-        if (Number(producto.stock) === 0) {
+        if(Number(producto.stock) === 0){
 
             estado.className = "estado rojo";
 
             estado.textContent = "Agotado";
 
-        } else if (Number(producto.stock) <= Number(producto.stock_minimo)) {
+        }else if(Number(producto.stock) <=
+                 Number(producto.stock_minimo)){
 
             estado.className = "estado amarillo";
 
             estado.textContent = "Stock bajo";
 
-        } else {
+        }else{
 
             estado.className = "estado verde";
 
@@ -216,6 +292,8 @@ function mostrarProductos(productosFiltrados) {
         estadoCelda.appendChild(estado);
 
 
+        // ACCIONES
+
         const acciones = document.createElement("td");
 
 
@@ -225,11 +303,12 @@ function mostrarProductos(productosFiltrados) {
 
         botonEditar.className = "panel-btn";
 
-        botonEditar.innerHTML = '<i class="bi bi-pencil"></i>';
-
         botonEditar.title = "Editar producto";
 
-        botonEditar.addEventListener("click", function () {
+        botonEditar.innerHTML =
+            '<i class="bi bi-pencil"></i>';
+
+        botonEditar.addEventListener("click", function(){
 
             abrirEdicion(producto);
 
@@ -242,21 +321,23 @@ function mostrarProductos(productosFiltrados) {
 
         botonEliminar.className = "panel-btn danger";
 
-        botonEliminar.innerHTML = '<i class="bi bi-trash"></i>';
-
         botonEliminar.title = "Eliminar producto";
 
-        botonEliminar.addEventListener("click", function () {
+        botonEliminar.innerHTML =
+            '<i class="bi bi-trash"></i>';
+
+        botonEliminar.addEventListener("click", function(){
 
             eliminarProducto(producto.id_producto);
 
         });
 
-
         acciones.appendChild(botonEditar);
 
         acciones.appendChild(botonEliminar);
 
+
+        // AGREGAR COLUMNAS
 
         fila.appendChild(id);
 
@@ -274,7 +355,6 @@ function mostrarProductos(productosFiltrados) {
 
         fila.appendChild(acciones);
 
-
         listaProductos.appendChild(fila);
 
     });
@@ -282,15 +362,20 @@ function mostrarProductos(productosFiltrados) {
 }
 
 
-function filtrarProductos() {
+// FILTRAR PRODUCTOS
 
-    const busqueda = buscarProducto.value.toLowerCase().trim();
+function filtrarProductos(){
+
+    const busqueda = buscarProducto
+        ? buscarProducto.value.toLowerCase().trim()
+        : "";
 
     const filtrados = productos.filter(producto => {
 
         return producto.nombre.toLowerCase().includes(busqueda) ||
 
-            producto.nombre_categoria.toLowerCase().includes(busqueda);
+               (producto.nombre_categoria || "")
+               .toLowerCase().includes(busqueda);
 
     });
 
@@ -299,26 +384,26 @@ function filtrarProductos() {
 }
 
 
-async function cargarCategorias() {
+// CARGAR CATEGORIAS
+
+async function cargarCategorias(){
 
     const resultado = await solicitarApi(
+
         "GET",
+
         null,
+
         "categorias"
+
     );
 
-    const selector = document.getElementById("id_categoria");
+    const selectorCategoria =
+        document.getElementById("id_categoria");
 
-    selector.replaceChildren();
+    selectorCategoria.innerHTML =
 
-    const opcionInicial = document.createElement("option");
-
-    opcionInicial.value = "";
-
-    opcionInicial.textContent = "Selecciona una categoría";
-
-    selector.appendChild(opcionInicial);
-
+        '<option value="">Selecciona una categoría</option>';
 
     resultado.categorias.forEach(categoria => {
 
@@ -328,14 +413,16 @@ async function cargarCategorias() {
 
         opcion.textContent = categoria.nombre_categoria;
 
-        selector.appendChild(opcion);
+        selectorCategoria.appendChild(opcion);
 
     });
 
 }
 
 
-function abrirEdicion(producto) {
+// ABRIR EDICION
+
+function abrirEdicion(producto){
 
     sessionStorage.setItem(
 
@@ -350,85 +437,142 @@ function abrirEdicion(producto) {
 }
 
 
-function cargarEdicion() {
+// CARGAR PRODUCTO PARA EDITAR
 
-    const datos = sessionStorage.getItem(
-        "productoProveedorEditar"
-    );
+function cargarEdicion(producto){
 
-    if (!datos) {
-
-        throw new Error("No se ha seleccionado un producto");
-
-    }
-
-    productoEditar = JSON.parse(datos);
-
+    productoEditar = producto;
 
     document.getElementById("tituloProducto").textContent =
         "Editar producto";
 
-    document.getElementById("btnGuardar").textContent =
-        "Guardar cambios";
-
     document.getElementById("nombre").value =
-        productoEditar.nombre;
+        producto.nombre;
 
     document.getElementById("descripcion").value =
-        productoEditar.descripcion ?? "";
-
-    document.getElementById("precio_venta").value =
-        productoEditar.precio_venta;
+        producto.descripcion || "";
 
     document.getElementById("precio_compra").value =
-        productoEditar.precio_compra ?? "";
+        producto.precio_compra ?? "";
+
+    document.getElementById("precio_venta").value =
+        producto.precio_venta;
 
     document.getElementById("stock").value =
-        productoEditar.stock;
-
-    document.getElementById("stock_minimo").value =
-        productoEditar.stock_minimo;
+        producto.stock;
 
     document.getElementById("id_categoria").value =
-        productoEditar.id_categoria;
+        producto.id_categoria;
 
     document.getElementById("imagen_url").value =
-        productoEditar.imagen_url ?? "";
+        producto.imagen_url || "";
+
+
+    // CONSERVAR EL STOCK MINIMO EXISTENTE
+
+    bloquearStockMinimo(producto.stock_minimo);
+
+
+    btnGuardar.innerHTML =
+        '<i class="bi bi-check-circle"></i> Guardar cambios';
 
 }
 
 
-async function prepararFormulario() {
+// PREPARAR FORMULARIO
 
-    const botonGuardar = document.getElementById("btnGuardar");
+async function prepararFormulario(){
 
-    botonGuardar.disabled = true;
+    btnGuardar.disabled = true;
 
-    try {
+    bloquearStockMinimo();
+
+    try{
 
         const resultado = await solicitarApi(
+
             "GET",
+
             null,
+
             "proveedor"
+
         );
 
-        mostrarNombreProveedor(resultado.proveedor.nombre);
+        mostrarNombreProveedor(
+
+            resultado.proveedor.nombre
+
+        );
 
         await cargarCategorias();
 
-        if (window.location.search === "?editar=1") {
+        const parametros = new URLSearchParams(
 
-            cargarEdicion();
+            window.location.search
 
-        } else {
+        );
 
-            sessionStorage.removeItem("productoProveedorEditar");
+        if(parametros.get("editar") === "1"){
+
+            const datos = sessionStorage.getItem(
+
+                "productoProveedorEditar"
+
+            );
+
+            if(!datos){
+
+                alert("No se encontró el producto seleccionado");
+
+                window.location.href = "Productos.html";
+
+                return;
+
+            }
+
+            const seleccionado = JSON.parse(datos);
+
+            const respuesta = await solicitarApi("GET");
+
+            const productoActual = respuesta.productos.find(
+
+                producto =>
+
+                    Number(producto.id_producto) ===
+                    Number(seleccionado.id_producto)
+
+            );
+
+            if(!productoActual){
+
+                alert("El producto no pertenece a tu catálogo");
+
+                window.location.href = "Productos.html";
+
+                return;
+
+            }
+
+            cargarEdicion(productoActual);
+
+        }else{
+
+            sessionStorage.removeItem(
+
+                "productoProveedorEditar"
+
+            );
+
+            productoEditar = null;
+
+            bloquearStockMinimo(10);
 
         }
 
-        botonGuardar.disabled = false;
+        btnGuardar.disabled = false;
 
-    } catch (error) {
+    }catch(error){
 
         alert(error.message);
 
@@ -437,12 +581,14 @@ async function prepararFormulario() {
 }
 
 
-function validarPrecio(precio) {
+// VALIDAR PRECIO
 
-    if (precio === "" ||
-        Number(precio) < 0 ||
-        Number(precio) > 99999999.99 ||
-        !/^\d+(\.\d{1,2})?$/.test(precio)) {
+function validarPrecio(precio){
+
+    if(precio === "" ||
+       Number(precio) < 0 ||
+       Number(precio) > 99999999.99 ||
+       !/^\d+(\.\d{1,2})?$/.test(precio)){
 
         throw new Error("Ingrese un precio válido");
 
@@ -451,138 +597,175 @@ function validarPrecio(precio) {
 }
 
 
-function validarStock(stock) {
+// VALIDAR PRODUCTO
 
-    if (stock === "" ||
-        !Number.isInteger(Number(stock)) ||
-        Number(stock) < 0 ||
-        Number(stock) > 2147483647) {
+function validarProducto(datos){
 
-        throw new Error("Ingrese una cantidad válida");
+    if(datos.nombre === "" ||
+       datos.nombre.length > 100){
+
+        throw new Error("Ingrese un nombre válido");
+
+    }
+
+    if(datos.descripcion.length > 255){
+
+        throw new Error("La descripción es demasiado larga");
+
+    }
+
+    if(datos.id_categoria === ""){
+
+        throw new Error("Seleccione una categoría");
+
+    }
+
+    validarPrecio(datos.precio_compra);
+
+    validarPrecio(datos.precio_venta);
+
+    if(datos.stock === "" ||
+       !Number.isInteger(Number(datos.stock)) ||
+       Number(datos.stock) < 0 ||
+       Number(datos.stock) > 2147483647){
+
+        throw new Error("Ingrese una cantidad de stock válida");
+
+    }
+
+    if(datos.imagen_url !== "" &&
+       !/^https?:\/\//i.test(datos.imagen_url)){
+
+        throw new Error("Ingrese una URL de imagen válida");
 
     }
 
 }
 
 
-async function guardarProducto(evento) {
+// GUARDAR PRODUCTO
+
+async function guardarProducto(evento){
 
     evento.preventDefault();
 
-    const botonGuardar = document.getElementById("btnGuardar");
+    btnGuardar.disabled = true;
 
-    botonGuardar.disabled = true;
-
-
-    try {
+    try{
 
         const datos = {
 
-            nombre: document.getElementById("nombre").value.trim(),
+            nombre:
+                document.getElementById("nombre").value.trim(),
 
-            descripcion: document.getElementById("descripcion").value.trim(),
+            descripcion:
+                document.getElementById("descripcion").value.trim(),
 
-            precio_venta: document.getElementById("precio_venta").value,
+            precio_compra:
+                document.getElementById("precio_compra").value,
 
-            precio_compra: document.getElementById("precio_compra").value,
+            precio_venta:
+                document.getElementById("precio_venta").value,
 
-            stock: document.getElementById("stock").value,
+            stock:
+                document.getElementById("stock").value,
 
-            stock_minimo: document.getElementById("stock_minimo").value,
+            id_categoria:
+                document.getElementById("id_categoria").value,
 
-            id_categoria: document.getElementById("id_categoria").value,
-
-            imagen_url: document.getElementById("imagen_url").value.trim()
+            imagen_url:
+                document.getElementById("imagen_url").value.trim()
 
         };
 
 
-        if (datos.nombre === "" ||
-            datos.nombre.length > 100) {
+        // STOCK MINIMO CONTROLADO POR EL SISTEMA
 
-            throw new Error("Ingrese un nombre válido");
+        if(productoEditar){
 
-        }
+            datos.stock_minimo =
 
-        if (datos.descripcion.length > 255) {
+                Number(productoEditar.stock_minimo);
 
-            throw new Error("Descripción demasiado larga");
+        }else{
 
-        }
-
-        validarPrecio(datos.precio_venta);
-
-        validarPrecio(datos.precio_compra);
-
-        validarStock(datos.stock);
-
-        validarStock(datos.stock_minimo);
-
-        if (datos.id_categoria === "") {
-
-            throw new Error("Seleccione una categoría");
-
-        }
-
-        if (datos.imagen_url.length > 500) {
-
-            throw new Error("URL demasiado larga");
+            datos.stock_minimo = STOCK_MINIMO;
 
         }
 
 
-        let resultado;
+        validarProducto(datos);
 
-        if (productoEditar) {
+        let metodo = "POST";
+
+        if(productoEditar){
+
+            metodo = "PUT";
 
             datos.id_producto = productoEditar.id_producto;
 
-            resultado = await solicitarApi("PUT", datos);
-
-        } else {
-
-            resultado = await solicitarApi("POST", datos);
-
         }
 
-        sessionStorage.removeItem("productoProveedorEditar");
+        const resultado = await solicitarApi(
+
+            metodo,
+
+            datos
+
+        );
 
         alert(resultado.mensaje);
 
+        sessionStorage.removeItem(
+
+            "productoProveedorEditar"
+
+        );
+
         window.location.href = "Productos.html";
 
-    } catch (error) {
+    }catch(error){
 
         alert(error.message);
 
-        botonGuardar.disabled = false;
+        btnGuardar.disabled = false;
 
     }
 
 }
 
 
-async function eliminarProducto(idProducto) {
+// ELIMINAR PRODUCTO
 
-    if (!confirm("¿Está seguro de eliminar este producto?")) {
+async function eliminarProducto(idProducto){
+
+    if(!confirm("¿Deseas eliminar este producto?")){
 
         return;
 
     }
 
-    try {
+    try{
 
-        const resultado = await solicitarApi("DELETE", {
+        const datos = {
 
             id_producto: idProducto
 
-        });
+        };
+
+        const resultado = await solicitarApi(
+
+            "DELETE",
+
+            datos
+
+        );
 
         alert(resultado.mensaje);
 
         await cargarProductos();
 
-    } catch (error) {
+    }catch(error){
 
         alert(error.message);
 
@@ -591,21 +774,31 @@ async function eliminarProducto(idProducto) {
 }
 
 
-if (listaProductos) {
+// EVENTOS
+
+if(buscarProducto){
+
+    buscarProducto.addEventListener(
+
+        "input",
+
+        filtrarProductos
+
+    );
+
+}
+
+
+if(listaProductos){
 
     cargarProductos();
 
 }
 
 
-if (buscarProducto) {
+if(formularioProducto){
 
-    buscarProducto.addEventListener("input", filtrarProductos);
-
-}
-
-
-if (formularioProducto) {
+    bloquearStockMinimo();
 
     formularioProducto.addEventListener(
 

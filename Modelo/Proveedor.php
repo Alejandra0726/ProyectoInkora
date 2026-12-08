@@ -9,11 +9,12 @@ class Proveedor {
     public function __construct(){
 
         $conexion = new Conexion();
-
         $this->conexion = $conexion->conectar();
 
     }
 
+
+    // CONSULTAR PROVEEDORES
 
     public function obtenerProveedores(){
 
@@ -44,6 +45,8 @@ class Proveedor {
     }
 
 
+    // VERIFICAR CORREO
+
     public function verificarCorreo($correo, $idUsuario = 0){
 
         $sql = "SELECT id_usuario
@@ -64,6 +67,8 @@ class Proveedor {
 
     }
 
+
+    // VERIFICAR NIT
 
     public function verificarNit($nit, $idProveedor = 0){
 
@@ -86,6 +91,8 @@ class Proveedor {
     }
 
 
+    // CONSULTAR UN PROVEEDOR
+
     public function obtenerProveedor($idProveedor){
 
         $sql = "SELECT *
@@ -104,6 +111,8 @@ class Proveedor {
 
     }
 
+
+    // REGISTRAR PROVEEDOR
 
     public function guardar($datos){
 
@@ -133,11 +142,10 @@ class Proveedor {
 
                 ":correo" => $datos["correo"],
 
-                ":contrasena_hash" =>
-                    password_hash(
-                        $datos["contrasena"],
-                        PASSWORD_DEFAULT
-                    )
+                ":contrasena_hash" => password_hash(
+                    $datos["contrasena"],
+                    PASSWORD_DEFAULT
+                )
 
             ]);
 
@@ -195,7 +203,7 @@ class Proveedor {
 
             return true;
 
-        }catch(Exception $error){
+        }catch(Throwable $error){
 
             $this->conexion->rollBack();
 
@@ -205,6 +213,8 @@ class Proveedor {
 
     }
 
+
+    // EDITAR PROVEEDOR
 
     public function editar($datos){
 
@@ -254,7 +264,8 @@ class Proveedor {
                         nombre = :nombre,
                         correo = :correo
 
-                    WHERE id_usuario = :id_usuario";
+                    WHERE id_usuario = :id_usuario
+                    AND id_rol = 2";
 
             $consulta = $this->conexion->prepare($sql);
 
@@ -266,12 +277,11 @@ class Proveedor {
 
             ]);
 
-
             $this->conexion->commit();
 
             return true;
 
-        }catch(Exception $error){
+        }catch(Throwable $error){
 
             $this->conexion->rollBack();
 
@@ -282,13 +292,67 @@ class Proveedor {
     }
 
 
+    // VERIFICAR REGISTROS ASOCIADOS
+
+    public function tieneRegistros($idProveedor){
+
+        $sql = "SELECT
+
+                    (SELECT COUNT(*)
+                     FROM Productos
+                     WHERE id_proveedor = :idProducto)
+
+                    +
+
+                    (SELECT COUNT(*)
+                     FROM Solicitud_Reposicion
+                     WHERE id_proveedor = :idSolicitud)
+
+                    +
+
+                    (SELECT COUNT(*)
+                     FROM Producto_Proveedor
+                     WHERE id_proveedor = :idRelacion)
+
+                    AS total";
+
+        $consulta = $this->conexion->prepare($sql);
+
+        $consulta->execute([
+
+            ":idProducto" => $idProveedor,
+            ":idSolicitud" => $idProveedor,
+            ":idRelacion" => $idProveedor
+
+        ]);
+
+        return (int)$consulta->fetchColumn() > 0;
+
+    }
+
+
+    // ELIMINAR PROVEEDOR
+
     public function eliminar($idProveedor){
 
         $this->conexion->beginTransaction();
 
         try{
 
-            $proveedor = $this->obtenerProveedor($idProveedor);
+            $sql = "SELECT id_proveedor, id_usuario
+                    FROM Proveedores
+                    WHERE id_proveedor = :id_proveedor
+                    FOR UPDATE";
+
+            $consulta = $this->conexion->prepare($sql);
+
+            $consulta->execute([
+
+                ":id_proveedor" => $idProveedor
+
+            ]);
+
+            $proveedor = $consulta->fetch();
 
             if(!$proveedor){
 
@@ -298,9 +362,22 @@ class Proveedor {
 
             }
 
+
+            if($this->tieneRegistros($idProveedor)){
+
+                http_response_code(409);
+
+                throw new Exception(
+                    "No se puede eliminar el proveedor porque tiene productos o solicitudes asociados"
+                );
+
+            }
+
+
             $sql = "UPDATE Usuarios
                     SET id_proveedor = NULL
-                    WHERE id_usuario = :id_usuario";
+                    WHERE id_usuario = :id_usuario
+                    AND id_rol = 2";
 
             $consulta = $this->conexion->prepare($sql);
 
@@ -344,13 +421,18 @@ class Proveedor {
 
             }
 
+
             $this->conexion->commit();
 
             return true;
 
-        }catch(Exception $error){
+        }catch(Throwable $error){
 
-            $this->conexion->rollBack();
+            if($this->conexion->inTransaction()){
+
+                $this->conexion->rollBack();
+
+            }
 
             throw $error;
 

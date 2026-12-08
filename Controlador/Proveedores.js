@@ -13,6 +13,12 @@ const buscarProveedor =
 const camposContrasena =
     document.getElementById("camposContrasena");
 
+const mensajeProveedores =
+    document.getElementById("mensajeProveedores");
+
+const btnActualizar =
+    document.getElementById("btnActualizar");
+
 const btnGuardar =
     document.getElementById("btnGuardar");
 
@@ -31,7 +37,9 @@ async function solicitarApi(metodo, datos){
 
         headers: {
             "Content-Type": "application/json"
-        }
+        },
+
+        cache: "no-store"
 
     };
 
@@ -48,8 +56,6 @@ async function solicitarApi(metodo, datos){
         opciones
 
     );
-
-    const resultado = await respuesta.json();
 
 
     if(respuesta.status === 401){
@@ -71,6 +77,9 @@ async function solicitarApi(metodo, datos){
     }
 
 
+    const resultado = await respuesta.json();
+
+
     if(!respuesta.ok || !resultado.success){
 
         throw new Error(
@@ -90,6 +99,10 @@ async function cargarProveedores(){
 
     try{
 
+        btnActualizar.disabled = true;
+
+        mensajeProveedores.textContent = "";
+
         const resultado = await solicitarApi("GET");
 
         proveedores = resultado.proveedores;
@@ -100,9 +113,11 @@ async function cargarProveedores(){
 
     }catch(error){
 
-        alert(error.message);
+        mensajeProveedores.textContent = error.message;
 
     }
+
+    btnActualizar.disabled = false;
 
 }
 
@@ -189,22 +204,41 @@ function mostrarProveedores(proveedoresFiltrados){
 
         const direccion = document.createElement("td");
 
-        direccion.textContent =
-            proveedor.direccion ?? "";
+        direccion.textContent = proveedor.direccion ?? "";
 
 
         // CANTIDAD DE PRODUCTOS
 
         const cantidad = document.createElement("td");
 
-        cantidad.textContent =
-            proveedor.cantidad_productos;
+        const estado = document.createElement("span");
+
+        estado.textContent = proveedor.cantidad_productos;
+
+
+        if(Number(proveedor.cantidad_productos) > 0){
+
+            estado.className = "estado verde";
+
+        }else{
+
+            estado.className = "estado amarillo";
+
+        }
+
+        cantidad.appendChild(estado);
 
 
         // ACCIONES
 
-        const acciones = document.createElement("td");
+        const accionesCelda = document.createElement("td");
 
+        const acciones = document.createElement("div");
+
+        acciones.className = "inventario-acciones";
+
+
+        // BOTON EDITAR
 
         const botonEditar = document.createElement("button");
 
@@ -216,12 +250,15 @@ function mostrarProveedores(proveedoresFiltrados){
 
         botonEditar.title = "Editar proveedor";
 
+
         botonEditar.addEventListener("click", function(){
 
             abrirEdicion(proveedor);
 
         });
 
+
+        // BOTON ELIMINAR
 
         const botonEliminar = document.createElement("button");
 
@@ -233,9 +270,14 @@ function mostrarProveedores(proveedoresFiltrados){
 
         botonEliminar.title = "Eliminar proveedor";
 
-        botonEliminar.addEventListener("click", function(){
 
-            eliminarProveedor(proveedor.id_proveedor);
+        botonEliminar.addEventListener("click", async function(){
+
+            botonEliminar.disabled = true;
+
+            await eliminarProveedor(proveedor.id_proveedor);
+
+            botonEliminar.disabled = false;
 
         });
 
@@ -244,13 +286,22 @@ function mostrarProveedores(proveedoresFiltrados){
 
         acciones.appendChild(botonEliminar);
 
+        accionesCelda.appendChild(acciones);
+
+
+        // AGREGAR COLUMNAS
 
         fila.appendChild(empresa);
+
         fila.appendChild(nit);
+
         fila.appendChild(contacto);
+
         fila.appendChild(direccion);
+
         fila.appendChild(cantidad);
-        fila.appendChild(acciones);
+
+        fila.appendChild(accionesCelda);
 
         listaProveedores.appendChild(fila);
 
@@ -273,6 +324,7 @@ function mostrarIndicadores(){
         cantidadProductos += Number(
             proveedor.cantidad_productos
         );
+
 
         if(Number(proveedor.cantidad_productos) === 0){
 
@@ -305,6 +357,7 @@ function mostrarIndicadores(){
 function filtrarProveedores(){
 
     const busqueda =
+
         buscarProveedor.value.toLowerCase().trim();
 
 
@@ -314,11 +367,12 @@ function filtrarProveedores(){
 
         return proveedor.nombre.toLowerCase().includes(busqueda) ||
 
-               proveedor.nit.includes(busqueda) ||
+               String(proveedor.nit ?? "").includes(busqueda) ||
 
                correo.toLowerCase().includes(busqueda);
 
     });
+
 
     mostrarProveedores(filtrados);
 
@@ -336,19 +390,34 @@ function nuevoProveedor(){
     document.getElementById("id_proveedor").value = "";
 
     document.getElementById("tituloFormulario").textContent =
+
         "Nuevo proveedor";
+
 
     btnGuardar.textContent = "Guardar proveedor";
 
+
     camposContrasena.hidden = false;
+
+    document.getElementById("contrasena").disabled = false;
+
+    document.getElementById("confirmarContrasena").disabled = false;
 
     document.getElementById("contrasena").required = true;
 
     document.getElementById("confirmarContrasena").required = true;
 
+
     seccionFormulario.hidden = false;
 
     document.getElementById("nombre").focus();
+
+
+    seccionFormulario.scrollIntoView({
+
+        behavior: "smooth"
+
+    });
 
 }
 
@@ -361,33 +430,42 @@ function abrirEdicion(proveedor){
 
     proveedorEditar = proveedor;
 
+
     document.getElementById("tituloFormulario").textContent =
+
         "Editar proveedor";
+
 
     btnGuardar.textContent = "Guardar cambios";
 
 
     document.getElementById("id_proveedor").value =
+
         proveedor.id_proveedor;
 
 
     document.getElementById("nombre").value =
+
         proveedor.nombre;
 
 
     document.getElementById("nit").value =
+
         proveedor.nit;
 
 
     document.getElementById("telefono").value =
+
         proveedor.telefono ?? "";
 
 
     document.getElementById("correo").value =
+
         proveedor.correo ?? "";
 
 
     document.getElementById("direccion").value =
+
         proveedor.direccion ?? "";
 
 
@@ -397,9 +475,19 @@ function abrirEdicion(proveedor){
 
     document.getElementById("confirmarContrasena").required = false;
 
+    document.getElementById("contrasena").disabled = true;
+
+    document.getElementById("confirmarContrasena").disabled = true;
+
+
     seccionFormulario.hidden = false;
 
-    document.getElementById("nombre").focus();
+
+    seccionFormulario.scrollIntoView({
+
+        behavior: "smooth"
+
+    });
 
 }
 
@@ -432,7 +520,8 @@ function validarFormulario(datos){
 
 
     if(datos.correo === "" ||
-       datos.correo.length > 100){
+       datos.correo.length > 100 ||
+       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo)){
 
         throw new Error("Ingrese un correo válido");
 
@@ -450,10 +539,10 @@ function validarFormulario(datos){
     if(!proveedorEditar){
 
         if(datos.contrasena.length < 8 ||
-           datos.contrasena.length > 72){
+           new TextEncoder().encode(datos.contrasena).length > 72){
 
             throw new Error(
-                "La contraseña debe tener entre 8 y 72 caracteres"
+                "Ingrese una contraseña válida de mínimo 8 caracteres"
             );
 
         }
@@ -485,15 +574,20 @@ async function guardarProveedor(evento){
 
         const datos = {
 
-            nombre: document.getElementById("nombre").value.trim(),
+            nombre:
+                document.getElementById("nombre").value.trim(),
 
-            nit: document.getElementById("nit").value.trim(),
+            nit:
+                document.getElementById("nit").value.trim(),
 
-            telefono: document.getElementById("telefono").value.trim(),
+            telefono:
+                document.getElementById("telefono").value.trim(),
 
-            correo: document.getElementById("correo").value.trim(),
+            correo:
+                document.getElementById("correo").value.trim(),
 
-            direccion: document.getElementById("direccion").value.trim()
+            direccion:
+                document.getElementById("direccion").value.trim()
 
         };
 
@@ -501,9 +595,12 @@ async function guardarProveedor(evento){
         if(!proveedorEditar){
 
             datos.contrasena =
+
                 document.getElementById("contrasena").value;
 
+
             datos.confirmarContrasena =
+
                 document.getElementById("confirmarContrasena").value;
 
         }
@@ -564,7 +661,7 @@ function cancelarFormulario(){
 
 async function eliminarProveedor(idProveedor){
 
-    if(!confirm("¿Está seguro de eliminar el proveedor y su cuenta de acceso?")){
+    if(!confirm("¿Deseas eliminar el proveedor y su cuenta de acceso?")){
 
         return;
 
@@ -573,11 +670,19 @@ async function eliminarProveedor(idProveedor){
 
     try{
 
-        const resultado = await solicitarApi("DELETE", {
+        const datos = {
 
             id_proveedor: idProveedor
 
-        });
+        };
+
+        const resultado = await solicitarApi(
+
+            "DELETE",
+
+            datos
+
+        );
 
         alert(resultado.mensaje);
 
@@ -628,6 +733,15 @@ buscarProveedor.addEventListener(
     "input",
 
     filtrarProveedores
+
+);
+
+
+btnActualizar.addEventListener(
+
+    "click",
+
+    cargarProveedores
 
 );
 

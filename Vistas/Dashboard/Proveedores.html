@@ -6,28 +6,92 @@
     <meta charset="UTF-8">
 
     <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+          content="width=device-width, initial-scale=1.0">
 
     <title>Proveedores | INKORA</title>
 
     <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet"
-        href="../../Assets/css/vistas-admin-proveedor.css">
-
-    <link rel="stylesheet"
-        href="../../Assets/css/proveedores-admin.css">
+          href="../../Assets/css/administrador.css">
 
 </head>
 
-<body class="proveedores-admin">
+<body class="administrador">
 
     <div class="panel-layout">
 
-        <aside class="panel-sidebar"
-            id="menuAdministrador">
+        <aside class="panel-sidebar" id="menuAdministrador">
+
+            <a href="Index.html" class="admin-marca">
+
+                <img src="../../Assets/img/logo-inkora.png"
+                     alt="INKORA"
+                     width="45"
+                     height="45">
+
+                <strong>INKORA</strong>
+
+            </a>
+
+            <nav class="admin-menu">
+
+                <a href="Index.html">
+                    <i class="bi bi-grid"></i>
+                    Resumen
+                </a>
+
+                <a href="Usuarios.html">
+                    <i class="bi bi-people"></i>
+                    Usuarios
+                </a>
+
+                <a href="Inventario.html">
+                    <i class="bi bi-boxes"></i>
+                    Inventario
+                </a>
+
+                <a href="Ventas.html">
+                    <i class="bi bi-bar-chart"></i>
+                    Ventas
+                </a>
+
+                <a href="Proveedores.html" class="active">
+                    <i class="bi bi-truck"></i>
+                    Proveedores
+                </a>
+
+                <a href="Vendedores.html">
+                    <i class="bi bi-person-badge"></i>
+                    Vendedores
+                </a>
+
+                <a href="Solicitudes.html">
+                    <i class="bi bi-clipboard-check"></i>
+                    Solicitudes
+                </a>
+
+                <a href="Perfil.html">
+                    <i class="bi bi-person-circle"></i>
+                    Mi perfil
+                </a>
+
+            </nav>
+
+            <div class="admin-menu-footer">
+
+                <p>Administrador</p>
+
+                <a href="../Account/Login.html">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Volver al login
+                </a>
+
+            </div>
+
         </aside>
+
 
         <main class="panel-main">
 
@@ -41,6 +105,7 @@
                 </span>
 
             </header>
+
 
             <div class="panel-content">
 
@@ -58,9 +123,11 @@
                 </div>
 
 
-                <div class="proveedores-indicadores">
+                <!-- INDICADORES -->
 
-                    <article class="proveedores-indicador">
+                <div class="panel-grid">
+
+                    <article class="indicador">
 
                         <i class="bi bi-truck"></i>
 
@@ -74,7 +141,8 @@
 
                     </article>
 
-                    <article class="proveedores-indicador">
+
+                    <article class="indicador">
 
                         <i class="bi bi-box-seam"></i>
 
@@ -88,7 +156,8 @@
 
                     </article>
 
-                    <article class="proveedores-indicador">
+
+                    <article class="indicador">
 
                         <i class="bi bi-exclamation-circle"></i>
 
@@ -105,174 +174,38 @@
                 </div>
 
 
-                <!-- FORMULARIO -->
-
-                <section class="panel-card"
-                    id="seccionFormulario"
-                    hidden>
-
-                    <h2 id="tituloFormulario">
-                        Nuevo proveedor
-                    </h2>
-
-                    <form id="FormProveedor">
-
-                        <input type="hidden"
-                            id="id_proveedor">
-
-                        <div class="form-grid">
-
-                            <div class="form-group">
-
-                                <label for="nombre">
-                                    Nombre de la empresa / Marca
-                                </label>
-
-                                <input type="text"
-                                    id="nombre"
-                                    maxlength="100"
-                                    required>
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="nit">
-                                    NIT
-                                </label>
-
-                                <input type="text"
-                                    id="nit"
-                                    maxlength="30"
-                                    required>
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="telefono">
-                                    Teléfono
-                                </label>
-
-                                <input type="tel"
-                                    id="telefono"
-                                    maxlength="15"
-                                    required>
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="correo">
-                                    Correo electrónico
-                                </label>
-
-                                <input type="email"
-                                    id="correo"
-                                    maxlength="100"
-                                    required>
-
-                            </div>
-
-
-                            <div class="form-group full">
-
-                                <label for="direccion">
-                                    Dirección
-                                </label>
-
-                                <input type="text"
-                                    id="direccion"
-                                    maxlength="150"
-                                    required>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- CONTRASEÑAS -->
-
-                        <div id="camposContrasena"
-                            class="form-grid">
-
-                            <div class="form-group">
-
-                                <label for="contrasena">
-                                    Contraseña
-                                </label>
-
-                                <input type="password"
-                                    id="contrasena"
-                                    minlength="8"
-                                    maxlength="72"
-                                    autocomplete="new-password"
-                                    required>
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="confirmarContrasena">
-                                    Confirmar contraseña
-                                </label>
-
-                                <input type="password"
-                                    id="confirmarContrasena"
-                                    minlength="8"
-                                    maxlength="72"
-                                    autocomplete="new-password"
-                                    required>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="form-actions">
-
-                            <button type="submit"
-                                id="btnGuardar"
-                                class="panel-btn">
-
-                                Guardar proveedor
-
-                            </button>
-
-                            <button type="button"
-                                id="btnCancelar"
-                                class="panel-btn secondary">
-
-                                Cancelar
-
-                            </button>
-
-                        </div>
-
-                    </form>
-
-                </section>
-
-
-                <!-- LISTADO -->
+                <!-- LISTADO DE PROVEEDORES -->
 
                 <section class="panel-card">
 
                     <h2>Proveedores registrados</h2>
 
+                    <p>
+                        Consulta y administra las cuentas
+                        de los proveedores.
+                    </p>
+
+
                     <div class="toolbar">
 
                         <input type="search"
-                            id="buscarProveedor"
-                            placeholder="Buscar nombre, NIT o correo...">
+                               id="buscarProveedor"
+                               placeholder="Buscar nombre, NIT o correo">
 
                         <button type="button"
-                            id="btnNuevo"
-                            class="panel-btn">
+                                id="btnActualizar"
+                                class="panel-btn secondary">
+
+                            <i class="bi bi-arrow-clockwise"></i>
+
+                            Actualizar
+
+                        </button>
+
+
+                        <button type="button"
+                                id="btnNuevo"
+                                class="panel-btn">
 
                             <i class="bi bi-plus-lg"></i>
 
@@ -283,19 +216,27 @@
                     </div>
 
 
+                    <p id="mensajeProveedores" role="status"></p>
+
+
                     <div class="table-container">
 
-                        <table class="proveedores-tabla">
+                        <table class="panel-table">
 
                             <thead>
 
                                 <tr>
 
                                     <th>Empresa</th>
+
                                     <th>NIT</th>
+
                                     <th>Contacto</th>
+
                                     <th>Dirección</th>
+
                                     <th>Productos</th>
+
                                     <th>Acciones</th>
 
                                 </tr>
@@ -310,7 +251,188 @@
 
                     </div>
 
+
                     <p id="cantidadResultados"></p>
+
+                </section>
+
+
+                <!-- FORMULARIO -->
+
+                <section class="panel-card"
+                         id="seccionFormulario"
+                         hidden>
+
+                    <h2 id="tituloFormulario">
+                        Nuevo proveedor
+                    </h2>
+
+                    <p>
+                        Completa la información empresarial
+                        del proveedor.
+                    </p>
+
+
+                    <form id="FormProveedor">
+
+                        <input type="hidden"
+                               id="id_proveedor">
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="nombre">
+                                    Nombre de la empresa / Marca
+                                </label>
+
+                                <input type="text"
+                                       id="nombre"
+                                       maxlength="100"
+                                       placeholder="Nombre de la empresa"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="nit">
+                                    NIT
+                                </label>
+
+                                <input type="text"
+                                       id="nit"
+                                       maxlength="30"
+                                       placeholder="Número de identificación tributaria"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="telefono">
+                                    Teléfono
+                                </label>
+
+                                <input type="tel"
+                                       id="telefono"
+                                       maxlength="15"
+                                       placeholder="Teléfono de contacto"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="correo">
+                                    Correo electrónico
+                                </label>
+
+                                <input type="email"
+                                       id="correo"
+                                       maxlength="100"
+                                       placeholder="Correo del proveedor"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group full">
+
+                                <label for="direccion">
+                                    Dirección
+                                </label>
+
+                                <input type="text"
+                                       id="direccion"
+                                       maxlength="150"
+                                       placeholder="Dirección de la empresa"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="rol">
+                                    Rol asignado
+                                </label>
+
+                                <input type="text"
+                                       id="rol"
+                                       value="Proveedor"
+                                       readonly>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONTRASEÑAS -->
+
+                        <div id="camposContrasena"
+                             class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="contrasena">
+                                    Contraseña
+                                </label>
+
+                                <input type="password"
+                                       id="contrasena"
+                                       minlength="8"
+                                       maxlength="72"
+                                       autocomplete="new-password"
+                                       placeholder="Mínimo 8 caracteres">
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="confirmarContrasena">
+                                    Confirmar contraseña
+                                </label>
+
+                                <input type="password"
+                                       id="confirmarContrasena"
+                                       minlength="8"
+                                       maxlength="72"
+                                       autocomplete="new-password"
+                                       placeholder="Repite la contraseña">
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    id="btnGuardar"
+                                    class="panel-btn">
+
+                                Guardar proveedor
+
+                            </button>
+
+
+                            <button type="button"
+                                    id="btnCancelar"
+                                    class="panel-btn secondary">
+
+                                Cancelar
+
+                            </button>
+
+                        </div>
+
+                    </form>
 
                 </section>
 
@@ -327,9 +449,7 @@
 
     </div>
 
-    <script src="../../Controlador/VistasAdministrador.js"></script>
-
-    <script src="../../Controlador/Proveedores.js"></script>
+    <script src="../../Controlador/Proveedores.js?v=2"></script>
 
 </body>
 

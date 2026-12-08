@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Gestionar producto | INKORA</title>
+    <title>Nuevo producto | INKORA</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -123,23 +123,22 @@
 
                                     </div>
 
-                                    <div class="form-group">
+                    <span>GESTIÓN DE CATÁLOGO</span>
 
-                                        <label for="proveedor">
-                                            Proveedor / Marca
-                                        </label>
+                    <h1 id="tituloProducto">
+                        Nuevo producto
+                    </h1>
 
-                                        <input type="text"
-                                               id="proveedor"
-                                               readonly>
+                    <p>
+                        Registra la información de tus productos
+                        en el catálogo de INKORA.
+                    </p>
 
                                     </div>
 
                                     <div class="form-group full">
 
-                                        <label for="descripcion">
-                                            Descripción del producto
-                                        </label>
+                    <h2>Información del producto</h2>
 
                                         <textarea id="descripcion"
                                                   maxlength="255"
@@ -153,18 +152,22 @@
 
                                 </div>
 
-                            </section>
+                                <input type="text"
+                                       id="nombre"
+                                       maxlength="100"
+                                       placeholder="Nombre del producto"
+                                       required>
 
 
-                            <!-- INFORMACION COMERCIAL -->
-
-                            <section class="ip-card">
+                            <div class="form-group">
 
                                 <div class="ip-form-section-heading">
 
                                     <span class="ip-step-number">02</span>
 
-                                    <div>
+                                    <option value="">
+                                        Selecciona una categoría
+                                    </option>
 
                                         <h2>Información comercial</h2>
 
@@ -172,19 +175,23 @@
                                             Establece los valores de compra y venta.
                                         </p>
 
-                                    </div>
-
-                                </div>
+                            <div class="form-group">
 
                                 <div class="form-grid">
 
-                                    <div class="form-group">
+                                <input type="number"
+                                       id="precio_compra"
+                                       min="0"
+                                       max="99999999.99"
+                                       step="0.01"
+                                       placeholder="Costo del producto"
+                                       required>
 
-                                        <label for="precio_compra">
-                                            Precio de compra
-                                        </label>
+                                <small>
+                                    Valor que INKORA paga al proveedor.
+                                </small>
 
-                                        <div class="ip-input-prefix">
+                            </div>
 
                                             <span>$</span>
 
@@ -196,40 +203,59 @@
                                                    placeholder="0"
                                                    required>
 
-                                        </div>
+                                <input type="number"
+                                       id="precio_venta"
+                                       min="0"
+                                       max="99999999.99"
+                                       step="0.01"
+                                       placeholder="Precio al público"
+                                       required>
 
-                                        <small>Valor expresado en COP.</small>
+                                <small>
+                                    Valor que paga el cliente.
+                                </small>
 
-                                    </div>
+                            </div>
 
                                     <div class="form-group">
 
-                                        <label for="precio_venta">
-                                            Precio de venta
-                                        </label>
+                                <label for="stock">
+                                    Stock actual
+                                </label>
 
-                                        <div class="ip-input-prefix">
+                                <input type="number"
+                                       id="stock"
+                                       min="0"
+                                       max="2147483647"
+                                       step="1"
+                                       placeholder="Cantidad disponible"
+                                       required>
 
                                             <span>$</span>
 
-                                            <input type="number"
-                                                   id="precio_venta"
-                                                   min="0"
-                                                   max="99999999.99"
-                                                   step="0.01"
-                                                   placeholder="0"
-                                                   required>
+                            <div class="form-group">
 
-                                        </div>
+                                <label for="stock_minimo">
 
-                                        <small>Valor expresado en COP.</small>
+                                    <i class="bi bi-lock"></i>
 
-                                    </div>
+                                    Stock mínimo
 
-                                </div>
+                                </label>
 
-                            </section>
+                                <input type="number"
+                                       id="stock_minimo"
+                                       value="10"
+                                       readonly
+                                       disabled>
 
+                                <small>
+                                    Este campo no se puede modificar, es un valor fijo. 
+                                </small>
+
+                            </div>
+
+                            <div class="form-group">
 
                             <!-- INVENTARIO -->
 
@@ -237,9 +263,7 @@
 
                                 <div class="ip-form-section-heading">
 
-                                    <span class="ip-step-number">03</span>
-
-                                    <div>
+                            <div class="form-group">
 
                                         <h2>Disponibilidad e inventario</h2>
 
@@ -249,15 +273,15 @@
 
                                     </div>
 
-                                </div>
+                            <div class="form-group full">
 
-                                <div class="form-grid">
+                                <label for="descripcion">
+                                    Descripción
+                                </label>
 
-                                    <div class="form-group">
-
-                                        <label for="stock">
-                                            Stock disponible
-                                        </label>
+                                <textarea id="descripcion"
+                                          maxlength="255"
+                                          placeholder="Descripción del producto"></textarea>
 
                                         <input type="number"
                                                id="stock"
@@ -299,12 +323,16 @@
 
                         </div>
 
+                        <div class="form-actions">
 
-                        <!-- COLUMNA DERECHA -->
+                            <button type="submit"
+                                    class="panel-btn"
+                                    id="btnGuardar"
+                                    disabled>
 
-                        <aside class="ip-editor-side">
+                                <i class="bi bi-check-circle"></i>
 
-                            <section class="ip-card">
+                                Guardar producto
 
                                 <div class="ip-form-section-heading">
 

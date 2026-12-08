@@ -10,7 +10,12 @@ const filtroEstado =
 const mensajeSolicitudes =
     document.getElementById("mensajeSolicitudes");
 
+const btnActualizar =
+    document.getElementById("btnActualizar");
+
 let solicitudes = [];
+
+let respondiendo = false;
 
 
 // SOLICITAR API
@@ -23,7 +28,9 @@ async function solicitarApi(metodo, datos){
 
         headers: {
             "Content-Type": "application/json"
-        }
+        },
+
+        cache: "no-store"
 
     };
 
@@ -42,6 +49,7 @@ async function solicitarApi(metodo, datos){
         opciones
 
     );
+
 
     const resultado = await respuesta.json();
 
@@ -67,9 +75,12 @@ async function solicitarApi(metodo, datos){
 
     if(!respuesta.ok || !resultado.success){
 
-        throw new Error(resultado.mensaje);
+        throw new Error(
+            resultado.mensaje || "Error en la solicitud"
+        );
 
     }
+
 
     return resultado;
 
@@ -82,7 +93,10 @@ async function cargarSolicitudes(){
 
     try{
 
+        btnActualizar.disabled = true;
+
         mensajeSolicitudes.textContent = "";
+
 
         const resultado = await solicitarApi("GET");
 
@@ -99,6 +113,7 @@ async function cargarSolicitudes(){
 
         solicitudes = resultado.solicitudes;
 
+
         mostrarIndicadores();
 
         filtrarSolicitudes();
@@ -106,6 +121,10 @@ async function cargarSolicitudes(){
     }catch(error){
 
         mensajeSolicitudes.textContent = error.message;
+
+    }finally{
+
+        btnActualizar.disabled = false;
 
     }
 
@@ -143,14 +162,17 @@ function mostrarIndicadores(){
 
 
     document.getElementById("totalPendientes").textContent =
+
         pendientes;
 
 
     document.getElementById("totalAprobadas").textContent =
+
         aprobadas;
 
 
     document.getElementById("totalRechazadas").textContent =
+
         rechazadas;
 
 }
@@ -166,9 +188,39 @@ function formatoFecha(fecha){
 
     }
 
+
     return fecha.substring(8, 10) + "/" +
+
            fecha.substring(5, 7) + "/" +
+
            fecha.substring(0, 4);
+
+}
+
+
+// MOSTRAR NOMBRE DEL PRODUCTO
+
+function obtenerNombreProducto(solicitud){
+
+    const producto = solicitud.producto || "Sin producto";
+
+    const cantidad = Number(solicitud.cantidad);
+
+    const textoCantidad = " (" + cantidad + ")";
+
+
+    if(producto.endsWith(textoCantidad) &&
+       !/\(\d+\),\s/.test(producto)){
+
+        return producto.slice(
+            0,
+            -textoCantidad.length
+        );
+
+    }
+
+
+    return producto;
 
 }
 
@@ -178,6 +230,13 @@ function formatoFecha(fecha){
 function mostrarSolicitudes(solicitudesFiltradas){
 
     listaSolicitudes.replaceChildren();
+
+
+    document.getElementById("cantidadResultados").textContent =
+
+        "Mostrando " + solicitudesFiltradas.length +
+
+        " de " + solicitudes.length + " solicitudes";
 
 
     if(solicitudesFiltradas.length === 0){
@@ -204,36 +263,53 @@ function mostrarSolicitudes(solicitudesFiltradas){
         const fila = document.createElement("tr");
 
 
+        // ID
+
         const id = document.createElement("td");
 
         id.textContent = solicitud.id_solicitud;
 
+
+        // PROVEEDOR
 
         const proveedor = document.createElement("td");
 
         proveedor.textContent = solicitud.proveedor;
 
 
+        // PRODUCTO
+
         const producto = document.createElement("td");
 
-        producto.textContent = solicitud.producto;
+        producto.textContent =
 
+            obtenerNombreProducto(solicitud);
+
+
+        // CANTIDAD
 
         const cantidad = document.createElement("td");
 
         cantidad.textContent = solicitud.cantidad;
 
 
+        // FECHA
+
         const fecha = document.createElement("td");
 
         fecha.textContent = formatoFecha(solicitud.fecha);
 
 
+        // OBSERVACION
+
         const observacion = document.createElement("td");
 
         observacion.textContent =
+
             solicitud.observacion || "Sin observación";
 
+
+        // ESTADO
 
         const estadoCelda = document.createElement("td");
 
@@ -246,17 +322,20 @@ function mostrarSolicitudes(solicitudesFiltradas){
 
             estado.textContent = "Pendiente";
 
+
         }else if(solicitud.estado === "aprobado"){
 
             estado.className = "estado verde";
 
             estado.textContent = "Aprobada";
 
+
         }else if(solicitud.estado === "rechazado"){
 
             estado.className = "estado rojo";
 
             estado.textContent = "Rechazada";
+
 
         }else{
 
@@ -270,38 +349,38 @@ function mostrarSolicitudes(solicitudesFiltradas){
 
         // ACCIONES
 
-        const acciones = document.createElement("td");
+        const accionesCelda = document.createElement("td");
+
+        const acciones = document.createElement("div");
+
+        acciones.className = "solicitudes-acciones";
 
 
         if(solicitud.estado === "pendiente"){
+
+
+            // BOTON APROBAR
 
             const botonAprobar = document.createElement("button");
 
             botonAprobar.type = "button";
 
-            botonAprobar.className = "panel-btn";
+            botonAprobar.className = "panel-btn aprobar";
 
             botonAprobar.innerHTML =
                 '<i class="bi bi-check-lg"></i>';
 
             botonAprobar.title = "Aprobar solicitud";
 
-
-            botonAprobar.addEventListener("click", function(){
-
-                responderSolicitud(
-
-                    solicitud.id_solicitud,
-
-                    "aprobado"
-
-                );
-
-            });
+            botonAprobar.setAttribute(
+                "aria-label",
+                "Aprobar solicitud"
+            );
 
 
-            const botonRechazar =
-                document.createElement("button");
+            // BOTON RECHAZAR
+
+            const botonRechazar = document.createElement("button");
 
             botonRechazar.type = "button";
 
@@ -312,16 +391,58 @@ function mostrarSolicitudes(solicitudesFiltradas){
 
             botonRechazar.title = "Rechazar solicitud";
 
+            botonRechazar.setAttribute(
+                "aria-label",
+                "Rechazar solicitud"
+            );
 
-            botonRechazar.addEventListener("click", function(){
 
-                responderSolicitud(
+            // EVENTO APROBAR
+
+            botonAprobar.addEventListener("click", async function(){
+
+                botonAprobar.disabled = true;
+
+                botonRechazar.disabled = true;
+
+
+                await responderSolicitud(
+
+                    solicitud.id_solicitud,
+
+                    "aprobado"
+
+                );
+
+
+                botonAprobar.disabled = false;
+
+                botonRechazar.disabled = false;
+
+            });
+
+
+            // EVENTO RECHAZAR
+
+            botonRechazar.addEventListener("click", async function(){
+
+                botonAprobar.disabled = true;
+
+                botonRechazar.disabled = true;
+
+
+                await responderSolicitud(
 
                     solicitud.id_solicitud,
 
                     "rechazado"
 
                 );
+
+
+                botonAprobar.disabled = false;
+
+                botonRechazar.disabled = false;
 
             });
 
@@ -330,21 +451,40 @@ function mostrarSolicitudes(solicitudesFiltradas){
 
             acciones.appendChild(botonRechazar);
 
+
         }else{
 
-            acciones.textContent = "Respondida";
+            const respondida = document.createElement("span");
+
+            respondida.className = "solicitud-respondida";
+
+            respondida.textContent = "Respondida";
+
+            acciones.appendChild(respondida);
 
         }
 
 
+        accionesCelda.appendChild(acciones);
+
+
+        // AGREGAR COLUMNAS
+
         fila.appendChild(id);
+
         fila.appendChild(proveedor);
+
         fila.appendChild(producto);
+
         fila.appendChild(cantidad);
+
         fila.appendChild(fecha);
+
         fila.appendChild(observacion);
+
         fila.appendChild(estadoCelda);
-        fila.appendChild(acciones);
+
+        fila.appendChild(accionesCelda);
 
 
         listaSolicitudes.appendChild(fila);
@@ -359,24 +499,32 @@ function mostrarSolicitudes(solicitudesFiltradas){
 function filtrarSolicitudes(){
 
     const busqueda =
+
         buscarSolicitud.value.toLowerCase().trim();
 
-    const estado = filtroEstado.value;
+
+    const estadoSeleccionado = filtroEstado.value;
 
 
     const filtradas = solicitudes.filter(solicitud => {
 
+        const producto = solicitud.producto || "";
+
+        const proveedor = solicitud.proveedor || "";
+
+
         const coincideBusqueda =
 
-            solicitud.producto.toLowerCase().includes(busqueda) ||
+            producto.toLowerCase().includes(busqueda) ||
 
-            solicitud.proveedor.toLowerCase().includes(busqueda);
+            proveedor.toLowerCase().includes(busqueda);
 
 
         const coincideEstado =
 
-            estado === "todos" ||
-            solicitud.estado === estado;
+            estadoSeleccionado === "todos" ||
+
+            solicitud.estado === estadoSeleccionado;
 
 
         return coincideBusqueda && coincideEstado;
@@ -389,20 +537,27 @@ function filtrarSolicitudes(){
 }
 
 
-// APROBAR O RECHAZAR
+// APROBAR O RECHAZAR SOLICITUD
 
 async function responderSolicitud(idSolicitud, estado){
+
+    if(respondiendo){
+
+        return;
+
+    }
+
 
     let mensaje;
 
 
     if(estado === "aprobado"){
 
-        mensaje = "¿Deseas aprobar esta solicitud?";
+        mensaje = "¿Deseas aprobar esta solicitud de reposición?";
 
     }else{
 
-        mensaje = "¿Deseas rechazar esta solicitud?";
+        mensaje = "¿Deseas rechazar esta solicitud de reposición?";
 
     }
 
@@ -412,6 +567,9 @@ async function responderSolicitud(idSolicitud, estado){
         return;
 
     }
+
+
+    respondiendo = true;
 
 
     try{
@@ -439,9 +597,14 @@ async function responderSolicitud(idSolicitud, estado){
 
         await cargarSolicitudes();
 
+
     }catch(error){
 
         alert(error.message);
+
+    }finally{
+
+        respondiendo = false;
 
     }
 
@@ -464,6 +627,15 @@ filtroEstado.addEventListener(
     "change",
 
     filtrarSolicitudes
+
+);
+
+
+btnActualizar.addEventListener(
+
+    "click",
+
+    cargarSolicitudes
 
 );
 

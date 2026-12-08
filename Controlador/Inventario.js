@@ -1,12 +1,17 @@
-const listaInventario = document.getElementById("listaInventario");
+const listaInventario =
+    document.getElementById("listaInventario");
 
-const buscarProducto = document.getElementById("buscarProducto");
+const buscarProducto =
+    document.getElementById("buscarProducto");
 
-const filtroEstado = document.getElementById("filtroEstado");
+const filtroEstado =
+    document.getElementById("filtroEstado");
 
-const mensajeInventario = document.getElementById("mensajeInventario");
+const mensajeInventario =
+    document.getElementById("mensajeInventario");
 
-const btnActualizar = document.getElementById("btnActualizar");
+const btnActualizar =
+    document.getElementById("btnActualizar");
 
 let productos = [];
 
@@ -60,9 +65,7 @@ async function solicitarApi(metodo, datos, filtro = "administrador"){
     if(!respuesta.ok || !resultado.success){
 
         throw new Error(
-
             resultado.mensaje || "Error en la solicitud"
-
         );
 
     }
@@ -86,9 +89,9 @@ async function cargarInventario(){
 
         productos = resultado.productos;
 
-        filtrarInventario();
-
         mostrarIndicadores();
+
+        filtrarInventario();
 
     }catch(error){
 
@@ -118,6 +121,51 @@ function obtenerEstado(producto){
     }
 
     return "disponible";
+
+}
+
+
+// MOSTRAR INDICADORES
+
+function mostrarIndicadores(){
+
+    let totalUnidades = 0;
+
+    let stockBajo = 0;
+
+    let agotados = 0;
+
+    productos.forEach(producto => {
+
+        totalUnidades += Number(producto.stock);
+
+        const estado = obtenerEstado(producto);
+
+        if(estado === "bajo"){
+
+            stockBajo++;
+
+        }
+
+        if(estado === "agotado"){
+
+            agotados++;
+
+        }
+
+    });
+
+    document.getElementById("totalProductos").textContent =
+        productos.length;
+
+    document.getElementById("totalUnidades").textContent =
+        totalUnidades;
+
+    document.getElementById("totalStockBajo").textContent =
+        stockBajo;
+
+    document.getElementById("totalAgotados").textContent =
+        agotados;
 
 }
 
@@ -182,9 +230,7 @@ function mostrarInventario(productosFiltrados){
 
             imagen.addEventListener("error", function(){
 
-                contenedorImagen.innerHTML =
-
-                    '<i class="bi bi-image"></i>';
+                contenedorImagen.textContent = "Sin imagen";
 
             });
 
@@ -192,9 +238,7 @@ function mostrarInventario(productosFiltrados){
 
         }else{
 
-            contenedorImagen.innerHTML =
-
-                '<i class="bi bi-image"></i>';
+            contenedorImagen.textContent = "Sin imagen";
 
         }
 
@@ -234,7 +278,6 @@ function mostrarInventario(productosFiltrados){
         const proveedor = document.createElement("td");
 
         proveedor.textContent =
-
             producto.nombre_proveedor ?? "Sin asignar";
 
 
@@ -247,7 +290,7 @@ function mostrarInventario(productosFiltrados){
             Number(producto.precio_venta).toLocaleString("es-CO");
 
 
-        // STOCK
+        // STOCK ACTUAL
 
         const stockCelda = document.createElement("td");
 
@@ -267,7 +310,7 @@ function mostrarInventario(productosFiltrados){
 
         campoStock.disabled = true;
 
-        campoStock.setAttribute("aria-label", "Stock disponible");
+        campoStock.setAttribute("aria-label", "Stock actual");
 
         stockCelda.appendChild(campoStock);
 
@@ -305,18 +348,22 @@ function mostrarInventario(productosFiltrados){
 
         const estadoProducto = obtenerEstado(producto);
 
-        estado.className = "inventario-estado " + estadoProducto;
-
 
         if(estadoProducto === "agotado"){
+
+            estado.className = "estado rojo";
 
             estado.textContent = "Agotado";
 
         }else if(estadoProducto === "bajo"){
 
+            estado.className = "estado amarillo";
+
             estado.textContent = "Stock bajo";
 
         }else{
+
+            estado.className = "estado verde";
 
             estado.textContent = "Disponible";
 
@@ -340,13 +387,11 @@ function mostrarInventario(productosFiltrados){
 
         botonEditar.type = "button";
 
-        botonEditar.className = "btn-accion-inventario";
+        botonEditar.className = "panel-btn";
 
         botonEditar.innerHTML = '<i class="bi bi-pencil"></i>';
 
         botonEditar.title = "Editar existencias";
-
-        botonEditar.setAttribute("aria-label", "Editar existencias");
 
 
         // BOTON GUARDAR
@@ -355,13 +400,11 @@ function mostrarInventario(productosFiltrados){
 
         botonGuardar.type = "button";
 
-        botonGuardar.className = "btn-accion-inventario guardar";
+        botonGuardar.className = "panel-btn";
 
         botonGuardar.innerHTML = '<i class="bi bi-check-lg"></i>';
 
         botonGuardar.title = "Guardar cambios";
-
-        botonGuardar.setAttribute("aria-label", "Guardar cambios");
 
         botonGuardar.hidden = true;
 
@@ -372,15 +415,26 @@ function mostrarInventario(productosFiltrados){
 
         botonCancelar.type = "button";
 
-        botonCancelar.className = "btn-accion-inventario cancelar";
+        botonCancelar.className = "panel-btn secondary";
 
         botonCancelar.innerHTML = '<i class="bi bi-x-lg"></i>';
 
         botonCancelar.title = "Cancelar";
 
-        botonCancelar.setAttribute("aria-label", "Cancelar");
-
         botonCancelar.hidden = true;
+
+
+        // BOTON ELIMINAR
+
+        const botonEliminar = document.createElement("button");
+
+        botonEliminar.type = "button";
+
+        botonEliminar.className = "panel-btn danger";
+
+        botonEliminar.innerHTML = '<i class="bi bi-trash"></i>';
+
+        botonEliminar.title = "Eliminar producto";
 
 
         // EVENTO EDITAR
@@ -392,6 +446,8 @@ function mostrarInventario(productosFiltrados){
             campoStockMinimo.disabled = false;
 
             botonEditar.hidden = true;
+
+            botonEliminar.hidden = true;
 
             botonGuardar.hidden = false;
 
@@ -424,7 +480,9 @@ function mostrarInventario(productosFiltrados){
 
             campoStockMinimo.disabled = true;
 
+
             const guardado = await actualizarStock(datos);
+
 
             if(guardado){
 
@@ -465,6 +523,8 @@ function mostrarInventario(productosFiltrados){
 
             botonEditar.hidden = false;
 
+            botonEliminar.hidden = false;
+
             botonGuardar.hidden = true;
 
             botonCancelar.hidden = true;
@@ -472,7 +532,22 @@ function mostrarInventario(productosFiltrados){
         });
 
 
+        // EVENTO ELIMINAR
+
+        botonEliminar.addEventListener("click", async function(){
+
+            botonEliminar.disabled = true;
+
+            await eliminarProducto(producto.id_producto);
+
+            botonEliminar.disabled = false;
+
+        });
+
+
         acciones.appendChild(botonEditar);
+
+        acciones.appendChild(botonEliminar);
 
         acciones.appendChild(botonGuardar);
 
@@ -481,7 +556,7 @@ function mostrarInventario(productosFiltrados){
         accionesCelda.appendChild(acciones);
 
 
-        // AGREGAR COLUMNAS A LA FILA
+        // AGREGAR COLUMNAS
 
         fila.appendChild(productoCelda);
 
@@ -506,57 +581,6 @@ function mostrarInventario(productosFiltrados){
 }
 
 
-// MOSTRAR INDICADORES
-
-function mostrarIndicadores(){
-
-    let totalUnidades = 0;
-
-    let stockBajo = 0;
-
-    let agotados = 0;
-
-
-    productos.forEach(producto => {
-
-        totalUnidades += Number(producto.stock);
-
-        const estado = obtenerEstado(producto);
-
-        if(estado === "bajo"){
-
-            stockBajo++;
-
-        }
-
-        if(estado === "agotado"){
-
-            agotados++;
-
-        }
-
-    });
-
-
-    document.getElementById("totalProductos").textContent =
-
-        productos.length;
-
-    document.getElementById("totalUnidades").textContent =
-
-        totalUnidades;
-
-    document.getElementById("totalStockBajo").textContent =
-
-        stockBajo;
-
-    document.getElementById("totalAgotados").textContent =
-
-        agotados;
-
-}
-
-
 // FILTRAR INVENTARIO
 
 function filtrarInventario(){
@@ -565,15 +589,19 @@ function filtrarInventario(){
 
     const estadoSeleccionado = filtroEstado.value;
 
+
     const filtrados = productos.filter(producto => {
 
         const proveedor = producto.nombre_proveedor ?? "";
+
+        const categoria = producto.nombre_categoria ?? "";
+
 
         const coincideBusqueda =
 
             producto.nombre.toLowerCase().includes(busqueda) ||
 
-            producto.nombre_categoria.toLowerCase().includes(busqueda) ||
+            categoria.toLowerCase().includes(busqueda) ||
 
             proveedor.toLowerCase().includes(busqueda);
 
@@ -589,6 +617,7 @@ function filtrarInventario(){
 
     });
 
+
     mostrarInventario(filtrados);
 
 }
@@ -599,11 +628,8 @@ function filtrarInventario(){
 function validarStock(stock){
 
     if(stock === "" ||
-
        !Number.isInteger(Number(stock)) ||
-
        Number(stock) < 0 ||
-
        Number(stock) > 2147483647){
 
         throw new Error("Ingrese una cantidad válida de stock");
@@ -623,6 +649,7 @@ async function actualizarStock(datos){
 
         validarStock(datos.stock_minimo);
 
+
         const resultado = await solicitarApi(
 
             "PUT",
@@ -632,6 +659,7 @@ async function actualizarStock(datos){
             "inventario"
 
         );
+
 
         alert(resultado.mensaje);
 
@@ -648,12 +676,71 @@ async function actualizarStock(datos){
 }
 
 
+// ELIMINAR PRODUCTO
+
+async function eliminarProducto(idProducto){
+
+    if(!confirm("¿Deseas eliminar este producto del inventario?")){
+
+        return;
+
+    }
+
+    try{
+
+        const datos = {
+
+            id_producto: idProducto
+
+        };
+
+        const resultado = await solicitarApi(
+
+            "DELETE",
+
+            datos,
+
+            "administrador"
+
+        );
+
+        alert(resultado.mensaje);
+
+        await cargarInventario();
+
+    }catch(error){
+
+        alert(error.message);
+
+    }
+
+}
+
+
 // EVENTOS
 
-buscarProducto.addEventListener("input", filtrarInventario);
+buscarProducto.addEventListener(
 
-filtroEstado.addEventListener("change", filtrarInventario);
+    "input",
 
-btnActualizar.addEventListener("click", cargarInventario);
+    filtrarInventario
+
+);
+
+filtroEstado.addEventListener(
+
+    "change",
+
+    filtrarInventario
+
+);
+
+btnActualizar.addEventListener(
+
+    "click",
+
+    cargarInventario
+
+);
 
 cargarInventario();
