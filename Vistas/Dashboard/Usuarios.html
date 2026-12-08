@@ -1,22 +1,100 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Usuarios | INKORA</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../../Assets/css/vistas-admin-proveedor.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/administrador.css">
 
 </head>
 
-<body>
+<body class="administrador">
 
     <div class="panel-layout">
 
-        <aside class="panel-sidebar" id="menuAdministrador"></aside>
+        <aside class="panel-sidebar" id="menuAdministrador">
+
+            <a href="Index.html" class="admin-marca">
+
+                <img src="../../Assets/img/logo-inkora.png"
+                     alt="INKORA"
+                     width="45"
+                     height="45">
+
+                <strong>INKORA</strong>
+
+            </a>
+
+            <nav class="admin-menu">
+
+                <a href="Index.html">
+                    <i class="bi bi-grid"></i>
+                    Resumen
+                </a>
+
+                <a href="Usuarios.html" class="active">
+                    <i class="bi bi-people"></i>
+                    Usuarios
+                </a>
+
+                <a href="Inventario.html">
+                    <i class="bi bi-boxes"></i>
+                    Inventario
+                </a>
+
+                <a href="Ventas.html">
+                    <i class="bi bi-bar-chart"></i>
+                    Ventas
+                </a>
+
+                <a href="Proveedores.html">
+                    <i class="bi bi-truck"></i>
+                    Proveedores
+                </a>
+
+                <a href="Vendedores.html">
+                    <i class="bi bi-person-badge"></i>
+                    Vendedores
+                </a>
+
+                <a href="Solicitudes.html">
+                    <i class="bi bi-clipboard-check"></i>
+                    Solicitudes
+                </a>
+
+                <a href="Perfil.html">
+                    <i class="bi bi-person-circle"></i>
+                    Mi perfil
+                </a>
+
+            </nav>
+
+            <div class="admin-menu-footer">
+
+                <p>Administrador</p>
+
+                <a href="../Account/Login.html">
+
+                    <i class="bi bi-box-arrow-right"></i>
+
+                    Volver al login
+
+                </a>
+
+            </div>
+
+        </aside>
+
 
         <main class="panel-main">
 
@@ -24,130 +102,115 @@
 
                 <strong>Administración de usuarios</strong>
 
-                <span><i class="bi bi-person-circle"></i> Administrador</span>
+                <span>
+
+                    <i class="bi bi-person-circle"></i>
+
+                    Administrador
+
+                </span>
 
             </header>
+
 
             <div class="panel-content">
 
                 <div class="panel-heading">
 
                     <span>GESTIÓN INKORA</span>
+
                     <h1>Usuarios</h1>
-                    <p>Consulta las cuentas y los permisos del sistema.</p>
+
+                    <p>
+                        Consulta la información de los clientes
+                        registrados en INKORA.
+                    </p>
 
                 </div>
+
+
+                <!-- INDICADORES -->
 
                 <div class="panel-grid">
 
                     <article class="indicador">
+
                         <i class="bi bi-people"></i>
-                        <p>Usuarios registrados</p>
-                        <strong>24</strong>
-                    </article>
 
-                    <article class="indicador">
-                        <i class="bi bi-person-check"></i>
-                        <p>Cuentas activas</p>
-                        <strong>22</strong>
-                    </article>
+                        <div>
 
-                    <article class="indicador">
-                        <i class="bi bi-shield-check"></i>
-                        <p>Roles disponibles</p>
-                        <strong>4</strong>
+                            <p>Clientes registrados</p>
+
+                            <strong id="totalClientes">—</strong>
+
+                        </div>
+
                     </article>
 
                 </div>
 
+
+                <!-- LISTADO DE CLIENTES -->
+
                 <section class="panel-card">
+
+                    <h2>Clientes registrados</h2>
+
+                    <p>
+                        Los clientes crean sus cuentas
+                        directamente desde el registro de INKORA.
+                    </p>
+
 
                     <div class="toolbar">
 
-                        <input type="search" placeholder="Buscar usuario..." aria-label="Buscar usuario" disabled>
+                        <input type="search"
+                               id="buscarUsuario"
+                               placeholder="Buscar nombre, documento o correo">
 
-                        <a href="CrearUsuario.html" class="panel-btn">
-                            <i class="bi bi-person-plus"></i>
-                            Crear usuario
-                        </a>
+                        <button type="button"
+                                class="panel-btn"
+                                id="btnActualizar">
+
+                            <i class="bi bi-arrow-clockwise"></i>
+
+                            Actualizar
+
+                        </button>
 
                     </div>
+
+
+                    <p id="mensajeUsuarios" role="status"></p>
+
 
                     <div class="table-container">
 
                         <table class="panel-table">
 
                             <thead>
+
                                 <tr>
+
                                     <th>ID</th>
-                                    <th>Nombre</th>
+
+                                    <th>Nombre completo</th>
+
+                                    <th>Documento</th>
+
                                     <th>Correo</th>
+
+                                    <th>Teléfono</th>
+
                                     <th>Rol</th>
+
                                     <th>Acciones</th>
+
                                 </tr>
+
                             </thead>
 
-                            <tbody>
-
-                                <tr>
-                                    <td>1</td>
-                                    <td>Administrador de prueba</td>
-                                    <td>admin@example.com</td>
-                                    <td>Administrador</td>
-                                    <td>
-                                        <a href="EditarUsuario.html" class="panel-btn" aria-label="Editar usuario">
-                                            <i class="bi bi-pencil"></i>
-                                        </a>
-                                        <button type="button" class="panel-btn danger" disabled>
-                                            Desactivar
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>2</td>
-                                    <td>Proveedor de prueba</td>
-                                    <td>proveedor@example.com</td>
-                                    <td>Proveedor</td>
-                                    <td>
-                                        <a href="EditarUsuario.html" class="panel-btn" aria-label="Editar usuario">
-                                            <i class="bi bi-pencil"></i>
-                                        </a>
-                                        <button type="button" class="panel-btn danger" disabled>
-                                            Desactivar
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>3</td>
-                                    <td>Vendedor de prueba</td>
-                                    <td>vendedor@example.com</td>
-                                    <td>Vendedor</td>
-                                    <td>
-                                        <a href="EditarUsuario.html" class="panel-btn" aria-label="Editar usuario">
-                                            <i class="bi bi-pencil"></i>
-                                        </a>
-                                        <button type="button" class="panel-btn danger" disabled>
-                                            Desactivar
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>4</td>
-                                    <td>Cliente de prueba</td>
-                                    <td>usuario@example.com</td>
-                                    <td>Usuario</td>
-                                    <td>
-                                        <a href="EditarUsuario.html" class="panel-btn" aria-label="Editar usuario">
-                                            <i class="bi bi-pencil"></i>
-                                        </a>
-                                        <button type="button" class="panel-btn danger" disabled>
-                                            Desactivar
-                                        </button>
-                                    </td>
-                                </tr>
+                            <tbody id="listaUsuarios">
 
                             </tbody>
 
@@ -155,12 +218,162 @@
 
                     </div>
 
+
+                    <p id="cantidadResultados"></p>
+
                 </section>
 
-                <p class="demo-note">Vista de demostración. Datos ficticios.</p>
+
+                <!-- INFORMACION DEL CLIENTE -->
+
+                <section class="panel-card"
+                         id="detalleUsuario"
+                         hidden>
+
+                    <div class="toolbar">
+
+                        <h2>Información del cliente</h2>
+
+                        <button type="button"
+                                class="panel-btn secondary"
+                                id="btnCerrarDetalle">
+
+                            <i class="bi bi-x-lg"></i>
+
+                            Cerrar
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="detalleNombre">
+                                Nombre
+                            </label>
+
+                            <input type="text"
+                                   id="detalleNombre"
+                                   readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="detalleApellido">
+                                Apellido
+                            </label>
+
+                            <input type="text"
+                                   id="detalleApellido"
+                                   readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="detalleTipoDocumento">
+                                Tipo de documento
+                            </label>
+
+                            <input type="text"
+                                   id="detalleTipoDocumento"
+                                   readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="detalleDocumento">
+                                Número de documento
+                            </label>
+
+                            <input type="text"
+                                   id="detalleDocumento"
+                                   readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="detalleCorreo">
+                                Correo electrónico
+                            </label>
+
+                            <input type="text"
+                                   id="detalleCorreo"
+                                   readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="detalleTelefono">
+                                Teléfono
+                            </label>
+
+                            <input type="text"
+                                   id="detalleTelefono"
+                                   readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="detalleDireccion">
+                                Dirección
+                            </label>
+
+                            <input type="text"
+                                   id="detalleDireccion"
+                                   readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="detalleFechaNacimiento">
+                                Fecha de nacimiento
+                            </label>
+
+                            <input type="text"
+                                   id="detalleFechaNacimiento"
+                                   readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="detalleRol">
+                                Rol
+                            </label>
+
+                            <input type="text"
+                                   id="detalleRol"
+                                   readonly>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
 
                 <footer class="panel-footer">
+
                     © 2026 INKORA
+
                 </footer>
 
             </div>
@@ -169,7 +382,8 @@
 
     </div>
 
-    <script src="../../Controlador/VistasAdministrador.js"></script>
+    <script src="../../Controlador/Usuarios.js"></script>
 
 </body>
+
 </html>

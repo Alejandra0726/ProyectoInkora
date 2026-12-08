@@ -14,17 +14,84 @@
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet"
-          href="../../Assets/css/vistas-admin-proveedor.css">
+          href="../../Assets/css/administrador.css">
 
 </head>
 
-<body>
+<body class="administrador">
 
     <div class="panel-layout">
 
-        <aside class="panel-sidebar"
-               id="menuAdministrador">
+        <aside class="panel-sidebar" id="menuAdministrador">
+
+            <a href="Index.html" class="admin-marca">
+
+                <img src="../../Assets/img/logo-inkora.png"
+                     alt="INKORA"
+                     width="45"
+                     height="45">
+
+                <strong>INKORA</strong>
+
+            </a>
+
+            <nav class="admin-menu">
+
+                <a href="Index.html">
+                    <i class="bi bi-grid"></i>
+                    Resumen
+                </a>
+
+                <a href="Usuarios.html">
+                    <i class="bi bi-people"></i>
+                    Usuarios
+                </a>
+
+                <a href="Inventario.html">
+                    <i class="bi bi-boxes"></i>
+                    Inventario
+                </a>
+
+                <a href="Ventas.html">
+                    <i class="bi bi-bar-chart"></i>
+                    Ventas
+                </a>
+
+                <a href="Proveedores.html">
+                    <i class="bi bi-truck"></i>
+                    Proveedores
+                </a>
+
+                <a href="Vendedores.html">
+                    <i class="bi bi-person-badge"></i>
+                    Vendedores
+                </a>
+
+                <a href="Solicitudes.html" class="active">
+                    <i class="bi bi-clipboard-check"></i>
+                    Solicitudes
+                </a>
+
+                <a href="Perfil.html">
+                    <i class="bi bi-person-circle"></i>
+                    Mi perfil
+                </a>
+
+            </nav>
+
+            <div class="admin-menu-footer">
+
+                <p>Administrador</p>
+
+                <a href="../Account/Login.html">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Volver al login
+                </a>
+
+            </div>
+
         </aside>
+
 
         <main class="panel-main">
 
@@ -33,14 +100,12 @@
                 <strong>Gestión de solicitudes</strong>
 
                 <span>
-
                     <i class="bi bi-person-circle"></i>
-
                     Administrador
-
                 </span>
 
             </header>
+
 
             <div class="panel-content">
 
@@ -60,15 +125,19 @@
 
                 <!-- INDICADORES -->
 
-                <div class="panel-grid">
+                <div class="panel-grid solicitudes-indicadores">
 
                     <article class="indicador">
 
                         <i class="bi bi-clock-history"></i>
 
-                        <p>Solicitudes pendientes</p>
+                        <div>
 
-                        <strong id="totalPendientes">—</strong>
+                            <p>Solicitudes pendientes</p>
+
+                            <strong id="totalPendientes">—</strong>
+
+                        </div>
 
                     </article>
 
@@ -77,9 +146,13 @@
 
                         <i class="bi bi-check-circle"></i>
 
-                        <p>Solicitudes aprobadas</p>
+                        <div>
 
-                        <strong id="totalAprobadas">—</strong>
+                            <p>Solicitudes aprobadas</p>
+
+                            <strong id="totalAprobadas">—</strong>
+
+                        </div>
 
                     </article>
 
@@ -88,26 +161,37 @@
 
                         <i class="bi bi-x-circle"></i>
 
-                        <p>Solicitudes rechazadas</p>
+                        <div>
 
-                        <strong id="totalRechazadas">—</strong>
+                            <p>Solicitudes rechazadas</p>
+
+                            <strong id="totalRechazadas">—</strong>
+
+                        </div>
 
                     </article>
 
                 </div>
 
 
-                <!-- LISTADO -->
+                <!-- LISTADO DE SOLICITUDES -->
 
                 <section class="panel-card">
 
                     <h2>Solicitudes recibidas</h2>
 
-                    <div class="toolbar">
+                    <p>
+                        Gestiona las solicitudes de reposición
+                        de los proveedores de INKORA.
+                    </p>
+
+
+                    <div class="toolbar solicitudes-toolbar">
 
                         <input type="search"
                                id="buscarSolicitud"
                                placeholder="Buscar producto o proveedor...">
+
 
                         <select id="filtroEstado">
 
@@ -129,7 +213,21 @@
 
                         </select>
 
+
+                        <button type="button"
+                                class="panel-btn"
+                                id="btnActualizar">
+
+                            <i class="bi bi-arrow-clockwise"></i>
+
+                            Actualizar
+
+                        </button>
+
                     </div>
+
+
+                    <p id="mensajeSolicitudes" role="status"></p>
 
 
                     <div class="table-container">
@@ -168,7 +266,8 @@
 
                     </div>
 
-                    <p id="mensajeSolicitudes"></p>
+
+                    <p id="cantidadResultados"></p>
 
                 </section>
 
@@ -185,9 +284,7 @@
 
     </div>
 
-    <script src="../../Controlador/VistasAdministrador.js"></script>
-
-    <script src="../../Controlador/SolicitudesAdmin.js"></script>
+    <script src="../../Controlador/SolicitudesAdmin.js?v=2"></script>
 
 </body>
 

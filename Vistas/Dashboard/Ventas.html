@@ -1,130 +1,311 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Ventas | INKORA</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../../Assets/css/vistas-admin-proveedor.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/administrador.css">
 
 </head>
 
-<body>
+<body class="administrador">
 
     <div class="panel-layout">
 
-        <aside class="panel-sidebar" id="menuAdministrador"></aside>
+        <aside class="panel-sidebar" id="menuAdministrador">
+
+            <a href="Index.html" class="admin-marca">
+
+                <img src="../../Assets/img/logo-inkora.png"
+                     alt="INKORA"
+                     width="45"
+                     height="45">
+
+                <strong>INKORA</strong>
+
+            </a>
+
+            <nav class="admin-menu">
+
+                <a href="Index.html">
+                    <i class="bi bi-grid"></i>
+                    Resumen
+                </a>
+
+                <a href="Usuarios.html">
+                    <i class="bi bi-people"></i>
+                    Usuarios
+                </a>
+
+                <a href="Inventario.html">
+                    <i class="bi bi-boxes"></i>
+                    Inventario
+                </a>
+
+                <a href="Ventas.html" class="active">
+                    <i class="bi bi-bar-chart"></i>
+                    Ventas
+                </a>
+
+                <a href="Proveedores.html">
+                    <i class="bi bi-truck"></i>
+                    Proveedores
+                </a>
+
+                <a href="Vendedores.html">
+                    <i class="bi bi-person-badge"></i>
+                    Vendedores
+                </a>
+
+                <a href="Solicitudes.html">
+                    <i class="bi bi-clipboard-check"></i>
+                    Solicitudes
+                </a>
+
+                <a href="Perfil.html">
+                    <i class="bi bi-person-circle"></i>
+                    Mi perfil
+                </a>
+
+            </nav>
+
+            <div class="admin-menu-footer">
+
+                <p>Administrador</p>
+
+                <a href="../Account/Login.html">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Volver al login
+                </a>
+
+            </div>
+
+        </aside>
+
 
         <main class="panel-main">
 
             <header class="panel-topbar">
+
                 <strong>Gestión de ventas</strong>
-                <span>Administrador</span>
+
+                <span>
+                    <i class="bi bi-person-circle"></i>
+                    Administrador
+                </span>
+
             </header>
+
 
             <div class="panel-content">
 
                 <div class="panel-heading">
+
                     <span>CONTROL COMERCIAL</span>
+
                     <h1>Ventas realizadas</h1>
-                    <p>Consulta las operaciones comerciales de INKORA.</p>
+
+                    <p>
+                        Consulta las operaciones comerciales
+                        y los ingresos de INKORA.
+                    </p>
+
                 </div>
+
+
+                <!-- INDICADORES -->
 
                 <div class="panel-grid">
 
                     <article class="indicador">
+
                         <i class="bi bi-currency-dollar"></i>
-                        <p>Ingresos</p>
-                        <strong>$650.000</strong>
+
+                        <div>
+
+                            <p>Total en ventas</p>
+
+                            <strong id="totalIngresos">—</strong>
+
+                        </div>
+
                     </article>
 
+
                     <article class="indicador">
+
                         <i class="bi bi-bag-check"></i>
-                        <p>Ventas realizadas</p>
-                        <strong>18</strong>
+
+                        <div>
+
+                            <p>Ventas realizadas</p>
+
+                            <strong id="totalVentas">—</strong>
+
+                        </div>
+
                     </article>
 
+
                     <article class="indicador">
+
                         <i class="bi bi-receipt"></i>
-                        <p>Facturas emitidas</p>
-                        <strong>18</strong>
+
+                        <div>
+
+                            <p>Facturas emitidas</p>
+
+                            <strong id="totalFacturas">—</strong>
+
+                        </div>
+
                     </article>
 
                 </div>
+
+
+                <!-- HISTORIAL DE VENTAS -->
 
                 <section class="panel-card">
 
                     <h2>Historial de ventas</h2>
 
-                    <div class="form-grid">
+                    <p>
+                        Consulta y filtra las ventas registradas.
+                    </p>
 
-                        <div class="form-group">
-                            <label for="fechaInicio">Fecha inicial</label>
-                            <input type="date" id="fechaInicio">
-                        </div>
 
-                        <div class="form-group">
-                            <label for="fechaFin">Fecha final</label>
-                            <input type="date" id="fechaFin">
-                        </div>
+                    <div class="toolbar">
 
-                    </div>
+                        <input type="search"
+                               id="buscarVenta"
+                               placeholder="Buscar cliente, vendedor o número de venta">
 
-                    <div class="form-actions">
+                        <button type="button"
+                                class="panel-btn"
+                                id="btnActualizar">
 
-                        <button type="button" class="panel-btn" disabled>
-                            <i class="bi bi-funnel"></i>
-                            Filtrar ventas
+                            <i class="bi bi-arrow-clockwise"></i>
+
+                            Actualizar
+
                         </button>
 
                     </div>
+
+
+                    <!-- FILTROS -->
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="fechaInicio">
+                                Fecha inicial
+                            </label>
+
+                            <input type="date"
+                                   id="fechaInicio">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="fechaFin">
+                                Fecha final
+                            </label>
+
+                            <input type="date"
+                                   id="fechaFin">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="filtroMetodo">
+                                Método de pago
+                            </label>
+
+                            <select id="filtroMetodo">
+
+                                <option value="todos">
+                                    Todos los métodos
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button type="button"
+                                class="panel-btn"
+                                id="btnFiltrar">
+
+                            <i class="bi bi-funnel"></i>
+
+                            Filtrar ventas
+
+                        </button>
+
+
+                        <button type="button"
+                                class="panel-btn secondary"
+                                id="btnLimpiar">
+
+                            Limpiar filtros
+
+                        </button>
+
+                    </div>
+
+
+                    <p id="mensajeVentas" role="status"></p>
+
 
                     <div class="table-container">
 
                         <table class="panel-table">
 
                             <thead>
+
                                 <tr>
-                                    <th>N.º Venta</th>
+
+                                    <th>N.º venta</th>
+
                                     <th>Fecha</th>
+
                                     <th>Cliente</th>
-                                    <th>Vendedor</th>
+
+                                    <th>Vendedor / Canal</th>
+
                                     <th>Método de pago</th>
+
                                     <th>Total</th>
+
+                                    <th>Acciones</th>
+
                                 </tr>
+
                             </thead>
 
-                            <tbody>
 
-                                <tr>
-                                    <td>001</td>
-                                    <td>04/12/2026</td>
-                                    <td>Cliente de prueba</td>
-                                    <td>Vendedor 01</td>
-                                    <td>Efectivo</td>
-                                    <td>$29.000</td>
-                                </tr>
-
-                                <tr>
-                                    <td>002</td>
-                                    <td>04/12/2026</td>
-                                    <td>Cliente de prueba 02</td>
-                                    <td>Vendedor 02</td>
-                                    <td>Transferencia</td>
-                                    <td>$45.000</td>
-                                </tr>
-
-                                <tr>
-                                    <td>003</td>
-                                    <td>04/12/2026</td>
-                                    <td>Cliente de prueba 03</td>
-                                    <td>Vendedor 03</td>
-                                    <td>Tarjeta</td>
-                                    <td>$78.000</td>
-                                </tr>
+                            <tbody id="listaVentas">
 
                             </tbody>
 
@@ -132,12 +313,165 @@
 
                     </div>
 
+
+                    <p id="cantidadResultados"></p>
+
                 </section>
 
-                <p class="demo-note">Indicadores y ventas ilustrativos.</p>
+
+                <!-- DETALLE DE LA VENTA -->
+
+                <section class="panel-card"
+                         id="seccionDetalle"
+                         hidden>
+
+                    <div class="toolbar">
+
+                        <h2>Detalle de la venta</h2>
+
+                        <button type="button"
+                                id="btnCerrarDetalle"
+                                class="panel-btn secondary">
+
+                            <i class="bi bi-x-lg"></i>
+
+                            Cerrar
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="detalleId">
+                                Número de venta
+                            </label>
+
+                            <input type="text"
+                                   id="detalleId"
+                                   readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="detalleFecha">
+                                Fecha
+                            </label>
+
+                            <input type="text"
+                                   id="detalleFecha"
+                                   readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="detalleCliente">
+                                Cliente
+                            </label>
+
+                            <input type="text"
+                                   id="detalleCliente"
+                                   readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="detalleVendedor">
+                                Vendedor / Canal
+                            </label>
+
+                            <input type="text"
+                                   id="detalleVendedor"
+                                   readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="detalleMetodo">
+                                Método de pago
+                            </label>
+
+                            <input type="text"
+                                   id="detalleMetodo"
+                                   readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="detalleFactura">
+                                Número de factura
+                            </label>
+
+                            <input type="text"
+                                   id="detalleFactura"
+                                   readonly>
+
+                        </div>
+
+                    </div>
+
+
+                    <h3>Productos vendidos</h3>
+
+
+                    <div class="table-container">
+
+                        <table class="panel-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Producto</th>
+
+                                    <th>Cantidad</th>
+
+                                    <th>Precio unitario</th>
+
+                                    <th>Subtotal</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="listaDetalle">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="venta-total">
+
+                        <span>Total de la venta</span>
+
+                        <strong id="detalleTotal">—</strong>
+
+                    </div>
+
+                </section>
+
 
                 <footer class="panel-footer">
+
                     © 2026 INKORA
+
                 </footer>
 
             </div>
@@ -146,7 +480,8 @@
 
     </div>
 
-    <script src="../../Controlador/VistasAdministrador.js"></script>
+    <script src="../../Controlador/Ventas.js"></script>
 
 </body>
+
 </html>

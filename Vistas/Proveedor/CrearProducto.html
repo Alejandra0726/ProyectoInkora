@@ -8,7 +8,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Gestionar producto | INKORA</title>
+    <title>Nuevo producto | INKORA</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -40,17 +40,22 @@
 
                 <div class="panel-heading">
 
-                    <span>GESTIÓN DE PRODUCTOS</span>
+                    <span>GESTIÓN DE CATÁLOGO</span>
 
-                    <h1 id="tituloProducto">Nuevo producto</h1>
+                    <h1 id="tituloProducto">
+                        Nuevo producto
+                    </h1>
 
-                    <p>Administra la información de tus productos.</p>
+                    <p>
+                        Registra la información de tus productos
+                        en el catálogo de INKORA.
+                    </p>
 
                 </div>
 
                 <section class="panel-card">
 
-                    <h2>Información general</h2>
+                    <h2>Información del producto</h2>
 
                     <form id="FormProductoProveedor">
 
@@ -65,10 +70,10 @@
                                 <input type="text"
                                        id="nombre"
                                        maxlength="100"
+                                       placeholder="Nombre del producto"
                                        required>
 
                             </div>
-
 
                             <div class="form-group">
 
@@ -79,13 +84,12 @@
                                 <select id="id_categoria" required>
 
                                     <option value="">
-                                        Seleccionar categoría
+                                        Selecciona una categoría
                                     </option>
 
                                 </select>
 
                             </div>
-
 
                             <div class="form-group">
 
@@ -98,10 +102,14 @@
                                        min="0"
                                        max="99999999.99"
                                        step="0.01"
+                                       placeholder="Costo del producto"
                                        required>
 
-                            </div>
+                                <small>
+                                    Valor que INKORA paga al proveedor.
+                                </small>
 
+                            </div>
 
                             <div class="form-group">
 
@@ -114,15 +122,19 @@
                                        min="0"
                                        max="99999999.99"
                                        step="0.01"
+                                       placeholder="Precio al público"
                                        required>
 
-                            </div>
+                                <small>
+                                    Valor que paga el cliente.
+                                </small>
 
+                            </div>
 
                             <div class="form-group">
 
                                 <label for="stock">
-                                    Stock disponible
+                                    Stock actual
                                 </label>
 
                                 <input type="number"
@@ -130,29 +142,34 @@
                                        min="0"
                                        max="2147483647"
                                        step="1"
+                                       placeholder="Cantidad disponible"
                                        required>
 
                             </div>
-
 
                             <div class="form-group">
 
                                 <label for="stock_minimo">
+
+                                    <i class="bi bi-lock"></i>
+
                                     Stock mínimo
+
                                 </label>
 
                                 <input type="number"
                                        id="stock_minimo"
-                                       min="0"
-                                       max="2147483647"
-                                       step="1"
                                        value="10"
-                                       required>
+                                       readonly
+                                       disabled>
+
+                                <small>
+                                    Este campo no se puede modificar, es un valor fijo. 
+                                </small>
 
                             </div>
 
-
-                            <div class="form-group full">
+                            <div class="form-group">
 
                                 <label for="proveedor">
                                     Proveedor / Marca
@@ -164,8 +181,7 @@
 
                             </div>
 
-
-                            <div class="form-group full">
+                            <div class="form-group">
 
                                 <label for="imagen_url">
                                     URL de la imagen
@@ -178,30 +194,30 @@
 
                             </div>
 
-
                             <div class="form-group full">
 
                                 <label for="descripcion">
-                                    Descripción del producto
+                                    Descripción
                                 </label>
 
                                 <textarea id="descripcion"
                                           maxlength="255"
-                                          placeholder="Escribe las características del producto"></textarea>
+                                          placeholder="Descripción del producto"></textarea>
 
                             </div>
 
                         </div>
 
-
                         <div class="form-actions">
 
                             <button type="submit"
-                                    id="btnGuardar"
                                     class="panel-btn"
+                                    id="btnGuardar"
                                     disabled>
 
-                                Registrar producto
+                                <i class="bi bi-check-circle"></i>
+
+                                Guardar producto
 
                             </button>
 

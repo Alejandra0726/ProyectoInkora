@@ -134,7 +134,7 @@ class Producto {
                         :descripcion,
                         :precio_venta,
                         :stock,
-                        :stock_minimo,
+                        10,
                         :id_categoria,
                         :imagen_url,
                         :id_proveedor
@@ -148,7 +148,6 @@ class Producto {
                 ":descripcion" => $datos["descripcion"],
                 ":precio_venta" => $datos["precio_venta"],
                 ":stock" => $datos["stock"],
-                ":stock_minimo" => $datos["stock_minimo"],
                 ":id_categoria" => $datos["id_categoria"],
                 ":imagen_url" => $datos["imagen_url"],
                 ":id_proveedor" => $datos["id_proveedor"]
@@ -259,7 +258,6 @@ class Producto {
                         descripcion = :descripcion,
                         precio_venta = :precio_venta,
                         stock = :stock,
-                        stock_minimo = :stock_minimo,
                         id_categoria = :id_categoria,
                         imagen_url = :imagen_url
 
@@ -274,7 +272,6 @@ class Producto {
                 ":descripcion" => $datos["descripcion"],
                 ":precio_venta" => $datos["precio_venta"],
                 ":stock" => $datos["stock"],
-                ":stock_minimo" => $datos["stock_minimo"],
                 ":id_categoria" => $datos["id_categoria"],
                 ":imagen_url" => $datos["imagen_url"],
                 ":id_producto" => $datos["id_producto"],
@@ -392,6 +389,60 @@ class Producto {
             }
 
 
+            // VERIFICAR SI TIENE SOLICITUDES RELACIONADAS
+
+            $sql = "SELECT id_detalle_solicitud
+                    FROM Detalle_Solicitud
+                    WHERE id_producto = :id_producto
+                    LIMIT 1";
+
+            $consulta = $this->conexion->prepare($sql);
+
+            $consulta->execute([
+
+                ":id_producto" => $idProducto
+
+            ]);
+
+            if($consulta->fetch()){
+
+                http_response_code(409);
+
+                throw new Exception(
+                    "No se puede eliminar un producto con solicitudes registradas"
+                );
+
+            }
+
+
+            // VERIFICAR SI TIENE VENTAS RELACIONADAS
+
+            $sql = "SELECT id_detalle_venta
+                    FROM Detalle_Venta
+                    WHERE id_producto = :id_producto
+                    LIMIT 1";
+
+            $consulta = $this->conexion->prepare($sql);
+
+            $consulta->execute([
+
+                ":id_producto" => $idProducto
+
+            ]);
+
+            if($consulta->fetch()){
+
+                http_response_code(409);
+
+                throw new Exception(
+                    "No se puede eliminar un producto con ventas registradas"
+                );
+
+            }
+
+
+            // ELIMINAR RELACION CON EL PROVEEDOR
+
             $sql = "DELETE FROM Producto_Proveedor
                     WHERE id_producto = :id_producto";
 
@@ -405,6 +456,8 @@ class Producto {
 
             $consulta->execute($parametros);
 
+
+            // ELIMINAR PRODUCTO
 
             $sql = "DELETE FROM Productos
                     WHERE id_producto = :id_producto";
