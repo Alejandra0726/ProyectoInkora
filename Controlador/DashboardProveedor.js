@@ -160,7 +160,7 @@
         );
 
         actualizarBarra(
-            "barraStockBajo",
+            "barraStockBajo",https://github.com/Alejandra0726/ProyectoInkora/pull/11/conflict?name=Controlador%252FDashboardProveedor.js&base_oid=6e64c51b77f3509a6c7e5cb3f5634f8bf5b8ee85&head_oid=957acc825cc6238ae2c9559fba2f9c7069f4b8a4
             stockBajo,
             productos.length
         );

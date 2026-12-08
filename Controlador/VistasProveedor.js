@@ -633,7 +633,7 @@
 
                 nombreEncabezado.textContent = nombre;
 
-            }
+            marca.textContent = nombre;
 
         }
 
