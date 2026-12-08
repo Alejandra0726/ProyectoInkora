@@ -1,0 +1,717 @@
+/* =====================================
+   PORTADA DE PRODUCTOS
+===================================== */
+
+.portada-productos {
+
+    padding: 30px 0 50px;
+
+    background: linear-gradient(
+        120deg,
+        #edf5fc,
+        #d8e9fa
+    );
+
+}
+
+.portada-productos .ruta {
+
+    margin-bottom: 30px;
+
+}
+
+.portada-productos-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: center;
+
+    gap: 45px;
+
+    perspective: 1500px;
+
+}
+
+/* =====================================
+   TEXTO DE LA PORTADA
+===================================== */
+
+.portada-productos-texto {
+
+    max-width: 650px;
+
+    min-width: 0;
+
+}
+
+.portada-productos-texto h1 {
+
+    font-size: clamp(36px, 4.2vw, 60px);
+
+    font-weight: 800;
+
+    line-height: 1.12;
+
+    letter-spacing: -2px;
+
+    color: var(--azul-oscuro);
+
+}
+
+.portada-productos-texto p {
+
+    max-width: 530px;
+
+    margin: 22px 0 30px;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    color: #40546b;
+
+}
+
+/* =====================================
+   TARJETA PRINCIPAL DEL CARRUSEL
+===================================== */
+
+.carrusel-productos {
+
+    --rotacion-x: 0deg;
+    --rotacion-y: 0deg;
+    --elevacion: 0px;
+
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+
+    background: white;
+
+    border: 1px solid rgba(255, 255, 255, .8);
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    transform:
+
+        translateY(var(--elevacion))
+        rotateX(var(--rotacion-x))
+        rotateY(var(--rotacion-y));
+
+    box-shadow:
+
+        0 15px 45px rgba(16, 36, 63, .12),
+        0 3px 8px rgba(16, 36, 63, .04);
+
+    transition:
+
+        transform .25s ease-out,
+        box-shadow .4s ease;
+
+}
+
+.carrusel-productos:hover {
+
+    box-shadow:
+
+        0 30px 65px rgba(16, 36, 63, .23),
+        0 5px 15px rgba(16, 36, 63, .08);
+
+}
+
+/* =====================================
+   IMAGEN DEL CARRUSEL
+===================================== */
+
+.carrusel-imagen {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 350px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    background: #eef4fa;
+
+}
+
+.carrusel-imagen img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transform-origin: center;
+
+}
+
+.carrusel-imagen img.animar {
+
+    animation:
+
+        entradaImagen .65s ease both,
+        movimientoImagen 4s ease-out both;
+
+}
+
+/* ENTRADA DE IMAGEN */
+
+@keyframes entradaImagen {
+
+    from {
+
+        opacity: 0;
+
+        clip-path: inset(0 0 0 12%);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        clip-path: inset(0);
+
+    }
+
+}
+
+/* ZOOM PROGRESIVO */
+
+@keyframes movimientoImagen {
+
+    from {
+
+        transform: scale(1) translateX(0);
+
+    }
+
+    to {
+
+        transform: scale(1.09) translateX(-1%);
+
+    }
+
+}
+
+/* DEGRADADO SOBRE LA IMAGEN */
+
+.carrusel-imagen::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+
+        transparent 65%,
+        rgba(16, 36, 63, .10)
+
+    );
+
+}
+
+/* =====================================
+   INFORMACION DE LA TARJETA
+===================================== */
+
+.carrusel-informacion {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 105px;
+
+    padding: 20px 35px 10px;
+
+    text-align: center;
+
+}
+
+.carrusel-informacion span {
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: var(--azul-principal);
+
+}
+
+.carrusel-informacion h3 {
+
+    font-size: 24px;
+
+    font-weight: 800;
+
+    color: var(--azul-oscuro);
+
+}
+
+.carrusel-informacion strong {
+
+    font-size: 18px;
+
+    color: var(--azul-principal);
+
+}
+
+.carrusel-informacion strong:empty {
+
+    display: none;
+
+}
+
+/* ANIMACION DE LOS TEXTOS */
+
+.animar-texto {
+
+    animation: entradaTexto .6s ease both;
+
+}
+
+@keyframes entradaTexto {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+/* =====================================
+   FLECHAS DE NAVEGACION
+===================================== */
+
+.flecha-carrusel {
+
+    position: absolute;
+
+    top: 175px;
+
+    transform: translateY(-50%);
+
+    z-index: 5;
+
+    width: 45px;
+
+    height: 45px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: rgba(255, 255, 255, .85);
+
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, .9);
+
+    border-radius: 50%;
+
+    color: var(--azul-oscuro);
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .10);
+
+    transition:
+
+        background .3s,
+        color .3s,
+        transform .3s;
+
+}
+
+.flecha-carrusel:hover {
+
+    background: var(--azul-principal);
+
+    color: white;
+
+    transform: translateY(-50%) scale(1.1);
+
+}
+
+.flecha-carrusel.anterior {
+
+    left: 18px;
+
+}
+
+.flecha-carrusel.siguiente {
+
+    right: 18px;
+
+}
+
+/* =====================================
+   INDICADORES
+===================================== */
+
+.indicadores-carrusel {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px 0 22px;
+
+}
+
+.indicador-carrusel {
+
+    width: 9px;
+
+    height: 9px;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: #c8d7e8;
+
+    cursor: pointer;
+
+    transition:
+
+        width .35s,
+        background .35s;
+
+}
+
+.indicador-carrusel.activo {
+
+    width: 32px;
+
+    background: var(--azul-principal);
+
+}
+
+.indicador-carrusel:hover {
+
+    background: #759eca;
+
+}
+
+/* =====================================
+   BARRA DE PROGRESO
+===================================== */
+
+.progreso-carrusel {
+
+    position: absolute;
+
+    bottom: 0;
+
+    left: 0;
+
+    width: 0;
+
+    height: 4px;
+
+    background: linear-gradient(
+
+        90deg,
+        #245c9f,
+        #6ab8ff
+
+    );
+
+}
+
+.progreso-carrusel.en-progreso {
+
+    animation: progresoImagen 4s linear forwards;
+
+}
+
+@keyframes progresoImagen {
+
+    from {
+
+        width: 0;
+
+    }
+
+    to {
+
+        width: 100%;
+
+    }
+
+}
+
+/* =====================================
+   BOTON PAUSAR
+===================================== */
+
+.pausa-carrusel {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 15px;
+
+    z-index: 6;
+
+    width: 36px;
+
+    height: 36px;
+
+    display: grid;
+
+    place-items: center;
+
+    border: 1px solid #ffffff80;
+
+    border-radius: 50%;
+
+    background: rgba(16, 36, 63, .45);
+
+    backdrop-filter: blur(10px);
+
+    color: white;
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+    transition: background .25s;
+
+}
+
+.pausa-carrusel:hover {
+
+    background: var(--azul-principal);
+
+}
+
+/* =====================================
+   IMAGEN NO DISPONIBLE
+===================================== */
+
+.carrusel-vacio {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    color: #8299b3;
+
+}
+
+.carrusel-vacio i {
+
+    font-size: 60px;
+
+}
+
+.carrusel-vacio span {
+
+    font-size: 13px;
+
+}
+
+.carrusel-productos [hidden] {
+
+    display: none !important;
+
+}
+
+/* =====================================
+   PANTALLAS MEDIANAS
+===================================== */
+
+@media (max-width: 1100px) {
+
+    .portada-productos-grid {
+
+        gap: 30px;
+
+    }
+
+    .portada-productos-texto h1 {
+
+        font-size: 43px;
+
+    }
+
+    .carrusel-imagen {
+
+        height: 300px;
+
+    }
+
+    .flecha-carrusel {
+
+        top: 150px;
+
+    }
+
+}
+
+/* =====================================
+   TABLETAS Y CELULARES
+===================================== */
+
+@media (max-width: 768px) {
+
+    .portada-productos-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+    }
+
+    .portada-productos-texto h1 {
+
+        font-size: 38px;
+
+    }
+
+    .carrusel-imagen {
+
+        height: 280px;
+
+    }
+
+    .flecha-carrusel {
+
+        top: 140px;
+
+    }
+
+    .carrusel-productos {
+
+        transform: none;
+
+    }
+
+    .carrusel-informacion h3 {
+
+        font-size: 21px;
+
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .portada-productos-texto h1 {
+
+        font-size: 33px;
+
+        letter-spacing: -1px;
+
+    }
+
+    .carrusel-imagen {
+
+        height: 240px;
+
+    }
+
+    .flecha-carrusel {
+
+        top: 120px;
+
+        width: 35px;
+
+        height: 35px;
+
+    }
+
+    .flecha-carrusel.anterior {
+
+        left: 10px;
+
+    }
+
+    .flecha-carrusel.siguiente {
+
+        right: 10px;
+
+    }
+
+}
+
+/* =====================================
+   ACCESIBILIDAD
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .carrusel-productos,
+
+    .carrusel-productos * {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        transform: none !important;
+
+    }
+
+}

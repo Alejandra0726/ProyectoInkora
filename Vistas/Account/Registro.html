@@ -2,606 +2,771 @@
 <html lang="es">
 
 <head>
-
-    <meta charset="utf-8" />
+    <meta charset="UTF-8">
 
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0" />
+          content="width=device-width, initial-scale=1.0">
 
     <title>Crear cuenta | INKORA</title>
 
     <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet"
-          href="../../Assets/css/Registro.css" />
-
+          href="../../Assets/css/registro-premium.css">
 </head>
 
-<body>
+<body class="ir-body">
 
-    <main class="register-page">
+    <main class="ir-layout">
 
-        <div class="background-overlay"></div>
+        <!-- PANEL DE IDENTIDAD -->
 
-        <section class="register-container">
+        <aside class="ir-brand">
 
-            <header class="register-header">
+            <a href="../Home/Index.html" class="ir-logo">
 
-                <div class="register-topbar">
+                <img src="../../Assets/img/logo-inkora.png"
+                     alt="INKORA">
 
-                    <div class="register-badge">
-
-                        <span class="register-badge-icon">
-                            <i class="bi bi-shield-check"></i>
-                        </span>
-
-                        Registro seguro
-
-                    </div>
-
-                    <div class="register-step">
-                        INKORA / 01
-                    </div>
-
+                <div>
+                    <strong>INKORA</strong>
+                    <span>Crea, imprime, inspira.</span>
                 </div>
 
-                <div class="register-label">
-                    Bienvenido a INKORA
-                </div>
+            </a>
 
-                <h1 class="register-title">
-                    <span>Crea tu cuenta</span>
-                </h1>
+            <div class="ir-brand-content">
 
-                <p class="register-description">
+                <span class="ir-eyebrow">
+                    TU MUNDO, TUS IDEAS
+                </span>
 
-                    Regístrate para acceder a nuestros productos,
-                    servicios y beneficios exclusivos.
+                <h2>
+                    El comienzo de algo creativo.
+                </h2>
 
+                <p>
+                    Descubre todo lo que puedes imaginar,
+                    aprender y crear con INKORA.
                 </p>
 
-                <div class="register-progress">
+                <!-- ETAPAS DEL REGISTRO -->
 
-                    <span class="register-progress-fill"></span>
+                <div class="ir-steps">
+
+                    <div class="ir-step active"
+                         data-indicador="0">
+
+                        <span class="ir-step-number">01</span>
+
+                        <div>
+                            <strong>Información personal</strong>
+                            <small>Cuéntanos sobre ti</small>
+                        </div>
+
+                    </div>
+
+                    <div class="ir-step"
+                         data-indicador="1">
+
+                        <span class="ir-step-number">02</span>
+
+                        <div>
+                            <strong>Datos de acceso</strong>
+                            <small>Configura tu cuenta</small>
+                        </div>
+
+                    </div>
+
+                    <div class="ir-step"
+                         data-indicador="2">
+
+                        <span class="ir-step-number">03</span>
+
+                        <div>
+                            <strong>Personalización</strong>
+                            <small>Dale tu propio estilo</small>
+                        </div>
+
+                    </div>
 
                 </div>
 
-            </header>
+            </div>
 
-            <form id="FormRegistro" method="post">
+            <div class="ir-brand-footer">
 
-                <!-- DATOS PERSONALES -->
+                <i class="bi bi-stars"></i>
 
-                <section class="section">
+                Inspiramos cada una de tus ideas.
 
-                    <div class="section-header">
+            </div>
 
-                        <div class="section-number">1</div>
+        </aside>
 
-                        <div class="section-name">
-                            Datos personales
-                        </div>
+        <!-- PANEL DEL FORMULARIO -->
 
-                        <div class="section-line"></div>
+        <section class="ir-main">
 
-                    </div>
+            <div class="ir-form-container">
 
-                    <div class="form-grid">
+                <header class="ir-topbar">
 
-                        <div class="form-group">
+                    <span class="ir-badge">
 
-                            <label for="Nombre" class="field-label">
+                        <i class="bi bi-person-plus"></i>
 
-                                <span>Nombre</span>
+                        NUEVA CUENTA
 
-                                <span class="required-tag">
-                                    Requerido
-                                </span>
+                    </span>
 
-                            </label>
+                    <a href="../Home/Index.html"
+                       class="ir-back-home">
 
-                            <div class="input-wrapper">
-
-                                <span class="input-icon">
-                                    <i class="bi bi-person"></i>
-                                </span>
-
-                                <input id="Nombre"
-                                       name="Nombre"
-                                       class="form-control has-icon"
-                                       placeholder="Ingresa tu nombre"
-                                       autocomplete="given-name"
-                                       required />
-
-                            </div>
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label for="Apellido" class="field-label">
-
-                                <span>Apellido</span>
-
-                                <span class="required-tag">
-                                    Requerido
-                                </span>
-
-                            </label>
-
-                            <div class="input-wrapper">
-
-                                <span class="input-icon">
-                                    <i class="bi bi-person"></i>
-                                </span>
-
-                                <input id="Apellido"
-                                       name="Apellido"
-                                       class="form-control has-icon"
-                                       placeholder="Ingresa tu apellido"
-                                       autocomplete="family-name"
-                                       required />
-
-                            </div>
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label for="TipoDocumento"
-                                   class="field-label">
-
-                                <span>Tipo de documento</span>
-
-                                <span class="required-tag">
-                                    Requerido
-                                </span>
-
-                            </label>
-
-                            <select id="TipoDocumento"
-                                    name="TipoDocumento"
-                                    class="form-control"
-                                    required>
-
-                                <option value="">
-                                    Selecciona un tipo
-                                </option>
-
-                                <option value="Cédula de Ciudadanía">
-                                    Cédula de Ciudadanía
-                                </option>
-
-                                <option value="Cédula de Extranjería">
-                                    Cédula de Extranjería
-                                </option>
-
-                                <option value="Permiso Especial">
-                                    Permiso Especial
-                                </option>
-
-                            </select>
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label for="Documento"
-                                   class="field-label">
-
-                                <span>Número de documento</span>
-
-                                <span class="required-tag">
-                                    Requerido
-                                </span>
-
-                            </label>
-
-                            <div class="input-wrapper">
-
-                                <span class="input-icon">
-                                    <i class="bi bi-person-vcard"></i>
-                                </span>
-
-                                <input id="Documento"
-                                       name="Documento"
-                                       class="form-control has-icon"
-                                       placeholder="Número de documento"
-                                       required />
-
-                            </div>
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label for="Telefono" class="field-label">
-
-                                <span>Teléfono</span>
-
-                                <span class="required-tag">
-                                    Requerido
-                                </span>
-
-                            </label>
-
-                            <div class="input-wrapper">
-
-                                <span class="input-icon">
-                                    <i class="bi bi-telephone"></i>
-                                </span>
-
-                                <input id="Telefono"
-                                       name="Telefono"
-                                       type="tel"
-                                       class="form-control has-icon"
-                                       placeholder="Número de teléfono"
-                                       autocomplete="tel"
-                                       required />
-
-                            </div>
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label for="FechaNacimiento"
-                                   class="field-label">
-
-                                <span>Fecha de nacimiento</span>
-
-                                <span class="required-tag">
-                                    Requerido
-                                </span>
-
-                            </label>
-
-                            <input id="FechaNacimiento"
-                                   name="FechaNacimiento"
-                                   type="date"
-                                   class="form-control"
-                                   required />
-
-                        </div>
-
-                        <div class="form-group full">
-
-                            <label for="Direccion" class="field-label">
-
-                                <span>Dirección</span>
-
-                                <span class="required-tag">
-                                    Requerido
-                                </span>
-
-                            </label>
-
-                            <div class="input-wrapper">
-
-                                <span class="input-icon">
-                                    <i class="bi bi-geo-alt"></i>
-                                </span>
-
-                                <input id="Direccion"
-                                       name="Direccion"
-                                       class="form-control has-icon"
-                                       placeholder="Ingresa tu dirección"
-                                       autocomplete="street-address"
-                                       required />
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
-                <!-- DATOS DE LA CUENTA -->
-
-                <section class="section">
-
-                    <div class="section-header">
-
-                        <div class="section-number">2</div>
-
-                        <div class="section-name">
-                            Datos de la cuenta
-                        </div>
-
-                        <div class="section-line"></div>
-
-                    </div>
-
-                    <div class="form-grid">
-
-                        <div class="form-group full">
-
-                            <label for="Correo" class="field-label">
-
-                                <span>Correo electrónico</span>
-
-                                <span class="required-tag">
-                                    Requerido
-                                </span>
-
-                            </label>
-
-                            <div class="input-wrapper">
-
-                                <span class="input-icon">
-                                    <i class="bi bi-envelope"></i>
-                                </span>
-
-                                <input id="Correo"
-                                       name="Correo"
-                                       type="email"
-                                       class="form-control has-icon"
-                                       placeholder="ejemplo@correo.com"
-                                       autocomplete="email"
-                                       required />
-
-                            </div>
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label for="Contrasena"
-                                   class="field-label">
-
-                                <span>Contraseña</span>
-
-                                <span class="required-tag">
-                                    Requerido
-                                </span>
-
-                            </label>
-
-                            <div class="input-wrapper">
-
-                                <span class="input-icon">
-                                    <i class="bi bi-lock"></i>
-                                </span>
-
-                                <input id="Contrasena"
-                                       name="Contrasena"
-                                       type="password"
-                                       class="form-control has-icon has-toggle"
-                                       placeholder="Mínimo 8 caracteres"
-                                       autocomplete="new-password"
-                                       minlength="8"
-                                       required />
-
-                                <button type="button"
-                                        id="toggleContrasena"
-                                        class="toggle-password"
-                                        aria-label="Mostrar contraseña">
-
-                                    <i class="bi bi-eye"></i>
-
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label for="ConfirmarContrasena"
-                                   class="field-label">
-
-                                <span>Confirmar contraseña</span>
-
-                                <span class="required-tag">
-                                    Requerido
-                                </span>
-
-                            </label>
-
-                            <div class="input-wrapper">
-
-                                <span class="input-icon">
-                                    <i class="bi bi-lock"></i>
-                                </span>
-
-                                <input id="ConfirmarContrasena"
-                                       name="ConfirmarContrasena"
-                                       type="password"
-                                       class="form-control has-icon has-toggle"
-                                       placeholder="Repite tu contraseña"
-                                       autocomplete="new-password"
-                                       minlength="8"
-                                       required />
-
-                                <button type="button"
-                                        id="toggleConfirmarContrasena"
-                                        class="toggle-password"
-                                        aria-label="Mostrar contraseña">
-
-                                    <i class="bi bi-eye"></i>
-
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                        <div class="info-note">
-
-                            <span class="info-icon">i</span>
-
-                            <span>
-
-                                Tu cuenta será creada como usuario.
-                                El administrador del sistema
-                                gestiona los permisos.
-
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
-                <!-- FOTO DE PERFIL -->
-
-                <section class="section">
-
-                    <div class="section-header">
-
-                        <div class="section-number">3</div>
-
-                        <div class="section-name">
-                            Foto de perfil
-                        </div>
-
-                        <div class="section-line"></div>
-
-                    </div>
-
-                    <div class="form-group">
-
-                        <label class="field-label">
-
-                            <span>Foto de perfil</span>
-
-                            <span class="required-tag optional">
-                                Opcional
-                            </span>
-
-                        </label>
-
-                        <div class="file-drop" id="fotoDropZone">
-
-                            <input id="FotoPerfil"
-                                   name="FotoPerfil"
-                                   type="file"
-                                   class="file-input-hidden"
-                                   accept=".jpg,.jpeg,.png,.webp" />
-
-                            <label for="FotoPerfil"
-                                   class="file-drop-label"
-                                   id="fotoDropLabel">
-
-                                <span class="file-drop-icon">
-                                    <i class="bi bi-image"></i>
-                                </span>
-
-                                <span class="file-drop-text">
-
-                                    <strong>Haz clic para subir</strong>
-
-                                    o arrastra tu foto aquí
-
-                                </span>
-
-                                <span class="file-drop-hint">
-
-                                    JPG, JPEG, PNG o WEBP · Máximo 5 MB.
-                                    Vista previa únicamente por ahora.
-
-                                </span>
-
-                            </label>
-
-                            <div class="file-drop-preview"
-                                 id="fotoPreview">
-
-                                <img id="fotoPreviewImg"
-                                     alt="Vista previa" />
-
-                                <div class="file-drop-preview-info">
-
-                                    <span id="fotoPreviewName"></span>
-
-                                </div>
-
-                                <button type="button"
-                                        id="quitarFoto"
-                                        class="file-drop-remove"
-                                        aria-label="Quitar foto">
-
-                                    <i class="bi bi-x-lg"></i>
-
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
-                <!-- BOTONES -->
-
-                <div class="actions">
-
-                    <button type="submit"
-                            class="btn btn-create">
-
-                        <span class="btn-icon-left">
-
-                            <span class="btn-icon">
-                                <i class="bi bi-person-plus"></i>
-                            </span>
-
-                            Crear mi cuenta
-
-                        </span>
-
-                        <span class="btn-arrow">
-                            <i class="bi bi-arrow-right"></i>
-                        </span>
-
-                    </button>
-
-                    <a href="Login.html" class="btn btn-back">
-
-                        <span class="btn-icon">
-                            <i class="bi bi-arrow-left"></i>
-                        </span>
+                        <i class="bi bi-arrow-left"></i>
 
                         Volver al inicio
 
                     </a>
 
-                </div>
+                </header>
 
-            </form>
+                <!-- PROGRESO -->
 
-            <footer class="register-footer">
+                <div class="ir-progress">
 
-                <div class="secure">
+                    <div class="ir-progress-label">
 
-                    <span class="secure-icon">
-                        <i class="bi bi-shield-check"></i>
-                    </span>
-
-                    <div class="secure-text">
-
-                        <strong>Acceso protegido</strong>
-
-                        <span>
-                            Tus datos permanecen seguros con INKORA
+                        <span id="textoPaso">
+                            Paso 1 de 3
                         </span>
+
+                        <span id="porcentajePaso">
+                            33%
+                        </span>
+
+                    </div>
+
+                    <div class="ir-progress-track"
+                         id="progresoRegistro"
+                         role="progressbar"
+                         aria-label="Progreso del registro"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         aria-valuenow="33">
+
+                        <div id="barraProgreso"></div>
 
                     </div>
 
                 </div>
 
-                <span class="footer-brand">INKORA</span>
+                <!-- FORMULARIO ORIGINAL -->
 
-            </footer>
+                <form id="FormRegistro" method="post">
+
+                    <!-- PASO 1 -->
+
+                    <section class="ir-panel"
+                             data-paso="0">
+
+                        <div class="ir-heading">
+
+                            <span class="ir-section-icon">
+
+                                <i class="bi bi-person"></i>
+
+                            </span>
+
+                            <h1>Empecemos por ti.</h1>
+
+                            <p>
+                                Completa tu información personal
+                                para crear tu cuenta.
+                            </p>
+
+                        </div>
+
+                        <div class="ir-grid">
+
+                            <!-- NOMBRE -->
+
+                            <div class="ir-field">
+
+                                <label for="Nombre">
+                                    Nombre <span>*</span>
+                                </label>
+
+                                <div class="ir-input">
+
+                                    <i class="bi bi-person"></i>
+
+                                    <input id="Nombre"
+                                           name="Nombre"
+                                           class="form-control"
+                                           type="text"
+                                           placeholder="Tu nombre"
+                                           autocomplete="given-name"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <!-- APELLIDO -->
+
+                            <div class="ir-field">
+
+                                <label for="Apellido">
+                                    Apellido <span>*</span>
+                                </label>
+
+                                <div class="ir-input">
+
+                                    <i class="bi bi-person"></i>
+
+                                    <input id="Apellido"
+                                           name="Apellido"
+                                           class="form-control"
+                                           type="text"
+                                           placeholder="Tu apellido"
+                                           autocomplete="family-name"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <!-- TIPO DE DOCUMENTO -->
+
+                            <div class="ir-field">
+
+                                <label for="TipoDocumento">
+                                    Tipo de documento <span>*</span>
+                                </label>
+
+                                <div class="ir-input">
+
+                                    <i class="bi bi-card-text"></i>
+
+                                    <select id="TipoDocumento"
+                                            name="TipoDocumento"
+                                            class="form-control"
+                                            required>
+
+                                        <option value="">
+                                            Seleccionar
+                                        </option>
+
+                                        <option value="Cédula de Ciudadanía">
+                                            Cédula de Ciudadanía
+                                        </option>
+
+                                        <option value="Cédula de Extranjería">
+                                            Cédula de Extranjería
+                                        </option>
+
+                                        <option value="Permiso Especial">
+                                            Permiso Especial
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <!-- DOCUMENTO -->
+
+                            <div class="ir-field">
+
+                                <label for="Documento">
+                                    Número de documento <span>*</span>
+                                </label>
+
+                                <div class="ir-input">
+
+                                    <i class="bi bi-person-vcard"></i>
+
+                                    <input id="Documento"
+                                           name="Documento"
+                                           class="form-control"
+                                           type="text"
+                                           placeholder="Número de documento"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <!-- TELEFONO -->
+
+                            <div class="ir-field">
+
+                                <label for="Telefono">
+                                    Teléfono <span>*</span>
+                                </label>
+
+                                <div class="ir-input">
+
+                                    <i class="bi bi-telephone"></i>
+
+                                    <input id="Telefono"
+                                           name="Telefono"
+                                           class="form-control"
+                                           type="tel"
+                                           placeholder="Número de contacto"
+                                           autocomplete="tel"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <!-- FECHA DE NACIMIENTO -->
+
+                            <div class="ir-field">
+
+                                <label for="FechaNacimiento">
+                                    Fecha de nacimiento <span>*</span>
+                                </label>
+
+                                <div class="ir-input">
+
+                                    <i class="bi bi-calendar3"></i>
+
+                                    <input id="FechaNacimiento"
+                                           name="FechaNacimiento"
+                                           class="form-control"
+                                           type="date"
+                                           autocomplete="bday"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <!-- DIRECCION -->
+
+                            <div class="ir-field ir-full">
+
+                                <label for="Direccion">
+                                    Dirección <span>*</span>
+                                </label>
+
+                                <div class="ir-input">
+
+                                    <i class="bi bi-geo-alt"></i>
+
+                                    <input id="Direccion"
+                                           name="Direccion"
+                                           class="form-control"
+                                           type="text"
+                                           placeholder="Dirección de residencia"
+                                           autocomplete="street-address"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <p class="ir-required-note">
+                            * Campos obligatorios.
+                        </p>
+
+                        <div class="ir-actions">
+
+                            <button type="button"
+                                    class="ir-button ir-primary"
+                                    data-siguiente>
+
+                                Continuar
+
+                                <i class="bi bi-arrow-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                    <!-- PASO 2 -->
+
+                    <section class="ir-panel"
+                             data-paso="1"
+                             hidden>
+
+                        <div class="ir-heading">
+
+                            <span class="ir-section-icon">
+
+                                <i class="bi bi-shield-lock"></i>
+
+                            </span>
+
+                            <h1>Protege tu cuenta.</h1>
+
+                            <p>
+                                Configura tu correo electrónico
+                                y una contraseña para acceder.
+                            </p>
+
+                        </div>
+
+                        <div class="ir-grid">
+
+                            <!-- CORREO -->
+
+                            <div class="ir-field ir-full">
+
+                                <label for="Correo">
+                                    Correo electrónico <span>*</span>
+                                </label>
+
+                                <div class="ir-input">
+
+                                    <i class="bi bi-envelope"></i>
+
+                                    <input id="Correo"
+                                           name="Correo"
+                                           class="form-control"
+                                           type="email"
+                                           autocomplete="email"
+                                           placeholder="ejemplo@correo.com"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <!-- CONTRASEÑA -->
+
+                            <div class="ir-field ir-full">
+
+                                <label for="Contrasena">
+                                    Contraseña <span>*</span>
+                                </label>
+
+                                <div class="ir-input ir-password">
+
+                                    <i class="bi bi-lock"></i>
+
+                                    <input id="Contrasena"
+                                           name="Contrasena"
+                                           class="form-control"
+                                           type="password"
+                                           minlength="8"
+                                           autocomplete="new-password"
+                                           placeholder="Crea tu contraseña"
+                                           required>
+
+                                    <button type="button"
+                                            id="toggleContrasena"
+                                            class="toggle-password"
+                                            aria-label="Mostrar contraseña">
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </button>
+
+                                </div>
+
+                                <div class="ir-strength"
+                                     id="passwordStrength">
+
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+
+                                </div>
+
+                                <small id="passwordStrengthText"
+                                       class="ir-hint"
+                                       aria-live="polite">
+
+                                    Utiliza mínimo 8 caracteres.
+
+                                </small>
+
+                            </div>
+
+                            <!-- CONFIRMACION -->
+
+                            <div class="ir-field ir-full">
+
+                                <label for="ConfirmarContrasena">
+                                    Confirmar contraseña <span>*</span>
+                                </label>
+
+                                <div class="ir-input ir-password">
+
+                                    <i class="bi bi-lock"></i>
+
+                                    <input id="ConfirmarContrasena"
+                                           name="ConfirmarContrasena"
+                                           class="form-control"
+                                           type="password"
+                                           minlength="8"
+                                           autocomplete="new-password"
+                                           placeholder="Repite tu contraseña"
+                                           required>
+
+                                    <button type="button"
+                                            id="toggleConfirmarContrasena"
+                                            class="toggle-password"
+                                            aria-label="Mostrar contraseña">
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </button>
+
+                                </div>
+
+                                <small id="passwordMatch"
+                                       class="ir-hint"
+                                       aria-live="polite">
+
+                                    Las contraseñas deben coincidir.
+
+                                </small>
+
+                            </div>
+
+                            <div class="ir-note ir-full">
+
+                                <i class="bi bi-info-circle"></i>
+
+                                <p>
+                                    Tu cuenta será creada como usuario.
+                                    El administrador del sistema
+                                    gestiona los permisos.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="ir-actions">
+
+                            <button type="button"
+                                    class="ir-button ir-secondary"
+                                    data-anterior>
+
+                                <i class="bi bi-arrow-left"></i>
+
+                                Anterior
+
+                            </button>
+
+                            <button type="button"
+                                    class="ir-button ir-primary"
+                                    data-siguiente>
+
+                                Continuar
+
+                                <i class="bi bi-arrow-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                    <!-- PASO 3 -->
+
+                    <section class="ir-panel"
+                             data-paso="2"
+                             hidden>
+
+                        <div class="ir-heading">
+
+                            <span class="ir-section-icon">
+
+                                <i class="bi bi-camera"></i>
+
+                            </span>
+
+                            <h1>Dale tu toque personal.</h1>
+
+                            <p>
+                                Personaliza tu perfil.
+                                Ya casi formas parte de INKORA.
+                            </p>
+
+                        </div>
+
+                        <!-- FOTOGRAFIA -->
+
+                        <div class="ir-photo-card">
+
+                            <div class="file-drop"
+                                 id="fotoDropZone">
+
+                                <input id="FotoPerfil"
+                                       name="FotoPerfil"
+                                       type="file"
+                                       class="file-input-hidden"
+                                       accept=".jpg,.jpeg,.png,.webp">
+
+                                <label for="FotoPerfil"
+                                       id="fotoDropLabel"
+                                       class="file-drop-label">
+
+                                    <span class="ir-avatar">
+
+                                        <i class="bi bi-person"></i>
+
+                                        <span class="ir-avatar-camera">
+
+                                            <i class="bi bi-camera"></i>
+
+                                        </span>
+
+                                    </span>
+
+                                    <strong>
+                                        Seleccionar fotografía
+                                    </strong>
+
+                                    <span class="ir-hint">
+                                        Haz clic o arrastra tu imagen.
+                                    </span>
+
+                                    <span class="ir-hint">
+                                        JPG, PNG o WEBP · Máximo 5 MB
+                                    </span>
+
+                                </label>
+
+                                <div id="fotoPreview"
+                                     class="file-drop-preview">
+
+                                    <img id="fotoPreviewImg"
+                                         alt="Vista previa de perfil">
+
+                                    <div class="file-drop-preview-info">
+
+                                        <strong>Tu fotografía</strong>
+
+                                        <span id="fotoPreviewName"></span>
+
+                                    </div>
+
+                                    <button type="button"
+                                            id="quitarFoto"
+                                            class="file-drop-remove"
+                                            aria-label="Quitar fotografía">
+
+                                        <i class="bi bi-x-lg"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <small class="ir-hint">
+
+                                Opcional. Disponible únicamente
+                                como vista previa por ahora.
+
+                            </small>
+
+                        </div>
+
+                        <!-- RESUMEN DE LA CUENTA -->
+
+                        <div class="ir-summary">
+
+                            <span class="ir-summary-icon">
+
+                                <i class="bi bi-person-check"></i>
+
+                            </span>
+
+                            <div>
+
+                                <small>Tu nueva cuenta INKORA</small>
+
+                                <strong id="resumenNombre"></strong>
+
+                                <span id="resumenCorreo"></span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="ir-actions">
+
+                            <button type="button"
+                                    class="ir-button ir-secondary"
+                                    data-anterior>
+
+                                <i class="bi bi-arrow-left"></i>
+
+                                Anterior
+
+                            </button>
+
+                            <button type="submit"
+                                    class="ir-button ir-primary btn-create">
+
+                                <i class="bi bi-person-plus"></i>
+
+                                Crear mi cuenta
+
+                                <i class="bi bi-arrow-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                </form>
+
+                <!-- PIE DEL FORMULARIO -->
+
+                <footer class="ir-footer">
+
+                    <p>
+
+                        ¿Ya tienes una cuenta?
+
+                        <a href="Login.html">
+                            Iniciar sesión
+                        </a>
+
+                    </p>
+
+                    <a href="../Home/Privacidad.html"
+                       class="ir-privacy">
+
+                        <i class="bi bi-shield-check"></i>
+
+                        Política de privacidad
+
+                    </a>
+
+                </footer>
+
+            </div>
 
         </section>
 
     </main>
 
+    <!-- CONTROLADOR ORIGINAL DEL REGISTRO -->
+
     <script src="../../Controlador/Registro.js"></script>
+
+    <!-- CONTROLADOR DE LA INTERFAZ -->
+
+    <script src="../../Controlador/RegistroVisual.js"></script>
 
 </body>
 

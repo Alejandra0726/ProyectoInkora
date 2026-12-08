@@ -1,0 +1,3768 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================
+   VARIABLES GENERALES
+========================================== */
+
+:root {
+    --ip-navy: #10243f;
+    --ip-blue: #245c9f;
+    --ip-light: #eaf2fb;
+    --ip-background: #f5f5f7;
+    --ip-white: #ffffff;
+    --ip-text: #1d1d1f;
+    --ip-gray: #6e6e73;
+    --ip-border: #e2e4e8;
+
+    --ip-accent: #245c9f;
+    --ip-accent-light: #eaf2fb;
+
+    --ip-green: #227448;
+    --ip-orange: #a16c19;
+    --ip-red: #c43d4f;
+
+    --ip-header-height: 72px;
+    --ip-sidebar-width: 240px;
+
+    --ip-font: -apple-system,
+               BlinkMacSystemFont,
+               "Inter",
+               "Segoe UI",
+               sans-serif;
+
+    --ip-radius: 22px;
+    --ip-transition: .25s ease;
+}
+
+
+/* ==========================================
+   CONFIGURACION GENERAL
+========================================== */
+
+.ip-body,
+.ip-body *,
+.ip-body *::before,
+.ip-body *::after {
+    box-sizing: border-box;
+}
+
+body.ip-body {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: var(--ip-background);
+    color: var(--ip-text);
+    font-family: var(--ip-font);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -.15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ip-body h1,
+.ip-body h2,
+.ip-body h3,
+.ip-body h4,
+.ip-body p {
+    margin: 0;
+}
+
+.ip-body h1,
+.ip-body h2,
+.ip-body h3,
+.ip-body h4 {
+    color: var(--ip-navy);
+    font-family: var(--ip-font);
+    font-weight: 650;
+    letter-spacing: -.7px;
+}
+
+.ip-body a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ip-body input,
+.ip-body select,
+.ip-body textarea,
+.ip-body button {
+    font-family: inherit;
+}
+
+.ip-body button {
+    cursor: pointer;
+}
+
+.ip-body img {
+    max-width: 100%;
+}
+
+.ip-body [hidden] {
+    display: none !important;
+}
+
+.ip-body button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ip-body a:focus-visible,
+.ip-body button:focus-visible {
+    outline: 3px solid #91b8e4;
+    outline-offset: 4px;
+}
+
+.ip-body ::selection {
+    background: #d8e8fa;
+    color: var(--ip-navy);
+}
+
+
+/* ==========================================
+   BARRAS DE DESPLAZAMIENTO
+========================================== */
+
+.ip-body {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd3dd transparent;
+}
+
+.ip-body ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+.ip-body ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ip-body ::-webkit-scrollbar-thumb {
+    background: #cbd3dd;
+    border-radius: 20px;
+}
+
+.ip-body ::-webkit-scrollbar-thumb:hover {
+    background: #aab7c8;
+}
+
+
+/* ==========================================
+   ENCABEZADO PRINCIPAL
+========================================== */
+
+.ip-body .ip-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: var(--ip-header-height);
+    padding: 10px 28px;
+    gap: 25px;
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--ip-border);
+}
+
+.ip-header-left,
+.ip-header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+}
+
+
+/* BOTON DEL MENU */
+
+.ip-icon-button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 12px;
+    background: #f5f5f7;
+    color: var(--ip-navy);
+    font-size: 22px;
+    transition: background .25s, color .25s;
+}
+
+.ip-icon-button:hover {
+    background: var(--ip-light);
+    color: var(--ip-blue);
+}
+
+
+/* ==========================================
+   LOGOTIPO INKORA
+========================================== */
+
+.ip-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ip-logo img {
+    display: block;
+    width: 44px;
+    height: 44px;
+    max-width: 44px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.ip-logo div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ip-logo strong {
+    color: var(--ip-navy);
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.ip-logo span {
+    color: var(--ip-gray);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   CENTRO DEL ENCABEZADO
+========================================== */
+
+.ip-header-center {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--ip-gray);
+}
+
+.ip-header-center strong {
+    color: var(--ip-navy);
+    font-weight: 650;
+}
+
+.ip-header-center i {
+    color: #a0a7b2;
+    font-size: 10px;
+}
+
+.ip-fecha {
+    color: var(--ip-gray);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.ip-header-separator {
+    width: 1px;
+    height: 30px;
+    background: var(--ip-border);
+}
+
+
+/* ==========================================
+   CUENTA DEL PROVEEDOR
+========================================== */
+
+.ip-body .ip-account {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.ip-avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: var(--ip-light);
+    color: var(--ip-blue);
+    border-radius: 50%;
+    font-size: 19px;
+}
+
+.ip-account-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ip-account-info strong {
+    display: block;
+    max-width: 170px;
+    color: var(--ip-navy);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ip-account-info small {
+    color: var(--ip-gray);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   LOGOTIPO SUPERIOR DE LA EMPRESA
+========================================== */
+
+body.ip-body #logoProveedorHeader.ip-avatar-empresa,
+body.ip-body #logoProveedorHeader:has(img),
+body.ip-body .ip-header .ip-avatar:has(img) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 110px !important;
+    min-width: 65px !important;
+    max-width: 110px !important;
+
+    height: 42px !important;
+    min-height: 42px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+}
+
+body.ip-body #logoProveedorHeader img,
+body.ip-body .ip-header .ip-avatar img {
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+
+/* ==========================================
+   DISTRIBUCION PRINCIPAL
+========================================== */
+
+.ip-body .ip-layout {
+    display: grid;
+    grid-template-columns:
+        var(--ip-sidebar-width)
+        minmax(0, 1fr);
+
+    width: 100%;
+    max-width: none;
+    min-height: calc(100vh - var(--ip-header-height));
+    margin: 0;
+    transition: grid-template-columns .3s ease;
+}
+
+.ip-body.ip-menu-cerrado .ip-layout {
+    grid-template-columns: 0 minmax(0, 1fr);
+}
+
+
+/* ==========================================
+   MENU LATERAL
+========================================== */
+
+.ip-body .ip-sidebar {
+    position: sticky;
+    top: var(--ip-header-height);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: calc(100vh - var(--ip-header-height));
+    height: calc(100dvh - var(--ip-header-height));
+    padding: 20px 14px;
+    background: white;
+    border-right: 1px solid var(--ip-border);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #e0e3e8 transparent;
+}
+
+.ip-body.ip-menu-cerrado .ip-sidebar {
+    visibility: hidden;
+    padding: 0;
+    border: none;
+}
+
+
+/* ==========================================
+   IDENTIDAD EMPRESARIAL LATERAL
+========================================== */
+
+.ip-body .ip-company {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 5px 24px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--ip-border);
+}
+
+.ip-body .ip-company-logo {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    background: var(--ip-accent-light);
+    color: var(--ip-accent);
+    border-radius: 13px;
+    font-size: 21px;
+    overflow: hidden;
+}
+
+.ip-body .ip-company:has(.ip-logo-empresa),
+.ip-body .ip-company:has(.ip-company-logo img) {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 5px 0 25px;
+}
+
+
+/* LOGOTIPO LATERAL COMPLETO */
+
+.ip-body .ip-company-logo.ip-logo-empresa,
+.ip-body .ip-company-logo:has(img) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    height: 90px;
+    min-height: 90px;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    background: var(--ip-accent);
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.ip-body .ip-company-logo.ip-logo-empresa img,
+.ip-body .ip-company-logo:has(img) img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    margin: 0;
+    border: none;
+    object-fit: contain;
+    object-position: center;
+    transition: transform .4s ease;
+}
+
+.ip-body .ip-company-logo:has(img):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px #10243f15;
+}
+
+.ip-body .ip-company-logo:has(img):hover img {
+    transform: scale(1.02);
+}
+
+.ip-body .ip-company-info,
+.ip-company > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.ip-body .ip-company:has(img) .ip-company-info,
+.ip-body .ip-company:has(img) > div:last-child {
+    width: 100%;
+    padding: 0 5px;
+    text-align: center;
+    align-items: center;
+}
+
+.ip-body .ip-company strong {
+    display: block;
+    color: var(--ip-navy);
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -.6px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.ip-body .ip-company:has(img) strong {
+    font-size: 23px;
+}
+
+.ip-body .ip-company small {
+    display: block;
+    color: var(--ip-gray);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   NAVEGACION LATERAL
+========================================== */
+
+.ip-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ip-navigation-label {
+    display: block;
+    padding: 19px 12px 8px;
+    color: #7d8795;
+    font-size: 9px;
+    font-weight: 650;
+    letter-spacing: .9px;
+}
+
+.ip-body .ip-nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #515866 !important;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background .25s, color .25s;
+}
+
+.ip-nav-link i {
+    flex-shrink: 0;
+    color: #7b899c;
+    font-size: 17px;
+}
+
+.ip-nav-link span {
+    line-height: 1.5;
+}
+
+.ip-body .ip-nav-link:hover {
+    background: #f5f5f7;
+    color: var(--ip-navy) !important;
+    transform: none;
+}
+
+.ip-body .ip-nav-link.active {
+    background: var(--ip-light);
+    color: var(--ip-blue) !important;
+    border-color: transparent;
+    font-weight: 650;
+}
+
+.ip-nav-link.active i {
+    color: var(--ip-blue);
+}
+
+.ip-nav-link.active::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 0;
+    width: 3px;
+    background: var(--ip-blue);
+    border-radius: 0 5px 5px 0;
+}
+
+
+/* PARTE INFERIOR DEL MENU */
+
+.ip-sidebar-bottom {
+    margin-top: auto;
+    padding-top: 28px;
+}
+
+.ip-body .ip-exit {
+    padding-top: 18px;
+    border-top: 1px solid var(--ip-border);
+    border-radius: 0;
+}
+
+.ip-body .ip-exit:hover {
+    background: transparent;
+    color: var(--ip-red) !important;
+}
+
+.ip-sidebar-copyright {
+    display: block;
+    padding: 14px 13px 5px;
+    color: #9299a4;
+    font-size: 10px;
+}
+
+.ip-body .ip-partner {
+    display: none !important;
+}
+
+
+/* ==========================================
+   CONTENIDO PRINCIPAL
+========================================== */
+
+.ip-body .ip-main {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(24px, 3vw, 45px);
+    background: var(--ip-background);
+}
+
+.ip-body .ip-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1500px;
+    min-width: 0;
+    margin: 0 auto;
+    gap: 28px;
+}
+
+.ip-body .ip-content > * {
+    min-width: 0;
+}
+
+.ip-body .panel-content {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.ip-body .panel-topbar {
+    display: none !important;
+}
+
+
+/* ==========================================
+   RUTA DE NAVEGACION
+========================================== */
+
+.ip-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #86868b;
+    font-size: 12px;
+}
+
+.ip-breadcrumb span {
+    color: var(--ip-navy);
+    font-weight: 550;
+}
+
+.ip-breadcrumb i {
+    font-size: 9px;
+}
+
+.ip-breadcrumb a:hover {
+    color: var(--ip-blue);
+}
+
+
+/* ==========================================
+   TITULOS PRINCIPALES
+========================================== */
+
+.ip-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.ip-page-heading > div {
+    min-width: 0;
+}
+
+.ip-body .panel-heading {
+    margin: 0;
+    padding: 0;
+}
+
+.ip-eyebrow,
+.ip-body .panel-heading > span {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--ip-blue);
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 1.7px;
+}
+
+.ip-body .ip-page-heading h1,
+.ip-body .panel-heading h1 {
+    color: var(--ip-navy);
+    font-size: clamp(30px, 3.2vw, 45px);
+    font-weight: 650;
+    letter-spacing: -1.8px;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+}
+
+.ip-body .ip-page-heading p,
+.ip-body .panel-heading p {
+    max-width: 700px;
+    margin-top: 13px;
+    color: var(--ip-gray);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.ip-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.ip-section-heading h2 {
+    font-size: clamp(25px, 2.6vw, 34px);
+    font-weight: 650;
+    letter-spacing: -1.2px;
+}
+
+.ip-section-heading p {
+    margin-top: 10px;
+    color: var(--ip-gray);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   BOTONES PREMIUM
+========================================== */
+
+.ip-body .ip-button,
+.ip-body .panel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: auto;
+    min-height: 44px;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    background: var(--ip-blue);
+    color: white;
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background .25s, color .25s, border-color .25s;
+}
+
+.ip-body .ip-primary {
+    background: var(--ip-blue);
+    color: white !important;
+}
+
+.ip-body .ip-primary:hover,
+.ip-body .panel-btn:hover {
+    background: #326eb1;
+    box-shadow: none;
+    transform: none;
+}
+
+.ip-body .ip-brand-button {
+    background: var(--ip-accent);
+    color: white !important;
+}
+
+.ip-body .ip-brand-button:hover {
+    background: var(--ip-navy);
+}
+
+.ip-body .ip-secondary,
+.ip-body .panel-btn.secondary {
+    background: transparent;
+    color: var(--ip-blue) !important;
+    border: 1px solid var(--ip-blue);
+}
+
+.ip-body .ip-secondary:hover,
+.ip-body .panel-btn.secondary:hover {
+    background: var(--ip-light);
+}
+
+.ip-body .ip-button:disabled,
+.ip-body .panel-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ip-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ip-blue) !important;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.ip-text-link i {
+    transition: transform .25s ease;
+}
+
+.ip-text-link:hover i {
+    transform: translateX(4px);
+}
+
+.ip-text-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   PORTADA DEL DASHBOARD
+========================================== */
+
+.ip-body .ip-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.05fr)
+        minmax(0, .95fr);
+    min-height: 280px;
+    background: white;
+    border: 1px solid var(--ip-border);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.ip-hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+    padding: 38px 45px;
+}
+
+.ip-hero-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 18px;
+    color: var(--ip-accent);
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 1.5px;
+}
+
+.ip-hero-label > span {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--ip-accent);
+}
+
+.ip-body .ip-hero h2 {
+    max-width: 550px;
+    color: var(--ip-navy);
+    font-size: clamp(30px, 3.4vw, 49px);
+    font-weight: 650;
+    letter-spacing: -2px;
+    line-height: 1.09;
+}
+
+.ip-hero p {
+    max-width: 440px;
+    margin: 19px 0 25px;
+    color: var(--ip-gray);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   CARRUSEL DE PRODUCTOS
+========================================== */
+
+.ip-hero-visual {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 280px;
+    background: radial-gradient(
+        ellipse at center,
+        #ffffff,
+        var(--ip-accent-light)
+    );
+    overflow: hidden;
+}
+
+.ip-hero-visual::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: #ffffff80;
+}
+
+.ip-hero-brand {
+    position: absolute;
+    z-index: 2;
+    top: 20px;
+    right: 25px;
+    left: 25px;
+    color: var(--ip-accent);
+    font-size: 18px;
+    font-weight: 650;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.ip-hero-visual > img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    padding: 40px 45px 65px;
+    object-fit: contain;
+    object-position: center;
+}
+
+.ip-hero-visual > img.ip-image-enter {
+    animation: ipImagenEntrada .5s ease both;
+}
+
+.ip-hero-placeholder {
+    display: grid;
+    place-items: center;
+    width: 130px;
+    height: 130px;
+    background: #ffffffb0;
+    color: var(--ip-accent);
+    border: 1px solid white;
+    border-radius: 30px;
+    font-size: 58px;
+}
+
+.ip-carousel-caption {
+    position: absolute;
+    bottom: 55px;
+    left: 20px;
+    right: 20px;
+    color: var(--ip-navy);
+    font-size: 12px;
+    font-weight: 550;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ip-carousel-controls {
+    position: absolute;
+    z-index: 5;
+    left: 15px;
+    right: 15px;
+    bottom: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.ip-carousel-controls button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: #ffffffd9;
+    color: var(--ip-accent);
+    border: 1px solid white;
+    border-radius: 50%;
+    transition: background .25s, color .25s;
+}
+
+.ip-carousel-controls button:hover {
+    background: var(--ip-accent);
+    color: white;
+}
+
+.ip-carousel-dots {
+    position: absolute;
+    bottom: 6px;
+    right: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.ip-carousel-dots button {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: #c5ccd5;
+    transition: width .25s ease;
+}
+
+.ip-carousel-dots button.active {
+    width: 18px;
+    background: var(--ip-accent);
+}
+
+
+/* ==========================================
+   INDICADORES COMERCIALES
+========================================== */
+
+.ip-indicators,
+.ip-body .proveedor-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.ip-body .ip-indicator,
+.ip-body .proveedor-indicador {
+    min-width: 0;
+    padding: 23px;
+    background: white;
+    border: 1px solid var(--ip-border);
+    border-radius: 20px;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.ip-body a.ip-indicator:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px #10243f09;
+}
+
+.ip-indicator-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.ip-indicator-top > i {
+    color: #99a6b5;
+    font-size: 12px;
+}
+
+.ip-indicator-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    font-size: 20px;
+}
+
+.ip-indicator-icon.blue {
+    background: #eaf2fb;
+    color: #245c9f;
+}
+
+.ip-indicator-icon.purple {
+    background: #f0ebfa;
+    color: #7955b5;
+}
+
+.ip-indicator-icon.orange {
+    background: #fff4df;
+    color: #a16c19;
+}
+
+.ip-indicator-icon.red {
+    background: #fff0f1;
+    color: #c43d4f;
+}
+
+.ip-indicator-icon.green {
+    background: #eaf6ee;
+    color: #227448;
+}
+
+.ip-indicator p,
+.proveedor-indicador p {
+    color: var(--ip-gray);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ip-indicator > strong,
+.proveedor-indicador strong {
+    display: block;
+    margin: 11px 0;
+    color: var(--ip-navy);
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.ip-indicator small {
+    color: #85858c;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.ip-body .proveedor-indicador > i {
+    color: var(--ip-blue);
+    font-size: 24px;
+}
+
+
+/* ==========================================
+   TARJETAS EMPRESARIALES
+========================================== */
+
+.ip-body .ip-card,
+.ip-body .panel-card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 28px;
+    background: white;
+    border: 1px solid var(--ip-border);
+    border-radius: var(--ip-radius);
+    box-shadow: none;
+}
+
+.ip-card-header,
+.ip-body .proveedor-seccion-titulo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 26px;
+}
+
+.ip-body .ip-card-header h2,
+.ip-body .panel-card h2 {
+    color: var(--ip-navy);
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: -.6px;
+    line-height: 1.4;
+}
+
+.ip-card-header p {
+    margin-top: 7px;
+    color: var(--ip-gray);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ip-card-header > i {
+    color: var(--ip-blue);
+    font-size: 22px;
+}
+
+.ip-analysis {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 1fr);
+    gap: 22px;
+}
+
+
+/* ==========================================
+   GRAFICAS DE INVENTARIO
+========================================== */
+
+.ip-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding: 12px 0 30px;
+}
+
+.ip-chart-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: var(--ip-gray);
+    font-size: 13px;
+}
+
+.ip-chart-label strong {
+    color: var(--ip-navy);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.ip-chart-track {
+    height: 9px;
+    background: #f0f0f3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.ip-chart-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    transition: width .8s ease;
+}
+
+.ip-chart-fill.disponible {
+    background: #245c9f;
+}
+
+.ip-chart-fill.bajo {
+    background: #e1aa4c;
+}
+
+.ip-chart-fill.agotado {
+    background: #d26777;
+}
+
+.ip-inventory-note {
+    margin-bottom: 16px;
+    color: var(--ip-gray);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ip-note-top {
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   GRAFICA DE SOLICITUDES
+========================================== */
+
+.ip-donut {
+    display: grid;
+    place-items: center;
+    width: 155px;
+    height: 155px;
+    margin: 0 auto 25px;
+    background: #e8edf4;
+    border-radius: 50%;
+}
+
+.ip-donut-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 122px;
+    height: 122px;
+    background: white;
+    border-radius: 50%;
+}
+
+.ip-donut-center strong {
+    color: var(--ip-navy);
+    font-size: 34px;
+    font-weight: 600;
+}
+
+.ip-donut-center span {
+    color: var(--ip-gray);
+    font-size: 11px;
+}
+
+.ip-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ip-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ip-gray);
+    font-size: 12px;
+}
+
+.ip-legend strong {
+    margin-left: auto;
+    color: var(--ip-navy);
+}
+
+.ip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.ip-dot.pending {
+    background: #e1aa4c;
+}
+
+.ip-dot.approved {
+    background: #16875b;
+}
+
+.ip-dot.rejected {
+    background: #d26777;
+}
+
+
+/* ==========================================
+   ACCESOS RAPIDOS
+========================================== */
+
+.ip-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.ip-quick-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    min-width: 0;
+    padding: 25px;
+    background: white;
+    border: 1px solid var(--ip-border);
+    border-radius: 20px;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.ip-quick-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #10243f08;
+}
+
+.ip-quick-card > i {
+    color: var(--ip-blue);
+    font-size: 28px;
+}
+
+.ip-quick-card h3 {
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -.5px;
+}
+
+.ip-quick-card p {
+    color: var(--ip-gray);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.ip-quick-card > span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: auto;
+    padding-top: 8px;
+    color: var(--ip-blue);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* ==========================================
+   CATALOGO VISUAL DEL DASHBOARD
+========================================== */
+
+.ip-product-grid,
+.ip-body #productosResumen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ip-body .ip-product,
+.ip-body .proveedor-producto {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--ip-border);
+    border-radius: 22px;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.ip-product:hover,
+.proveedor-producto:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #10243f09;
+}
+
+.ip-body .ip-product-image,
+.ip-body .proveedor-producto-imagen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 3;
+    padding: 25px;
+    background: #f7f7f9;
+    overflow: hidden;
+}
+
+.ip-product-image img,
+.proveedor-producto-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .5s ease;
+}
+
+.ip-product:hover .ip-product-image img,
+.proveedor-producto:hover img {
+    transform: scale(1.06);
+}
+
+.ip-product-image > i {
+    color: #a0b4cc;
+    font-size: 45px;
+}
+
+.ip-product-content,
+.proveedor-producto-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 11px;
+    padding: 23px;
+}
+
+.ip-product-category {
+    color: var(--ip-accent);
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+.ip-product-content h3,
+.proveedor-producto-info h3 {
+    color: var(--ip-navy);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -.4px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ip-product-content > strong,
+.proveedor-producto-info > strong {
+    color: var(--ip-navy);
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -.7px;
+}
+
+.ip-product-stock,
+.proveedor-producto-info p {
+    color: var(--ip-gray);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ip-product-content .ip-text-link {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid var(--ip-border);
+}
+
+
+/* ==========================================
+   CONTENIDO VACIO
+========================================== */
+
+.ip-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 170px;
+    padding: 30px;
+    background: white;
+    border: 1px dashed #cbd5e1;
+    border-radius: 20px;
+    color: var(--ip-gray);
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.ip-empty i {
+    color: #9db0c7;
+    font-size: 38px;
+}
+
+.ip-empty .ip-button i,
+.ip-empty .ip-text-link i {
+    color: inherit;
+    font-size: inherit;
+}
+
+
+/* ==========================================
+   PORTADA DE MIS PRODUCTOS
+========================================== */
+
+.ip-body .ip-catalog-banner {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(130px, .35fr);
+    align-items: center;
+    min-height: 180px;
+    padding: 32px 40px;
+    background: linear-gradient(115deg, white, #f0f4fa);
+    border: 1px solid var(--ip-border);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.ip-catalog-banner::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -160px;
+    right: -110px;
+    width: 400px;
+    height: 400px;
+    border: 60px solid #ffffff75;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ip-catalog-banner-content {
+    min-width: 0;
+}
+
+.ip-catalog-banner-content h2 {
+    max-width: 650px;
+    font-size: clamp(25px, 2.7vw, 38px);
+    font-weight: 650;
+    letter-spacing: -1.4px;
+    line-height: 1.2;
+}
+
+.ip-catalog-banner-content p {
+    max-width: 650px;
+    margin-top: 15px;
+    color: var(--ip-gray);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.ip-catalog-banner-content p strong {
+    color: var(--ip-accent);
+}
+
+.ip-catalog-decoration {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 130px;
+}
+
+.ip-decoration-circle {
+    display: grid;
+    place-items: center;
+    width: 115px;
+    height: 115px;
+    background: #ffffffcc;
+    color: var(--ip-accent);
+    border: 1px solid white;
+    border-radius: 27px;
+    box-shadow: 0 10px 25px #10243f08;
+    font-size: 53px;
+    transition: transform .4s ease;
+}
+
+.ip-catalog-banner:hover .ip-decoration-circle {
+    transform: scale(1.06);
+}
+
+.ip-decoration-small {
+    position: absolute;
+    top: 0;
+    right: 10%;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: var(--ip-accent);
+    color: white;
+    border: 3px solid white;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.ip-decoration-small.second {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: 10%;
+    background: white;
+    color: var(--ip-accent);
+}
+
+
+/* ==========================================
+   CONTENEDOR DEL CATALOGO
+========================================== */
+
+.ip-catalog-table-card {
+    width: 100%;
+    min-width: 0;
+}
+
+.ip-catalog-table-card .ip-card-header {
+    align-items: center;
+    padding-bottom: 23px;
+    border-bottom: 1px solid var(--ip-border);
+}
+
+.ip-module-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: var(--ip-light);
+    color: var(--ip-blue);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 550;
+}
+
+
+/* ==========================================
+   BUSCADORES Y FILTROS
+========================================== */
+
+.ip-body .toolbar,
+.ip-catalog-toolbar,
+.ip-filter-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 0 0 25px;
+    min-width: 0;
+}
+
+.ip-search {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+}
+
+.ip-search > i {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: #8a96a5;
+    font-size: 17px;
+    pointer-events: none;
+}
+
+.ip-body .toolbar input,
+.ip-body .toolbar select,
+.ip-body .ip-search input {
+    min-width: 0;
+    min-height: 45px;
+    padding: 12px 16px;
+    background: #f5f5f7;
+    color: var(--ip-text);
+    border: 1px solid #dedee3;
+    border-radius: 12px;
+    outline: none;
+    font-size: 13px;
+    transition:
+        background .25s,
+        border-color .25s,
+        box-shadow .25s;
+}
+
+.ip-body .toolbar input[type="search"] {
+    width: 100%;
+    max-width: 400px;
+}
+
+.ip-body .ip-search input,
+.ip-body .toolbar .ip-search input[type="search"] {
+    width: 100%;
+    max-width: none;
+    padding-left: 45px;
+}
+
+.ip-body .toolbar input::placeholder,
+.ip-body .ip-search input::placeholder {
+    color: #96969c;
+}
+
+.ip-body .toolbar input:focus,
+.ip-body .toolbar select:focus,
+.ip-body .ip-search input:focus {
+    background: white;
+    border-color: var(--ip-blue);
+    box-shadow: 0 0 0 3px #245c9f15;
+}
+
+.ip-search:focus-within > i {
+    color: var(--ip-blue);
+}
+
+.ip-filter-toolbar .ip-search {
+    flex: 1;
+    min-width: 180px;
+}
+
+.ip-filter-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ip-body .ip-filter-group select {
+    min-width: 175px;
+    max-width: 100%;
+    min-height: 45px;
+    cursor: pointer;
+}
+
+.ip-filter-group button {
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   TABLAS EMPRESARIALES
+========================================== */
+
+.ip-body .table-container,
+.ip-body .ip-table-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #cdd5df transparent;
+}
+
+.ip-body .panel-table,
+.ip-body .ip-table {
+    width: 100%;
+    min-width: 560px;
+    background: white;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+.ip-body .ip-product-table,
+.ip-body .panel-table:has(th:nth-child(8)) {
+    min-width: 850px;
+}
+
+.ip-body .ip-table-prices {
+    min-width: 720px;
+}
+
+.ip-body .ip-table-stock {
+    min-width: 680px;
+}
+
+.ip-body .ip-table-requests {
+    min-width: 850px;
+}
+
+.ip-body .panel-table th,
+.ip-body .ip-table th {
+    padding: 16px 15px;
+    background: #f5f5f7;
+    color: #62626a;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .15px;
+    text-transform: none;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.ip-body .panel-table th:first-child,
+.ip-body .ip-table th:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+.ip-body .panel-table th:last-child,
+.ip-body .ip-table th:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+.ip-body .panel-table td,
+.ip-body .ip-table td {
+    padding: 16px 15px;
+    color: #34343b;
+    border-bottom: 1px solid #ededf0;
+    vertical-align: middle;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ip-body .panel-table tbody tr,
+.ip-body .ip-table tbody tr {
+    transition: background .2s ease;
+}
+
+.ip-body .panel-table tbody tr:hover,
+.ip-body .ip-table tbody tr:hover {
+    background: #fafafc;
+}
+
+.ip-body .panel-table tbody tr:last-child td,
+.ip-body .ip-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* NOMBRES DE PRODUCTOS */
+
+.ip-body .ip-product-table td:nth-child(3),
+.ip-body .ip-table-prices td:nth-child(2),
+.ip-body .ip-table-stock td:nth-child(2),
+.ip-body .ip-table-requests td:nth-child(3) {
+    min-width: 150px;
+    max-width: 300px;
+    color: var(--ip-navy);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* PRECIOS Y EXISTENCIAS */
+
+.ip-body .ip-product-table td:nth-child(5),
+.ip-body .ip-product-table td:nth-child(6),
+.ip-body .ip-table-prices td:nth-child(3),
+.ip-body .ip-table-prices td:nth-child(4),
+.ip-body .ip-table-stock td:nth-child(3),
+.ip-body .ip-table-stock td:nth-child(4) {
+    font-variant-numeric: tabular-nums;
+    font-weight: 550;
+    white-space: nowrap;
+}
+
+
+/* OBSERVACIONES */
+
+.ip-body .ip-table-requests td:nth-child(5),
+.ip-body .ip-table-requests td:nth-child(7) {
+    min-width: 150px;
+    max-width: 300px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.ip-body .ip-table-requests td:nth-child(2) {
+    white-space: nowrap;
+}
+
+
+/* IMAGENES DE PRODUCTOS */
+
+.ip-body .panel-table td img,
+.ip-body .ip-table td img {
+    display: block;
+    width: 65px;
+    height: 65px;
+    max-width: 65px;
+    padding: 7px;
+    background: white;
+    border: 1px solid #e9e9ee;
+    border-radius: 12px;
+    object-fit: contain;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.ip-body .panel-table td img:hover,
+.ip-body .ip-table td img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 5px 15px #10243f0c;
+}
+
+
+/* ==========================================
+   ACCIONES DE LAS TABLAS
+========================================== */
+
+.ip-body .ip-product-table td:last-child,
+.ip-body .ip-table-stock td:last-child,
+.ip-body .ip-table-prices td:last-child {
+    white-space: nowrap;
+}
+
+.ip-body .panel-table td button:not(.panel-btn),
+.ip-body .panel-table td a:not(.panel-btn),
+.ip-body .ip-product-table td:last-child button,
+.ip-body .ip-product-table td:last-child a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 35px;
+    min-height: 35px;
+    margin: 2px;
+    padding: 8px;
+    background: var(--ip-light);
+    color: var(--ip-blue);
+    border: 1px solid #dce7f5;
+    border-radius: 10px;
+    font-size: 13px;
+    transition: background .2s, color .2s;
+}
+
+.ip-body .panel-table td button:not(.panel-btn):hover,
+.ip-body .panel-table td a:not(.panel-btn):hover {
+    background: var(--ip-blue);
+    color: white;
+}
+
+.ip-body .panel-table td .btn-eliminar,
+.ip-body .panel-table td .btn-danger,
+.ip-body .panel-table td button:has(.bi-trash),
+.ip-body .panel-table td button:has(.bi-trash3),
+.ip-body .panel-table td button:has(.bi-trash-fill),
+.ip-body .panel-table td a:has(.bi-trash),
+.ip-body .panel-table td a:has(.bi-trash3) {
+    background: #fff0f1;
+    color: var(--ip-red);
+    border: 1px solid #f5dfe3;
+}
+
+.ip-body .panel-table td .btn-eliminar:hover,
+.ip-body .panel-table td .btn-danger:hover,
+.ip-body .panel-table td button:has(.bi-trash):hover,
+.ip-body .panel-table td button:has(.bi-trash3):hover,
+.ip-body .panel-table td button:has(.bi-trash-fill):hover,
+.ip-body .panel-table td a:has(.bi-trash):hover,
+.ip-body .panel-table td a:has(.bi-trash3):hover {
+    background: var(--ip-red);
+    color: white;
+}
+
+
+/* TABLAS VACIAS */
+
+.ip-body .ip-table-empty,
+.ip-body .panel-table td[colspan],
+.ip-body .ip-table td[colspan] {
+    padding: 45px 20px;
+    color: var(--ip-gray);
+    font-size: 13px;
+    text-align: center;
+    white-space: normal;
+}
+
+.ip-table-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 22px;
+    margin-top: 15px;
+    color: var(--ip-gray);
+    border-top: 1px solid var(--ip-border);
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   ESTADOS DE PRODUCTOS Y SOLICITUDES
+========================================== */
+
+.ip-body .estado,
+.ip-body .ip-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    padding: 7px 12px;
+    background: #f0f1f4;
+    color: var(--ip-gray);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 550;
+    white-space: nowrap;
+}
+
+.ip-body .estado.verde,
+.ip-body .estado.disponible,
+.ip-body .estado.aprobado,
+.ip-body .estado.aprobada,
+.ip-body .ip-status.disponible,
+.ip-body .ip-status.aprobada,
+.ip-body .ip-status.aprobado {
+    background: #eaf6ee;
+    color: #227448;
+}
+
+.ip-body .estado.amarillo,
+.ip-body .estado.stock-bajo,
+.ip-body .estado.pendiente,
+.ip-body .ip-status.stock-bajo,
+.ip-body .ip-status.pendiente {
+    background: #fff4df;
+    color: #9b6b20;
+}
+
+.ip-body .estado.rojo,
+.ip-body .estado.agotado,
+.ip-body .estado.rechazado,
+.ip-body .estado.rechazada,
+.ip-body .ip-status.agotado,
+.ip-body .ip-status.rechazada,
+.ip-body .ip-status.rechazado {
+    background: #fff0f1;
+    color: #bb3547;
+}
+
+
+/* ==========================================
+   ACCESOS COMPLEMENTARIOS
+========================================== */
+
+.ip-catalog-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.ip-shortcut {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--ip-border);
+    border-radius: 20px;
+    transition: background .25s, transform .25s;
+}
+
+.ip-shortcut:hover {
+    background: #fafdff;
+    transform: translateY(-3px);
+}
+
+.ip-shortcut-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: var(--ip-light);
+    color: var(--ip-blue);
+    border-radius: 14px;
+    font-size: 23px;
+}
+
+.ip-shortcut > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.ip-shortcut strong {
+    color: var(--ip-navy);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ip-shortcut p {
+    margin-top: 6px;
+    color: var(--ip-gray);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ip-shortcut > i {
+    flex-shrink: 0;
+    color: var(--ip-blue);
+    font-size: 17px;
+}
+
+
+/* ==========================================
+   FORMULARIOS
+========================================== */
+
+.ip-body form {
+    width: 100%;
+    min-width: 0;
+}
+
+.ip-body .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.ip-body .form-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+    margin: 0;
+}
+
+.ip-body .form-group.full,
+.ip-body .form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.ip-body .form-group label {
+    display: block;
+    color: var(--ip-navy);
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.5;
+}
+
+.ip-body .form-group input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.ip-body .form-group select,
+.ip-body .form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    margin: 0;
+    padding: 13px 16px;
+    background: #f5f5f7;
+    color: var(--ip-text);
+    border: 1px solid #dedee3;
+    border-radius: 12px;
+    outline: none;
+    font-family: var(--ip-font);
+    font-size: 14px;
+    transition:
+        background .25s,
+        border-color .25s,
+        box-shadow .25s;
+}
+
+.ip-body .form-group input::placeholder,
+.ip-body .form-group textarea::placeholder {
+    color: #96969c;
+}
+
+.ip-body .form-group input:hover,
+.ip-body .form-group select:hover,
+.ip-body .form-group textarea:hover {
+    border-color: #bfcbd9;
+}
+
+.ip-body .form-group input:focus,
+.ip-body .form-group select:focus,
+.ip-body .form-group textarea:focus {
+    background: white;
+    border-color: var(--ip-blue);
+    box-shadow: 0 0 0 3px #245c9f15;
+}
+
+.ip-body .form-group select {
+    cursor: pointer;
+}
+
+.ip-body .form-group textarea {
+    min-height: 130px;
+    line-height: 1.8;
+    resize: vertical;
+}
+
+.ip-body .form-group input[readonly],
+.ip-body .form-group input:disabled,
+.ip-body .form-group select:disabled {
+    background: #eef0f3;
+    color: var(--ip-gray);
+}
+
+.ip-body .form-group small {
+    color: var(--ip-gray);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* SELECCION DE ARCHIVOS */
+
+.ip-body input[type="file"] {
+    max-width: 100%;
+    font-size: 12px;
+}
+
+.ip-body input[type="file"]::file-selector-button {
+    padding: 9px 15px;
+    margin-right: 12px;
+    background: var(--ip-light);
+    color: var(--ip-blue);
+    border: none;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 550;
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   DISTRIBUCION DE FORMULARIOS
+========================================== */
+
+.ip-editor-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.65fr)
+        minmax(260px, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.ip-body .ip-editor-main,
+.ip-body .ip-editor-side {
+    display: flex;
+    flex-direction: column;
+    float: none;
+    width: auto;
+    min-width: 0;
+    gap: 24px;
+}
+
+.ip-editor-side {
+    position: sticky;
+    top: calc(var(--ip-header-height) + 25px);
+}
+
+.ip-form-section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 24px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid var(--ip-border);
+}
+
+.ip-step-number {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: var(--ip-light);
+    color: var(--ip-blue);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.ip-form-section-heading > div {
+    min-width: 0;
+}
+
+.ip-form-section-heading h2 {
+    color: var(--ip-navy);
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -.6px;
+    line-height: 1.4;
+}
+
+.ip-form-section-heading p {
+    margin-top: 7px;
+    color: var(--ip-gray);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   CAMPOS DE PRECIOS
+========================================== */
+
+.ip-input-prefix {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.ip-input-prefix > span {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: var(--ip-gray);
+    font-size: 15px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.ip-body .form-group .ip-input-prefix input {
+    padding-left: 35px;
+}
+
+.ip-form-subtitle {
+    margin-top: 28px;
+    margin-bottom: 20px;
+}
+
+.ip-form-subtitle h3 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -.3px;
+}
+
+.ip-form-subtitle p {
+    margin-top: 6px;
+    color: var(--ip-gray);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   VISTA PREVIA DE IMAGEN
+========================================== */
+
+.ip-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-height: 190px;
+    padding: 25px;
+    margin-bottom: 25px;
+    background: #f5f5f7;
+    border: 1px solid #e4e7ec;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.ip-preview-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    text-align: center;
+}
+
+.ip-preview-placeholder > i {
+    color: #98a5b6;
+    font-size: 48px;
+}
+
+.ip-preview-placeholder strong {
+    color: var(--ip-navy);
+    font-size: 14px;
+    font-weight: 550;
+}
+
+.ip-preview-placeholder p {
+    color: var(--ip-gray);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ip-preview > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .5s ease;
+}
+
+.ip-preview:hover > img {
+    transform: scale(1.05);
+}
+
+.ip-body .image-preview,
+.ip-body .imagen-preview,
+.ip-body .preview-imagen,
+.ip-body .preview-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    padding: 25px;
+    background: #f5f5f7;
+    border: 1px dashed #ccd3de;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.ip-body .image-preview img,
+.ip-body .imagen-preview img,
+.ip-body .preview-imagen img,
+.ip-body .preview-image img {
+    display: block;
+    max-width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+}
+
+
+/* ==========================================
+   TARJETA INFORMATIVA
+========================================== */
+
+.ip-body .ip-help-card {
+    background: linear-gradient(135deg, #ffffff, #edf3fb);
+}
+
+.ip-help-card > i {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--ip-blue);
+    font-size: 29px;
+}
+
+.ip-help-card h3 {
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -.7px;
+    line-height: 1.3;
+}
+
+.ip-help-card p {
+    margin-top: 15px;
+    color: var(--ip-gray);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* ==========================================
+   BOTONES DE FORMULARIOS
+========================================== */
+
+.ip-form-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 28px;
+    margin-top: 24px;
+    background: white;
+    border: 1px solid var(--ip-border);
+    border-radius: 20px;
+}
+
+.ip-form-bottom > div:first-child {
+    flex: 1;
+    min-width: 180px;
+}
+
+.ip-form-bottom strong {
+    color: var(--ip-navy);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ip-form-bottom p {
+    margin-top: 7px;
+    color: var(--ip-gray);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ip-form-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ip-body .ip-form-bottom .panel-btn {
+    margin: 0;
+}
+
+.ip-body .form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px solid var(--ip-border);
+}
+
+.ip-body .form-actions .panel-btn,
+.ip-body .form-actions .ip-button {
+    min-width: 145px;
+}
+
+
+/* ==========================================
+   GESTION DE PRECIOS
+========================================== */
+
+.ip-module-intro {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(150px, .4fr);
+    align-items: center;
+    gap: 25px;
+    min-height: 190px;
+    padding: 35px 40px;
+    background: linear-gradient(110deg, #ffffff, #eef3fa);
+    border: 1px solid var(--ip-border);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.ip-module-intro h2 {
+    font-size: clamp(28px, 3.2vw, 42px);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -1.7px;
+}
+
+.ip-module-intro p {
+    max-width: 600px;
+    margin-top: 16px;
+    color: var(--ip-gray);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.ip-module-intro p strong {
+    color: var(--ip-accent);
+}
+
+.ip-module-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 150px;
+}
+
+.ip-module-art::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: #ffffff80;
+}
+
+.ip-module-art > i {
+    position: relative;
+    color: var(--ip-blue);
+    font-size: 76px;
+    transition: transform .4s ease;
+}
+
+.ip-module-intro:hover .ip-module-art > i {
+    transform: scale(1.07);
+}
+
+
+/* PRODUCTO SELECCIONADO */
+
+.ip-selected-product {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 28px;
+    background: #f4f7fb;
+    border: 1px solid #dce6f3;
+    border-radius: 15px;
+}
+
+.ip-selected-product > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ip-selected-product small {
+    color: var(--ip-gray);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.ip-selected-product strong {
+    color: var(--ip-navy);
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#seccionFormulario {
+    scroll-margin-top: calc(var(--ip-header-height) + 20px);
+}
+
+
+/* ==========================================
+   CONTROL DE INVENTARIO
+========================================== */
+
+.ip-information-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 28px;
+    background: white;
+    border: 1px solid var(--ip-border);
+    border-radius: 20px;
+}
+
+.ip-information-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    background: var(--ip-light);
+    color: var(--ip-blue);
+    border-radius: 17px;
+    font-size: 27px;
+}
+
+.ip-information-strip > div {
+    flex: 1;
+    min-width: 180px;
+}
+
+.ip-information-strip h3 {
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -.5px;
+}
+
+.ip-information-strip p {
+    margin-top: 7px;
+    color: var(--ip-gray);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ip-body .ip-stock-field input[readonly] {
+    min-height: 75px;
+    background: #f4f6f9;
+    color: var(--ip-navy);
+    font-size: 27px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.8px;
+}
+
+
+/* ==========================================
+   PROCESO DE SOLICITUDES
+========================================== */
+
+.ip-process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.ip-process-step {
+    min-width: 0;
+    padding: 25px;
+    background: #f5f5f7;
+    border-radius: 17px;
+}
+
+.ip-process-step .ip-step-number {
+    margin-bottom: 20px;
+}
+
+.ip-process-step h3 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -.5px;
+    line-height: 1.4;
+}
+
+.ip-process-step p {
+    margin-top: 10px;
+    color: var(--ip-gray);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   NUEVA SOLICITUD
+========================================== */
+
+.ip-body .ip-request-summary {
+    background: linear-gradient(150deg, #ffffff, #eaf1fa);
+}
+
+.ip-request-art {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 160px;
+    margin-bottom: 20px;
+}
+
+.ip-request-art > i {
+    display: grid;
+    place-items: center;
+    width: 110px;
+    height: 110px;
+    background: white;
+    color: var(--ip-blue);
+    border-radius: 30px;
+    font-size: 55px;
+    box-shadow: 0 12px 35px #10243f09;
+}
+
+.ip-request-summary h2 {
+    font-size: clamp(23px, 2.3vw, 32px);
+    font-weight: 650;
+    letter-spacing: -1.2px;
+    line-height: 1.25;
+}
+
+.ip-request-summary p {
+    margin-top: 15px;
+    color: var(--ip-gray);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* LINEA DE PROCESO */
+
+.ip-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.ip-timeline-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.ip-timeline-item > span {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    background: var(--ip-light);
+    color: var(--ip-blue);
+    border-radius: 12px;
+    font-size: 17px;
+}
+
+.ip-timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 35px;
+    bottom: -30px;
+    left: 19px;
+    width: 1px;
+    background: #d6e1ed;
+}
+
+.ip-timeline-item h3 {
+    padding-top: 3px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -.2px;
+}
+
+.ip-timeline-item p {
+    margin-top: 7px;
+    color: var(--ip-gray);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   MENSAJES Y VALIDACIONES
+========================================== */
+
+.ip-body .ip-feedback,
+.ip-body .mensaje {
+    margin-top: 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.ip-feedback:empty,
+.mensaje:empty {
+    display: none;
+}
+
+.ip-body .mensaje.error,
+.ip-body .ip-feedback.error,
+.ip-body .alert-danger {
+    padding: 14px 18px;
+    background: #fff0f1;
+    color: #b53647;
+    border: 1px solid #f2d9de;
+    border-radius: 12px;
+}
+
+.ip-body .mensaje.exito,
+.ip-body .ip-feedback.exito,
+.ip-body .alert-success {
+    padding: 14px 18px;
+    background: #eaf6ee;
+    color: #227448;
+    border: 1px solid #d1ead9;
+    border-radius: 12px;
+}
+
+
+/* ==========================================
+   PIE DE PAGINA
+========================================== */
+
+.ip-body .ip-footer,
+.ip-body .panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    margin-top: 5px;
+    padding: 25px 0;
+    background: transparent;
+    color: #86868b;
+    border-top: 1px solid var(--ip-border);
+    font-size: 11px;
+}
+
+.ip-footer > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ip-footer strong {
+    color: var(--ip-navy);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ip-footer span,
+.ip-footer p {
+    color: var(--ip-gray);
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   ANIMACIONES
+========================================== */
+
+@keyframes ipImagenEntrada {
+
+    from {
+        opacity: 0;
+        transform: translateX(12px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+
+}
+
+@keyframes ipFlotar {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+
+}
+
+.ip-overlay {
+    display: none;
+}
+
+
+/* ==========================================
+   PANTALLAS GRANDES
+========================================== */
+
+@media (min-width: 1600px) {
+
+    :root {
+        --ip-sidebar-width: 255px;
+    }
+
+    .ip-body .ip-main {
+        padding: 40px 48px;
+    }
+
+    .ip-hero-content {
+        padding: 40px 50px;
+    }
+
+    .ip-body .ip-company-logo.ip-logo-empresa,
+    .ip-body .ip-company-logo:has(img) {
+        height: 100px;
+        min-height: 100px;
+    }
+
+}
+
+
+/* ==========================================
+   COMPUTADORES MEDIANOS
+========================================== */
+
+@media (max-width: 1250px) {
+
+    :root {
+        --ip-sidebar-width: 220px;
+    }
+
+    .ip-body .ip-main {
+        padding: 25px;
+    }
+
+    .ip-body .ip-header {
+        padding-inline: 22px;
+    }
+
+    .ip-header-center {
+        display: none;
+    }
+
+    .ip-body .ip-company-logo.ip-logo-empresa,
+    .ip-body .ip-company-logo:has(img) {
+        width: 100%;
+        height: 80px;
+        min-height: 80px;
+        padding: 0;
+    }
+
+    .ip-body .ip-company:has(img) strong {
+        font-size: 21px;
+    }
+
+    .ip-hero-content {
+        padding: 30px;
+    }
+
+    .ip-body .ip-indicator,
+    .ip-body .proveedor-indicador,
+    .ip-quick-card {
+        padding: 20px;
+    }
+
+    .ip-product-grid,
+    .ip-body #productosResumen {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ip-editor-layout {
+        grid-template-columns:
+            minmax(0, 1.4fr)
+            minmax(240px, 1fr);
+        gap: 18px;
+    }
+
+    .ip-body .ip-editor-main,
+    .ip-body .ip-editor-side {
+        gap: 18px;
+    }
+
+    .ip-process-grid {
+        gap: 15px;
+    }
+
+    .ip-process-step {
+        padding: 20px;
+    }
+
+}
+
+
+/* ==========================================
+   PANTALLAS MEDIANAS
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .ip-indicators,
+    .ip-body .proveedor-indicadores,
+    .ip-quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ip-analysis {
+        grid-template-columns: 1fr;
+    }
+
+    .ip-body .ip-hero h2 {
+        font-size: 36px;
+    }
+
+    .ip-body .ip-catalog-banner {
+        padding: 28px;
+    }
+
+    .ip-catalog-banner-content h2 {
+        font-size: 30px;
+    }
+
+    .ip-editor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .ip-body .ip-editor-side {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .ip-preview {
+        max-height: 300px;
+    }
+
+    .ip-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================
+   TABLETAS
+========================================== */
+
+@media (max-width: 850px) {
+
+    .ip-body .ip-layout,
+    .ip-body.ip-menu-cerrado .ip-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ip-body .ip-sidebar,
+    .ip-body.ip-menu-cerrado .ip-sidebar {
+        position: fixed;
+        z-index: 110;
+        top: var(--ip-header-height);
+        left: 0;
+        width: min(280px, 86vw);
+        height: calc(100vh - var(--ip-header-height));
+        height: calc(100dvh - var(--ip-header-height));
+        padding: 20px 15px;
+        background: white;
+        border-right: 1px solid var(--ip-border);
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition: transform .3s, visibility .3s;
+    }
+
+    .ip-body.ip-menu-movil .ip-sidebar {
+        visibility: visible;
+        transform: translateX(0);
+        box-shadow: 10px 0 30px #10243f12;
+    }
+
+    .ip-overlay:not([hidden]) {
+        position: fixed;
+        display: block;
+        z-index: 105;
+        inset: var(--ip-header-height) 0 0;
+        background: #10243f55;
+    }
+
+    .ip-body .ip-company-logo.ip-logo-empresa,
+    .ip-body .ip-company-logo:has(img) {
+        height: 100px;
+        min-height: 100px;
+    }
+
+    .ip-body .ip-main {
+        padding: 24px;
+    }
+
+    .ip-fecha,
+    .ip-header-separator {
+        display: none;
+    }
+
+    .ip-body .ip-card,
+    .ip-body .panel-card {
+        padding: 23px;
+    }
+
+    .ip-hero-content {
+        padding: 28px;
+    }
+
+    .ip-catalog-shortcuts {
+        gap: 15px;
+    }
+
+}
+
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    :root {
+        --ip-header-height: 65px;
+    }
+
+    /* ENCABEZADO */
+
+    .ip-body .ip-header {
+        padding: 10px 15px;
+        gap: 12px;
+    }
+
+    .ip-header-left,
+    .ip-header-right {
+        gap: 10px;
+    }
+
+    .ip-icon-button {
+        width: 36px;
+        height: 36px;
+    }
+
+    .ip-logo {
+        gap: 8px;
+    }
+
+    .ip-logo img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .ip-logo strong {
+        font-size: 19px;
+        letter-spacing: 1.6px;
+    }
+
+    .ip-logo span {
+        font-size: 8px;
+    }
+
+    .ip-account-info {
+        display: none;
+    }
+
+    .ip-avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    body.ip-body #logoProveedorHeader:has(img),
+    body.ip-body #logoProveedorHeader.ip-avatar-empresa {
+        width: 65px !important;
+        min-width: 65px !important;
+        height: 32px !important;
+        min-height: 32px !important;
+    }
+
+
+    /* CONTENIDO */
+
+    .ip-body .ip-main {
+        padding: 20px 15px;
+    }
+
+    .ip-body .ip-content {
+        gap: 22px;
+    }
+
+    .ip-body .ip-page-heading h1,
+    .ip-body .panel-heading h1 {
+        font-size: 31px;
+        letter-spacing: -1.2px;
+    }
+
+    .ip-body .ip-page-heading p,
+    .ip-body .panel-heading p {
+        font-size: 13px;
+    }
+
+    .ip-page-heading > .ip-button {
+        width: 100%;
+    }
+
+
+    /* PORTADA */
+
+    .ip-body .ip-hero {
+        grid-template-columns: 1fr;
+        border-radius: 20px;
+    }
+
+    .ip-hero-content {
+        padding: 28px 24px;
+    }
+
+    .ip-body .ip-hero h2 {
+        font-size: 35px;
+        letter-spacing: -1.5px;
+    }
+
+    .ip-hero-visual {
+        min-height: 250px;
+    }
+
+    .ip-hero-visual > img {
+        height: 250px;
+        padding: 35px 30px 65px;
+    }
+
+
+    /* INDICADORES */
+
+    .ip-indicators,
+    .ip-body .proveedor-indicadores,
+    .ip-quick-grid {
+        gap: 12px;
+    }
+
+    .ip-body .ip-indicator,
+    .ip-body .proveedor-indicador,
+    .ip-body .ip-quick-card {
+        padding: 18px;
+        border-radius: 17px;
+    }
+
+    .ip-indicator > strong,
+    .proveedor-indicador strong {
+        font-size: 30px;
+    }
+
+    .ip-indicator small {
+        font-size: 10px;
+    }
+
+
+    /* TARJETAS */
+
+    .ip-body .ip-card,
+    .ip-body .panel-card {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+
+    .ip-body .ip-card-header h2 {
+        font-size: 19px;
+    }
+
+
+    /* CATALOGO */
+
+    .ip-product-grid,
+    .ip-body #productosResumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .ip-body .ip-product,
+    .ip-body .proveedor-producto {
+        border-radius: 17px;
+    }
+
+    .ip-body .ip-product-image,
+    .ip-body .proveedor-producto-imagen {
+        padding: 15px;
+    }
+
+    .ip-product-content,
+    .proveedor-producto-info {
+        padding: 15px;
+    }
+
+    .ip-product-content h3,
+    .proveedor-producto-info h3 {
+        font-size: 15px;
+    }
+
+    .ip-product-content > strong,
+    .proveedor-producto-info > strong {
+        font-size: 20px;
+    }
+
+    .ip-body .ip-catalog-banner {
+        grid-template-columns: 1fr;
+        padding: 26px 23px;
+        gap: 18px;
+        border-radius: 20px;
+    }
+
+    .ip-catalog-banner-content h2 {
+        font-size: 29px;
+    }
+
+    .ip-catalog-decoration {
+        min-height: 110px;
+    }
+
+    .ip-decoration-circle {
+        width: 95px;
+        height: 95px;
+        font-size: 45px;
+    }
+
+    .ip-decoration-small {
+        right: 25%;
+    }
+
+    .ip-decoration-small.second {
+        left: 25%;
+    }
+
+
+    /* BUSCADORES */
+
+    .ip-body .toolbar,
+    .ip-catalog-toolbar,
+    .ip-filter-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ip-body .toolbar input[type="search"],
+    .ip-search,
+    .ip-filter-toolbar .ip-search {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .ip-catalog-toolbar .ip-button {
+        width: 100%;
+    }
+
+    .ip-filter-group {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ip-body .ip-filter-group select,
+    .ip-filter-group button {
+        width: 100%;
+        min-width: 0;
+    }
+
+
+    /* TABLAS */
+
+    .ip-body .panel-table,
+    .ip-body .ip-table {
+        font-size: 12px;
+    }
+
+    .ip-body .panel-table th,
+    .ip-body .ip-table th,
+    .ip-body .panel-table td,
+    .ip-body .ip-table td {
+        padding: 13px 12px;
+    }
+
+
+    /* ACCESOS */
+
+    .ip-catalog-shortcuts {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .ip-shortcut {
+        padding: 20px;
+    }
+
+
+    /* FORMULARIOS */
+
+    .ip-body .form-grid {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+
+    .ip-body .form-group input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .ip-body .form-group select,
+    .ip-body .form-group textarea {
+        font-size: 16px;
+    }
+
+    .ip-editor-layout {
+        gap: 18px;
+    }
+
+    .ip-body .ip-editor-side {
+        grid-template-columns: 1fr;
+    }
+
+    .ip-form-section-heading {
+        gap: 12px;
+        padding-bottom: 19px;
+        margin-bottom: 22px;
+    }
+
+    .ip-form-section-heading h2 {
+        font-size: 18px;
+    }
+
+    .ip-step-number {
+        width: 36px;
+        height: 36px;
+        font-size: 12px;
+    }
+
+    .ip-preview {
+        aspect-ratio: 4 / 3;
+    }
+
+    .ip-body .form-actions,
+    .ip-form-bottom,
+    .ip-form-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .ip-form-bottom {
+        padding: 22px 18px;
+    }
+
+    .ip-form-bottom > div:first-child {
+        min-width: 0;
+    }
+
+    .ip-body .form-actions .panel-btn,
+    .ip-body .form-actions .ip-button,
+    .ip-form-buttons .panel-btn,
+    .ip-form-buttons .ip-button {
+        width: 100%;
+    }
+
+
+    /* PRECIOS */
+
+    .ip-module-intro {
+        grid-template-columns: 1fr;
+        padding: 27px 23px;
+        gap: 15px;
+        border-radius: 20px;
+    }
+
+    .ip-module-intro h2 {
+        font-size: 30px;
+        letter-spacing: -1.2px;
+    }
+
+    .ip-module-art {
+        min-height: 115px;
+    }
+
+    .ip-module-art::before {
+        width: 110px;
+        height: 110px;
+    }
+
+    .ip-module-art > i {
+        font-size: 55px;
+    }
+
+    .ip-selected-product {
+        padding: 15px;
+    }
+
+
+    /* INVENTARIO */
+
+    .ip-information-strip {
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .ip-information-strip > div {
+        min-width: 130px;
+    }
+
+    .ip-information-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+
+    /* SOLICITUDES */
+
+    .ip-process-step {
+        padding: 22px;
+    }
+
+    .ip-request-summary h2 {
+        font-size: 28px;
+    }
+
+    .ip-body .ip-stock-field input[readonly] {
+        font-size: 25px;
+    }
+
+
+    /* PIE DE PAGINA */
+
+    .ip-body .ip-footer,
+    .ip-body .panel-footer {
+        justify-content: center;
+        text-align: center;
+    }
+
+}
+
+
+/* ==========================================
+   CELULARES PEQUENOS
+========================================== */
+
+@media (max-width: 360px) {
+
+    .ip-indicators,
+    .ip-body .proveedor-indicadores,
+    .ip-quick-grid,
+    .ip-product-grid,
+    .ip-body #productosResumen {
+        grid-template-columns: 1fr;
+    }
+
+    .ip-logo span {
+        display: none;
+    }
+
+    .ip-avatar:not(:has(img)) {
+        display: none;
+    }
+
+    .ip-body .ip-page-heading h1,
+    .ip-body .panel-heading h1 {
+        font-size: 28px;
+    }
+
+    .ip-body .ip-hero h2 {
+        font-size: 30px;
+    }
+
+    .ip-body .ip-main {
+        padding: 16px 12px;
+    }
+
+}
+
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ip-body *,
+    .ip-body *::before,
+    .ip-body *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+    /* ==========================================
+   IDENTIDAD CORPORATIVA OFFI-ESCO
+========================================== */
+
+/* CONTENEDOR DEL LOGOTIPO LATERAL */
+
+.ip-body .ip-company-logo:has(img[src*="offiesco.png"]) {
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    height: 90px !important;
+    min-height: 90px !important;
+
+    padding: 12px !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #eeeeee !important;
+    border-radius: 14px !important;
+
+    overflow: hidden;
+
+}
+
+
+/* IMAGEN LATERAL OFFI-ESCO */
+
+.ip-body .ip-company-logo img[src*="offiesco.png"] {
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    object-fit: contain !important;
+    object-position: center !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+}
+
+
+/* LOGOTIPO SUPERIOR OFFI-ESCO */
+
+.ip-body .ip-header .ip-avatar:has(img[src*="offiesco.png"]) {
+
+    background: transparent !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+}
+
+
+/* IMAGEN SUPERIOR OFFI-ESCO */
+
+.ip-body .ip-header .ip-avatar img[src*="offiesco.png"] {
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: contain !important;
+    object-position: center !important;
+
+}
+
+}

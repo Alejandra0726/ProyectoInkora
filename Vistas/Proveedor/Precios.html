@@ -2,11 +2,8 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Gestión de precios | INKORA</title>
 
@@ -16,60 +13,296 @@
     <link rel="stylesheet"
           href="../../Assets/css/proveedor.css">
 
+    <link rel="stylesheet"
+          href="../../Assets/css/proveedor-premium.css?v=7">
 </head>
 
-<body class="proveedor">
+<body class="ip-body">
 
-    <div class="panel-layout">
+    <div class="ip-layout">
 
-        <aside class="panel-sidebar"
-               id="menuProveedor">
-        </aside>
+        <aside class="ip-sidebar" id="menuProveedor"></aside>
 
-        <main class="panel-main">
+        <main class="ip-main">
 
-            <header class="panel-topbar">
+            <div class="ip-content">
 
-                <strong>Gestión de precios</strong>
+                <!-- ENCABEZADO -->
 
-                <span id="nombreProveedor"></span>
+                <section class="ip-page-heading">
 
-            </header>
+                    <div>
 
-            <div class="panel-content">
+                        <span class="ip-eyebrow">
+                            GESTIÓN COMERCIAL
+                        </span>
 
-                <div class="panel-heading">
+                        <h1>Gestión de precios.</h1>
 
-                    <span>GESTIÓN COMERCIAL</span>
-
-                    <h1>Gestión de precios</h1>
-
-                    <p>
-                        Consulta y actualiza los precios
-                        de tus productos.
-                    </p>
-
-                </div>
-
-
-                <!-- LISTADO DE PRECIOS -->
-
-                <section class="panel-card">
-
-                    <h2>Precios actuales</h2>
-
-                    <div class="toolbar">
-
-                        <input type="search"
-                               id="buscarProducto"
-                               placeholder="Buscar producto..."
-                               aria-label="Buscar producto">
+                        <p>
+                            Administra los precios de compra y venta
+                            de tus productos con claridad y precisión.
+                        </p>
 
                     </div>
 
-                    <div class="table-container">
+                    <a href="Productos.html"
+                       class="ip-button ip-secondary">
 
-                        <table class="panel-table">
+                        <i class="bi bi-box-seam"></i>
+
+                        Ver catálogo
+
+                    </a>
+
+                </section>
+
+
+                <!-- PRESENTACION COMERCIAL -->
+
+                <section class="ip-module-intro">
+
+                    <div>
+
+                        <span class="ip-eyebrow">
+                            CONTROL COMERCIAL
+                        </span>
+
+                        <h2>El valor de tus productos.</h2>
+
+                        <p>
+                            Mantén actualizados los precios de
+                            <strong data-nombre-proveedor>tu marca</strong>
+                            y administra tu catálogo comercial.
+                        </p>
+
+                    </div>
+
+                    <div class="ip-module-art">
+
+                        <i class="bi bi-tags"></i>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FORMULARIO DE ACTUALIZACION -->
+
+                <section class="ip-card panel-card"
+                         id="seccionFormulario"
+                         hidden>
+
+                    <div class="ip-card-header">
+
+                        <div>
+
+                            <span class="ip-eyebrow">
+                                EDICIÓN COMERCIAL
+                            </span>
+
+                            <h2>Actualizar precios</h2>
+
+                            <p>
+                                Modifica los valores del producto seleccionado.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-pencil-square"></i>
+
+                    </div>
+
+                    <div class="ip-selected-product">
+
+                        <span class="ip-shortcut-icon">
+
+                            <i class="bi bi-box-seam"></i>
+
+                        </span>
+
+                        <div>
+
+                            <small>PRODUCTO SELECCIONADO</small>
+
+                            <strong id="productoSeleccionado"></strong>
+
+                        </div>
+
+                    </div>
+
+                    <form id="FormPrecios">
+
+                        <input type="hidden" id="id_producto">
+
+
+                        <!-- PRECIOS ANTERIORES -->
+
+                        <div class="ip-form-subtitle">
+
+                            <h3>Valores actuales</h3>
+
+                            <p>Información registrada en el sistema.</p>
+
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="compraActual">
+                                    Precio de compra actual
+                                </label>
+
+                                <input type="text"
+                                       id="compraActual"
+                                       readonly>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="ventaActual">
+                                    Precio de venta actual
+                                </label>
+
+                                <input type="text"
+                                       id="ventaActual"
+                                       readonly>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- NUEVOS PRECIOS -->
+
+                        <div class="ip-form-subtitle">
+
+                            <h3>Nuevos valores</h3>
+
+                            <p>Ingresa los precios actualizados en COP.</p>
+
+                        </div>
+
+
+                            <div class="form-group">
+
+                                <label for="precio_compra">
+                                    Nuevo precio de compra
+                                </label>
+
+                                <div class="ip-input-prefix">
+
+                                    <span>$</span>
+
+                                    <input type="number"
+                                           id="precio_compra"
+                                           min="0"
+                                           max="99999999.99"
+                                           step="0.01"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="precio_venta">
+                                    Nuevo precio de venta
+                                </label>
+
+                                <div class="ip-input-prefix">
+
+                                    <span>$</span>
+
+                                    <input type="number"
+                                           id="precio_venta"
+                                           min="0"
+                                           max="99999999.99"
+                                           step="0.01"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="button"
+                                    class="panel-btn secondary ip-secondary"
+                                    id="btnCancelar">
+
+                                Cancelar
+
+                            </button>
+
+                            <button type="submit"
+                                    class="panel-btn ip-primary"
+                                    id="btnGuardar">
+
+                                <i class="bi bi-check2"></i>
+
+                                Guardar precios
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- LISTADO -->
+
+                <section class="ip-card panel-card">
+
+                    <div class="ip-card-header">
+
+                        <div>
+
+                            <h2>Precios actuales</h2>
+
+                            <p>
+                                Consulta y actualiza tus valores comerciales.
+                            </p>
+
+                        </div>
+
+                        <span class="ip-module-label">
+
+                            <i class="bi bi-currency-dollar"></i>
+
+                            Pesos colombianos
+
+                        </span>
+
+                    </div>
+
+                    <div class="toolbar">
+
+                        <div class="ip-search">
+
+                            <i class="bi bi-search"></i>
+
+                            <input type="search"
+                                   id="buscarProducto"
+                                   placeholder="Buscar un producto..."
+                                   aria-label="Buscar producto">
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-container ip-table-container">
+
+                        <table class="panel-table ip-table ip-table-prices">
 
                             <thead>
 
@@ -99,124 +332,17 @@
 
                     </div>
 
-                    <p id="mensajePrecios" role="status"></p>
+                    <p id="mensajePrecios"
+                       class="ip-feedback"
+                       role="status"></p>
 
                 </section>
 
+                <footer class="ip-footer">
 
-                <!-- FORMULARIO DE ACTUALIZACION -->
+                    <strong>INKORA</strong>
 
-                <section class="panel-card"
-                         id="seccionFormulario"
-                         hidden>
-
-                    <h2>Actualizar precios</h2>
-
-                    <p>
-
-                        Producto seleccionado:
-
-                        <strong id="productoSeleccionado"></strong>
-
-                    </p>
-
-                    <form id="FormPrecios">
-
-                        <input type="hidden"
-                               id="id_producto">
-
-                        <div class="form-grid">
-
-                            <div class="form-group">
-
-                                <label for="compraActual">
-                                    Precio de compra actual
-                                </label>
-
-                                <input type="text"
-                                       id="compraActual"
-                                       readonly>
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="ventaActual">
-                                    Precio de venta actual
-                                </label>
-
-                                <input type="text"
-                                       id="ventaActual"
-                                       readonly>
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="precio_compra">
-                                    Nuevo precio de compra
-                                </label>
-
-                                <input type="number"
-                                       id="precio_compra"
-                                       min="0"
-                                       max="99999999.99"
-                                       step="0.01"
-                                       required>
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="precio_venta">
-                                    Nuevo precio de venta
-                                </label>
-
-                                <input type="number"
-                                       id="precio_venta"
-                                       min="0"
-                                       max="99999999.99"
-                                       step="0.01"
-                                       required>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="form-actions">
-
-                            <button type="submit"
-                                    class="panel-btn"
-                                    id="btnGuardar">
-
-                                <i class="bi bi-check-circle"></i>
-
-                                Guardar precios
-
-                            </button>
-
-                            <button type="button"
-                                    class="panel-btn secondary"
-                                    id="btnCancelar">
-
-                                Cancelar
-
-                            </button>
-
-                        </div>
-
-                    </form>
-
-                </section>
-
-
-                <footer class="panel-footer">
-
-                    © 2026 INKORA · Proveedores
+                    <p>Gestión comercial</p>
 
                 </footer>
 
@@ -226,7 +352,9 @@
 
     </div>
 
-    <script src="../../Controlador/VistasProveedor.js"></script>
+    <script src="../../Controlador/VistasProveedor.js?v=7"></script>
+
+    <script src="../../Controlador/Precios.js"></script>
 
     <script src="../../Controlador/Precios.js"></script>
 

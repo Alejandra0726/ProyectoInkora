@@ -2,11 +2,8 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Mis solicitudes | INKORA</title>
 
@@ -16,155 +13,239 @@
     <link rel="stylesheet"
           href="../../Assets/css/proveedor.css">
 
+    <link rel="stylesheet"
+          href="../../Assets/css/proveedor-premium.css?v=7">
 </head>
 
-<body class="proveedor">
+<body class="ip-body">
 
-    <div class="panel-layout">
+    <div class="ip-layout">
 
-        <aside class="panel-sidebar"
-               id="menuProveedor">
-        </aside>
+        <aside class="ip-sidebar" id="menuProveedor"></aside>
 
-        <main class="panel-main">
+        <main class="ip-main">
 
-            <header class="panel-topbar">
+            <div class="ip-content">
 
-                <strong>Solicitudes de reposición</strong>
+                <!-- ENCABEZADO -->
 
-                <span id="nombreProveedor"></span>
+                <section class="ip-page-heading">
 
-            </header>
+                    <div>
 
-            <div class="panel-content">
+                        <span class="ip-eyebrow">
+                            GESTIÓN DE REPOSICIÓN
+                        </span>
 
-                <div class="panel-heading">
+                        <h1>Mis solicitudes.</h1>
 
-                    <span>GESTIÓN DE REPOSICIÓN</span>
+                        <p>
+                            Consulta, organiza y realiza seguimiento
+                            a tus solicitudes de reposición.
+                        </p>
 
-                    <h1>Mis solicitudes</h1>
+                    </div>
 
-                    <p>
-                        Consulta el estado de las solicitudes enviadas.
-                    </p>
+                    <a href="NuevaSolicitud.html"
+                       class="ip-button ip-primary">
 
-                </div>
+                        <i class="bi bi-plus-lg"></i>
+
+                        Nueva solicitud
+
+                    </a>
+
+                </section>
 
 
                 <!-- INDICADORES -->
 
-                <div class="proveedor-indicadores">
+                <section class="ip-indicators">
 
-                    <article class="proveedor-indicador">
+                    <article class="ip-indicator">
 
-                        <i class="bi bi-clipboard"></i>
+                        <div class="ip-indicator-top">
 
-                        <div>
-                            <p>Total solicitudes</p>
-                            <strong id="totalSolicitudes">—</strong>
+                            <span class="ip-indicator-icon blue">
+
+                                <i class="bi bi-clipboard"></i>
+
+                            </span>
+
                         </div>
+
+                        <p>Total solicitudes</p>
+
+                        <strong id="totalSolicitudes">—</strong>
+
+                        <small>Solicitudes registradas</small>
 
                     </article>
 
-                    <article class="proveedor-indicador">
 
-                        <i class="bi bi-clock-history"></i>
+                    <article class="ip-indicator">
+
+                        <div class="ip-indicator-top">
+
+                            <span class="ip-indicator-icon orange">
+
+                                <i class="bi bi-clock-history"></i>
+
+                            </span>
+
+                        </div>
+
+                        <i class="bi bi-clipboard"></i>
+
+                        <strong id="totalPendientes">—</strong>
+
+                        <small>En espera de respuesta</small>
+
+                    </article>
+
+
+                    <article class="ip-indicator">
+
+                        <div class="ip-indicator-top">
+
+                            <span class="ip-indicator-icon green">
+
+                                <i class="bi bi-check-circle"></i>
+
+                            </span>
+
+                        </div>
 
                         <div>
                             <p>Pendientes</p>
                             <strong id="totalPendientes">—</strong>
                         </div>
 
+                        <strong id="totalAprobadas">—</strong>
+
+                        <small>Solicitudes aceptadas</small>
+
                     </article>
 
-                    <article class="proveedor-indicador">
 
-                        <i class="bi bi-check-circle"></i>
+                    <article class="ip-indicator">
 
-                        <div>
-                            <p>Aprobadas</p>
-                            <strong id="totalAprobadas">—</strong>
+                        <div class="ip-indicator-top">
+
+                            <span class="ip-indicator-icon red">
+
+                                <i class="bi bi-x-circle"></i>
+
+                            </span>
+
                         </div>
 
-                    </article>
+                        <p>Rechazadas</p>
 
-                    <article class="proveedor-indicador">
+                        <strong id="totalRechazadas">—</strong>
 
-                        <i class="bi bi-x-circle"></i>
-
-                        <div>
-                            <p>Rechazadas</p>
-                            <strong id="totalRechazadas">—</strong>
-                        </div>
+                        <small>Solicitudes no aprobadas</small>
 
                     </article>
 
-                </div>
+                </section>
 
 
                 <!-- HISTORIAL -->
 
-                <section class="panel-card">
+                <section class="ip-card panel-card">
 
-                    <div class="proveedor-seccion-titulo">
+                    <div class="ip-card-header">
 
-                        <h2>Historial de solicitudes</h2>
+                        <div>
 
-                        <a href="NuevaSolicitud.html"
-                           class="panel-btn">
+                            <h2>Historial de solicitudes</h2>
 
-                            <i class="bi bi-plus-circle"></i>
+                            <p>
+                                Consulta el detalle y la respuesta
+                                de cada solicitud enviada.
+                            </p>
 
-                            Nueva solicitud
+                        </div>
 
-                        </a>
+                        <span class="ip-module-label">
 
-                    </div>
+                            <i class="bi bi-clock-history"></i>
 
+                            Historial
 
-                    <div class="toolbar">
-
-                        <input type="search"
-                               id="buscarSolicitud"
-                               placeholder="Buscar producto...">
-
-                        <select id="filtroEstado">
-
-                            <option value="todos">
-                                Todos los estados
-                            </option>
-
-                            <option value="pendiente">
-                                Pendientes
-                            </option>
-
-                            <option value="aprobado">
-                                Aprobadas
-                            </option>
-
-                            <option value="rechazado">
-                                Rechazadas
-                            </option>
-
-                        </select>
+                        </span>
 
                     </div>
 
 
-                    <div class="table-container">
+                    <!-- FILTROS -->
 
-                        <table class="panel-table">
+                    <div class="toolbar ip-filter-toolbar">
+
+                        <div class="ip-search">
+
+                            <i class="bi bi-search"></i>
+
+                            <input type="search"
+                                   id="buscarSolicitud"
+                                   placeholder="Buscar por producto..."
+                                   aria-label="Buscar solicitud">
+
+                        </div>
+
+                        <div class="ip-filter-group">
+
+                            <select id="filtroEstado"
+                                    aria-label="Filtrar solicitudes">
+
+                                <option value="todos">
+                                    Todos los estados
+                                </option>
+
+                                <option value="pendiente">
+                                    Pendientes
+                                </option>
+
+                                <option value="aprobado">
+                                    Aprobadas
+                                </option>
+
+                                <option value="rechazado">
+                                    Rechazadas
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TABLA -->
+
+                    <div class="table-container ip-table-container">
+
+                        <table class="panel-table ip-table ip-table-requests">
 
                             <thead>
 
                                 <tr>
+
                                     <th>ID</th>
+
                                     <th>Fecha</th>
+
                                     <th>Producto</th>
+
                                     <th>Cantidad</th>
+
                                     <th>Observación</th>
+
                                     <th>Estado</th>
+
                                     <th>Respuesta</th>
+
                                 </tr>
 
                             </thead>
@@ -177,14 +258,83 @@
 
                     </div>
 
-                    <p id="mensajeSolicitudes"></p>
+                    <p id="mensajeSolicitudes"
+                       class="ip-feedback"
+                       role="status"></p>
 
                 </section>
 
 
-                <footer class="panel-footer">
+                <!-- INFORMACION DEL PROCESO -->
 
-                    © 2026 INKORA · Proveedores
+                <section class="ip-card">
+
+                    <div class="ip-card-header">
+
+                        <div>
+
+                            <h2>¿Cómo funciona la reposición?</h2>
+
+                            <p>
+                                Mantén el control de tus solicitudes.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="ip-process-grid">
+
+                        <article class="ip-process-step">
+
+                            <span class="ip-step-number">01</span>
+
+                            <h3>Envía tu solicitud.</h3>
+
+                            <p>
+                                Selecciona el producto e indica
+                                la cantidad necesaria.
+                            </p>
+
+                        </article>
+
+                        <article class="ip-process-step">
+
+                            <span class="ip-step-number">02</span>
+
+                            <h3>Revisión administrativa.</h3>
+
+                            <p>
+                                El administrador consulta
+                                la información enviada.
+                            </p>
+
+                        </article>
+
+                        <article class="ip-process-step">
+
+                            <span class="ip-step-number">03</span>
+
+                            <h3>Consulta la respuesta.</h3>
+
+                            <p>
+                                Revisa el estado y la respuesta
+                                desde tu historial.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <p id="mensajeSolicitudes"></p>
+
+                </section>
+
+                <footer class="ip-footer">
+
+                    <strong>INKORA</strong>
+
+                    <p>Gestión de reposición</p>
 
                 </footer>
 
@@ -194,7 +344,9 @@
 
     </div>
 
-    <script src="../../Controlador/VistasProveedor.js"></script>
+    <script src="../../Controlador/VistasProveedor.js?v=7"></script>
+
+    <script src="../../Controlador/SolicitudesProveedor.js"></script>
 
     <script src="../../Controlador/SolicitudesProveedor.js"></script>
 

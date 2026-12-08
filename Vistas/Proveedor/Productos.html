@@ -2,11 +2,8 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Mis productos | INKORA</title>
 
@@ -16,66 +13,81 @@
     <link rel="stylesheet"
           href="../../Assets/css/proveedor.css">
 
+    <link rel="stylesheet"
+          href="../../Assets/css/proveedor-premium.css?v=6">
 </head>
 
-<body class="proveedor">
+<body class="ip-body">
 
-    <div class="panel-layout">
+    <div class="ip-layout">
 
-        <aside class="panel-sidebar"
-               id="menuProveedor">
-        </aside>
+        <aside id="menuProveedor" class="ip-sidebar"></aside>
 
-        <main class="panel-main">
+        <main class="ip-main">
 
-            <header class="panel-topbar">
+            <div class="ip-content">
 
-                <strong>Gestión de productos</strong>
+                <section class="ip-page-heading">
 
-                <span id="nombreProveedor"></span>
+                    <div>
+                        <span class="ip-eyebrow">CATÁLOGO COMERCIAL</span>
 
-            </header>
+                        <h1>Mis productos.</h1>
 
-            <div class="panel-content">
+                        <p>
+                            Administra y organiza el catálogo de
+                            <strong data-nombre-proveedor>tu marca</strong>.
+                        </p>
+                    </div>
 
-                <div class="panel-heading">
+                    <a href="CrearProducto.html"
+                       class="ip-button ip-primary">
+                        <i class="bi bi-plus-lg"></i>
+                        Nuevo producto
+                    </a>
 
-                    <span>MI CATÁLOGO</span>
+                </section>
 
-                    <h1>Mis productos</h1>
+                <section class="ip-card panel-card ip-catalog-table-card">
 
-                    <p>
-                        Administra los productos asociados a tu marca.
-                    </p>
+                    <div class="ip-card-header">
 
-                </div>
+                        <div>
+                            <h2>Catálogo registrado</h2>
+                            <p>Consulta los detalles de cada producto.</p>
+                        </div>
 
-                <section class="panel-card">
+                        <span class="ip-module-label">
+                            <i class="bi bi-box-seam"></i>
+                            Mi catálogo
+                        </span>
 
-                    <div class="toolbar">
+                    </div>
 
-                        <input type="search"
-                               id="buscarProducto"
-                               placeholder="Buscar producto..."
-                               aria-label="Buscar producto">
+                    <div class="toolbar ip-catalog-toolbar">
 
-                        <a href="CrearProducto.html"
-                           class="panel-btn">
+                        <div class="ip-search">
+                            <i class="bi bi-search"></i>
 
-                            <i class="bi bi-plus-circle"></i>
+                            <input type="search"
+                                   id="buscarProducto"
+                                   placeholder="Buscar un producto..."
+                                   aria-label="Buscar producto">
+                        </div>
 
-                            Nuevo producto
-
+                        <a href="Precios.html"
+                           class="ip-button ip-secondary">
+                            <i class="bi bi-tags"></i>
+                            Gestionar precios
                         </a>
 
                     </div>
 
-                    <div class="table-container">
+                    <div class="ip-table-container table-container">
 
-                        <table class="panel-table">
+                        <table class="ip-table ip-product-table panel-table">
 
                             <thead>
-
                                 <tr>
 
                                     <th>ID</th>
@@ -86,13 +98,15 @@
                                     <th>Stock</th>
                                     <th>Estado</th>
                                     <th>Acciones</th>
-
                                 </tr>
-
                             </thead>
 
                             <tbody id="listaProductos">
-
+                                <tr>
+                                    <td colspan="8" class="ip-table-empty">
+                                        Cargando catálogo...
+                                    </td>
+                                </tr>
                             </tbody>
 
                         </table>
@@ -101,10 +115,43 @@
 
                 </section>
 
-                <footer class="panel-footer">
+                <section class="ip-catalog-shortcuts">
 
-                    © 2026 INKORA · Proveedores
+                    <a href="StockBajo.html" class="ip-shortcut">
 
+                        <span class="ip-shortcut-icon">
+                            <i class="bi bi-boxes"></i>
+                        </span>
+
+                        <div>
+                            <strong>Control de existencias</strong>
+                            <p>Consulta los productos que requieren atención.</p>
+                        </div>
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    <a href="Solicitudes.html" class="ip-shortcut">
+
+                        <span class="ip-shortcut-icon">
+                            <i class="bi bi-clipboard-check"></i>
+                        </span>
+
+                        <div>
+                            <strong>Gestión de reposición</strong>
+                            <p>Consulta tus solicitudes comerciales.</p>
+                        </div>
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </section>
+
+                <footer class="ip-footer">
+                    <strong>INKORA</strong>
+                    <p>Gestión comercial</p>
                 </footer>
 
             </div>
@@ -113,10 +160,10 @@
 
     </div>
 
-    <script src="../../Controlador/VistasProveedor.js"></script>
+    <script src="../../Controlador/VistasProveedor.js?v=6"></script>
+    <script src="../../Controlador/ProductosProveedor.js"></script>
 
     <script src="../../Controlador/ProductosProveedor.js"></script>
 
 </body>
-
 </html>
