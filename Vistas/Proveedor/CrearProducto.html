@@ -2,11 +2,8 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Gestionar producto | INKORA</title>
 
@@ -16,211 +13,419 @@
     <link rel="stylesheet"
           href="../../Assets/css/proveedor.css">
 
+    <link rel="stylesheet"
+          href="../../Assets/css/proveedor-premium.css?v=7">
 </head>
 
-<body class="proveedor">
+<body class="ip-body">
 
-    <div class="panel-layout">
+    <div class="ip-layout">
 
-        <aside class="panel-sidebar"
-               id="menuProveedor">
-        </aside>
+        <aside class="ip-sidebar" id="menuProveedor"></aside>
 
-        <main class="panel-main">
+        <main class="ip-main">
 
-            <header class="panel-topbar">
+            <div class="ip-content">
 
-                <strong>Gestión de productos</strong>
+                <!-- ENCABEZADO -->
 
-                <span id="nombreProveedor"></span>
+                <section class="ip-page-heading">
 
-            </header>
+                    <div>
 
-            <div class="panel-content">
+                        <span class="ip-eyebrow">
+                            GESTIÓN COMERCIAL
+                        </span>
 
-                <div class="panel-heading">
+                        <h1 id="tituloProducto">Nuevo producto</h1>
 
-                    <span>GESTIÓN DE PRODUCTOS</span>
+                        <p>
+                            Cada gran catálogo comienza con un producto.
+                            Administra su información desde un solo lugar.
+                        </p>
 
-                    <h1 id="tituloProducto">Nuevo producto</h1>
+                    </div>
 
-                    <p>Administra la información de tus productos.</p>
+                    <a href="Productos.html"
+                       class="ip-button ip-secondary">
 
-                </div>
+                        <i class="bi bi-arrow-left"></i>
+                        Volver al catálogo
 
-                <section class="panel-card">
+                    </a>
 
-                    <h2>Información general</h2>
-
-                    <form id="FormProductoProveedor">
-
-                        <div class="form-grid">
-
-                            <div class="form-group">
-
-                                <label for="nombre">
-                                    Nombre del producto
-                                </label>
-
-                                <input type="text"
-                                       id="nombre"
-                                       maxlength="100"
-                                       required>
-
-                            </div>
+                </section>
 
 
-                            <div class="form-group">
+                <!-- FORMULARIO -->
 
-                                <label for="id_categoria">
-                                    Categoría
-                                </label>
+                <form id="FormProductoProveedor">
 
-                                <select id="id_categoria" required>
+                    <div class="ip-editor-layout">
 
-                                    <option value="">
-                                        Seleccionar categoría
-                                    </option>
+                        <!-- COLUMNA PRINCIPAL -->
 
-                                </select>
+                        <div class="ip-editor-main">
 
-                            </div>
+                            <!-- INFORMACION GENERAL -->
 
+                            <section class="ip-card">
 
-                            <div class="form-group">
+                                <div class="ip-form-section-heading">
 
-                                <label for="precio_compra">
-                                    Precio de compra
-                                </label>
+                                    <span class="ip-step-number">01</span>
 
-                                <input type="number"
-                                       id="precio_compra"
-                                       min="0"
-                                       max="99999999.99"
-                                       step="0.01"
-                                       required>
+                                    <div>
 
-                            </div>
+                                        <h2>Información general</h2>
 
+                                        <p>
+                                            Define la identidad de tu producto.
+                                        </p>
 
-                            <div class="form-group">
+                                    </div>
 
-                                <label for="precio_venta">
-                                    Precio de venta
-                                </label>
+                                </div>
 
-                                <input type="number"
-                                       id="precio_venta"
-                                       min="0"
-                                       max="99999999.99"
-                                       step="0.01"
-                                       required>
+                                <div class="form-grid">
 
-                            </div>
+                                    <div class="form-group full">
 
+                                        <label for="nombre">
+                                            Nombre del producto
+                                        </label>
 
-                            <div class="form-group">
+                                        <input type="text"
+                                               id="nombre"
+                                               maxlength="100"
+                                               placeholder="Escribe el nombre comercial"
+                                               required>
 
-                                <label for="stock">
-                                    Stock disponible
-                                </label>
+                                        <small>
+                                            Utiliza un nombre claro y fácil de identificar.
+                                        </small>
 
-                                <input type="number"
-                                       id="stock"
-                                       min="0"
-                                       max="2147483647"
-                                       step="1"
-                                       required>
+                                    </div>
 
-                            </div>
+                                    <div class="form-group">
 
+                                        <label for="id_categoria">
+                                            Categoría
+                                        </label>
 
-                            <div class="form-group">
+                                        <select id="id_categoria" required>
 
-                                <label for="stock_minimo">
-                                    Stock mínimo
-                                </label>
+                                            <option value="">
+                                                Seleccionar categoría
+                                            </option>
 
-                                <input type="number"
-                                       id="stock_minimo"
-                                       min="0"
-                                       max="2147483647"
-                                       step="1"
-                                       value="10"
-                                       required>
+                                        </select>
 
-                            </div>
+                                    </div>
 
+                                    <div class="form-group">
 
-                            <div class="form-group full">
+                                        <label for="proveedor">
+                                            Proveedor / Marca
+                                        </label>
 
-                                <label for="proveedor">
-                                    Proveedor / Marca
-                                </label>
+                                        <input type="text"
+                                               id="proveedor"
+                                               readonly>
 
-                                <input type="text"
-                                       id="proveedor"
-                                       readonly>
+                                    </div>
 
-                            </div>
+                                    <div class="form-group full">
 
+                                        <label for="descripcion">
+                                            Descripción del producto
+                                        </label>
 
-                            <div class="form-group full">
+                                        <textarea id="descripcion"
+                                                  maxlength="255"
+                                                  placeholder="Describe sus características, materiales y usos."></textarea>
 
-                                <label for="imagen_url">
-                                    URL de la imagen
-                                </label>
+                                        <small>
+                                            Máximo 255 caracteres.
+                                        </small>
 
-                                <input type="url"
-                                       id="imagen_url"
-                                       maxlength="500"
-                                       placeholder="https://...">
+                                    </div>
 
-                            </div>
+                                </div>
+
+                            </section>
 
 
-                            <div class="form-group full">
+                            <!-- INFORMACION COMERCIAL -->
 
-                                <label for="descripcion">
-                                    Descripción del producto
-                                </label>
+                            <section class="ip-card">
 
-                                <textarea id="descripcion"
-                                          maxlength="255"
-                                          placeholder="Escribe las características del producto"></textarea>
+                                <div class="ip-form-section-heading">
 
-                            </div>
+                                    <span class="ip-step-number">02</span>
+
+                                    <div>
+
+                                        <h2>Información comercial</h2>
+
+                                        <p>
+                                            Establece los valores de compra y venta.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-grid">
+
+                                    <div class="form-group">
+
+                                        <label for="precio_compra">
+                                            Precio de compra
+                                        </label>
+
+                                        <div class="ip-input-prefix">
+
+                                            <span>$</span>
+
+                                            <input type="number"
+                                                   id="precio_compra"
+                                                   min="0"
+                                                   max="99999999.99"
+                                                   step="0.01"
+                                                   placeholder="0"
+                                                   required>
+
+                                        </div>
+
+                                        <small>Valor expresado en COP.</small>
+
+                                    </div>
+
+                                    <div class="form-group">
+
+                                        <label for="precio_venta">
+                                            Precio de venta
+                                        </label>
+
+                                        <div class="ip-input-prefix">
+
+                                            <span>$</span>
+
+                                            <input type="number"
+                                                   id="precio_venta"
+                                                   min="0"
+                                                   max="99999999.99"
+                                                   step="0.01"
+                                                   placeholder="0"
+                                                   required>
+
+                                        </div>
+
+                                        <small>Valor expresado en COP.</small>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+
+                            <!-- INVENTARIO -->
+
+                            <section class="ip-card">
+
+                                <div class="ip-form-section-heading">
+
+                                    <span class="ip-step-number">03</span>
+
+                                    <div>
+
+                                        <h2>Disponibilidad e inventario</h2>
+
+                                        <p>
+                                            Controla las existencias de tu producto.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-grid">
+
+                                    <div class="form-group">
+
+                                        <label for="stock">
+                                            Stock disponible
+                                        </label>
+
+                                        <input type="number"
+                                               id="stock"
+                                               min="0"
+                                               max="2147483647"
+                                               step="1"
+                                               placeholder="0"
+                                               required>
+
+                                        <small>
+                                            Cantidad disponible actualmente.
+                                        </small>
+
+                                    </div>
+
+                                    <div class="form-group">
+
+                                        <label for="stock_minimo">
+                                            Stock mínimo
+                                        </label>
+
+                                        <input type="number"
+                                               id="stock_minimo"
+                                               min="0"
+                                               max="2147483647"
+                                               step="1"
+                                               value="10"
+                                               required>
+
+                                        <small>
+                                            Límite para identificar stock bajo.
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
 
                         </div>
 
 
-                        <div class="form-actions">
+                        <!-- COLUMNA DERECHA -->
+
+                        <aside class="ip-editor-side">
+
+                            <section class="ip-card">
+
+                                <div class="ip-form-section-heading">
+
+                                    <span class="ip-step-number">04</span>
+
+                                    <div>
+
+                                        <h2>Imagen del producto</h2>
+
+                                        <p>Presentación comercial.</p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="ip-preview">
+
+                                    <div id="imagenVaciaProducto"
+                                         class="ip-preview-placeholder">
+
+                                        <i class="bi bi-image"></i>
+
+                                        <strong>Vista previa</strong>
+
+                                        <p>
+                                            Agrega la URL de tu imagen.
+                                        </p>
+
+                                    </div>
+
+                                    <img id="vistaPreviaProducto"
+                                         alt="Vista previa del producto"
+                                         hidden>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="imagen_url">
+                                        URL de la imagen
+                                    </label>
+
+                                    <input type="url"
+                                           id="imagen_url"
+                                           maxlength="500"
+                                           placeholder="https://...">
+
+                                    <small>
+                                        Utiliza preferiblemente una imagen
+                                        nítida y con fondo limpio.
+                                    </small>
+
+                                </div>
+
+                            </section>
+
+
+                            <!-- INFORMACION COMPLEMENTARIA -->
+
+                            <section class="ip-card ip-help-card">
+
+                                <i class="bi bi-lightbulb"></i>
+
+                                <h3>Los detalles hacen la diferencia.</h3>
+
+                                <p>
+                                    Una buena imagen, una descripción clara
+                                    y precios actualizados mejoran la
+                                    presentación de tu catálogo.
+                                </p>
+
+                            </section>
+
+                        </aside>
+
+                    </div>
+
+
+                    <!-- BOTONES -->
+
+                    <div class="ip-form-bottom">
+
+                        <div>
+
+                            <strong>Información del producto</strong>
+
+                            <p>
+                                Revisa los datos antes de guardar.
+                            </p>
+
+                        </div>
+
+                        <div class="ip-form-buttons">
+
+                            <a href="Productos.html"
+                               class="panel-btn secondary ip-button ip-secondary">
+
+                                Cancelar
+
+                            </a>
 
                             <button type="submit"
                                     id="btnGuardar"
-                                    class="panel-btn"
+                                    class="panel-btn ip-button ip-primary"
                                     disabled>
 
                                 Registrar producto
 
                             </button>
 
-                            <a href="Productos.html"
-                               class="panel-btn secondary">
-
-                                Cancelar
-
-                            </a>
-
                         </div>
 
-                    </form>
+                    </div>
 
-                </section>
+                </form>
 
-                <footer class="panel-footer">
+                <footer class="ip-footer">
 
-                    © 2026 INKORA · Proveedores
+                    <strong>INKORA</strong>
+
+                    <p>Portal de proveedores</p>
 
                 </footer>
 
@@ -230,7 +435,123 @@
 
     </div>
 
-    <script src="../../Controlador/VistasProveedor.js"></script>
+    <script src="../../Controlador/VistasProveedor.js?v=7"></script>
+
+    <script src="../../Controlador/ProductosProveedor.js"></script>
+
+    <!-- VISTA PREVIA VISUAL -->
+
+    <script>
+
+        (function () {
+
+            const campoImagen =
+                document.getElementById("imagen_url");
+
+            const imagen =
+                document.getElementById("vistaPreviaProducto");
+
+            const placeholder =
+                document.getElementById("imagenVaciaProducto");
+
+            let ultimaRuta = null;
+
+
+            function actualizarImagen() {
+
+                const ruta = campoImagen.value.trim();
+
+                if (ruta === ultimaRuta) {
+                    return;
+                }
+
+                ultimaRuta = ruta;
+
+                imagen.hidden = true;
+
+                placeholder.hidden = false;
+
+                imagen.removeAttribute("src");
+
+                if (!ruta) {
+                    return;
+                }
+
+                try {
+
+                    const url = new URL(ruta);
+
+                    if (
+                        url.protocol !== "https:" &&
+                        url.protocol !== "http:"
+                    ) {
+                        return;
+                    }
+
+                    imagen.src = url.href;
+
+                } catch (error) {
+
+                    imagen.hidden = true;
+
+                    placeholder.hidden = false;
+
+                }
+
+            }
+
+
+            imagen.addEventListener("load", function () {
+
+                imagen.hidden = false;
+
+                placeholder.hidden = true;
+
+            });
+
+
+            imagen.addEventListener("error", function () {
+
+                imagen.hidden = true;
+
+                placeholder.hidden = false;
+
+            });
+
+
+            campoImagen.addEventListener(
+                "input",
+                actualizarImagen
+            );
+
+            campoImagen.addEventListener(
+                "change",
+                actualizarImagen
+            );
+
+            window.addEventListener(
+                "load",
+                actualizarImagen
+            );
+
+            // Detectar datos cargados al editar un producto.
+
+            const intervalo = setInterval(
+                actualizarImagen,
+                500
+            );
+
+            window.addEventListener("pagehide", function () {
+
+                clearInterval(intervalo);
+
+            });
+
+            actualizarImagen();
+
+        })();
+
+    </script>
 
     <script src="../../Controlador/ProductosProveedor.js"></script>
 
