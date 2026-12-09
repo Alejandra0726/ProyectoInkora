@@ -3,42 +3,88 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Facturación | INKORA</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../../Assets/css/vendedor.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/Vendedor.css?v=12">
 
 </head>
 
-<body>
+<body class="inkora-vendedor">
 
     <div class="cliente-layout">
 
-        <aside class="cliente-sidebar" id="menuVendedor"></aside>
+        <aside class="cliente-sidebar"
+               id="menuVendedor">
+        </aside>
 
         <main class="cliente-main">
 
             <header class="cliente-topbar">
-                <strong>Facturación</strong>
+
+                <strong>Facturación comercial</strong>
+
                 <span>Vendedor</span>
+
             </header>
 
             <div class="cliente-content">
 
                 <div class="cliente-heading">
-                    <span>INKORA · COMPROBANTES</span>
-                    <h1>Facturación</h1>
-                    <p>Consulta los comprobantes de las ventas realizadas.</p>
+
+                    <span>OPERACIONES / COMPROBANTES</span>
+
+                    <h1>Cada venta, registrada.</h1>
+
+                    <p>
+                        Consulta los comprobantes comerciales
+                        y la información de las ventas realizadas.
+                    </p>
+
                 </div>
+
+                <!-- LISTADO DE FACTURAS -->
 
                 <section class="cliente-card">
 
-                    <h2>Facturas emitidas</h2>
+                    <div class="iv-section-heading">
+
+                        <div>
+
+                            <span>REGISTRO COMERCIAL</span>
+
+                            <h2>Facturas emitidas</h2>
+
+                        </div>
+
+                        <i class="bi bi-receipt-cutoff"></i>
+
+                    </div>
 
                     <div class="venta-filtros">
-                        <input type="search" placeholder="Buscar número de factura..." aria-label="Buscar factura" disabled>
+
+                        <input type="search"
+                               placeholder="Buscar factura o cliente..."
+                               aria-label="Buscar factura"
+                               disabled>
+
+                        <button type="button"
+                                class="cliente-btn secondary"
+                                disabled>
+
+                            <i class="bi bi-arrow-clockwise"></i>
+
+                            Actualizar
+
+                        </button>
+
                     </div>
 
                     <div class="venta-tabla-contenedor">
@@ -46,41 +92,78 @@
                         <table class="venta-tabla">
 
                             <thead>
+
                                 <tr>
+
                                     <th>Factura</th>
+
                                     <th>Cliente</th>
+
                                     <th>Fecha</th>
+
                                     <th>Total</th>
+
                                     <th>Acciones</th>
+
                                 </tr>
+
                             </thead>
 
-                            <tbody>
+                            <tbody id="listaFacturas">
 
                                 <tr>
-                                    <td>FAC-001</td>
-                                    <td>Cliente de prueba</td>
-                                    <td>04/12/2026</td>
-                                    <td>$29.000</td>
+
                                     <td>
-                                        <a href="#detalleFactura" class="cliente-btn secondary">
-                                            <i class="bi bi-eye"></i>
-                                            Ver
-                                        </a>
+                                        <strong>FAC-001</strong>
                                     </td>
+
+                                    <td>Cliente de prueba</td>
+
+                                    <td>04/12/2026</td>
+
+                                    <td>$29.000</td>
+
+                                    <td>
+
+                                        <a href="#detalleFactura"
+                                           class="cliente-btn secondary">
+
+                                            <i class="bi bi-eye"></i>
+
+                                            Consultar
+
+                                        </a>
+
+                                    </td>
+
                                 </tr>
 
                                 <tr>
-                                    <td>FAC-002</td>
-                                    <td>Cliente de prueba 02</td>
-                                    <td>04/12/2026</td>
-                                    <td>$45.000</td>
+
                                     <td>
-                                        <button type="button" class="cliente-btn secondary" disabled>
-                                            <i class="bi bi-eye"></i>
-                                            Ver
-                                        </button>
+                                        <strong>FAC-002</strong>
                                     </td>
+
+                                    <td>Cliente de prueba 02</td>
+
+                                    <td>04/12/2026</td>
+
+                                    <td>$45.000</td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="cliente-btn secondary"
+                                                disabled>
+
+                                            <i class="bi bi-eye"></i>
+
+                                            Consultar
+
+                                        </button>
+
+                                    </td>
+
                                 </tr>
 
                             </tbody>
@@ -91,55 +174,118 @@
 
                 </section>
 
-                <section class="factura" id="detalleFactura">
+                <!-- DETALLE DEL COMPROBANTE -->
+
+                <section class="factura"
+                         id="detalleFactura">
 
                     <div class="factura-encabezado">
 
-                        <img src="../../Assets/img/logo-inkora.png" alt="INKORA">
+                        <img src="../../Assets/img/logo-inkora.png"
+                             alt="INKORA">
 
                         <div>
-                            <h2>Comprobante de venta</h2>
-                            <p>FAC-001</p>
+
+                            <h2>INKORA</h2>
+
+                            <p>Papelería y creatividad</p>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Comprobante de venta</h3>
+
+                            <p>
+                                <strong>FAC-001</strong>
+                            </p>
+
                             <p>Documento de demostración</p>
+
                         </div>
 
                     </div>
 
-                    <p><strong>Cliente:</strong> Cliente de prueba</p>
+                    <!-- DATOS DE LA VENTA -->
 
-                    <p><strong>Vendedor:</strong> Vendedor 01</p>
+                    <div class="cliente-form">
 
-                    <p><strong>Fecha:</strong> 04/12/2026</p>
+                        <div>
 
-                    <p><strong>Método de pago:</strong> Efectivo</p>
+                            <p>
+                                <strong>Cliente:</strong>
+                                Cliente de prueba
+                            </p>
+
+                            <p>
+                                <strong>Vendedor:</strong>
+                                Vendedor 01
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            <p>
+                                <strong>Fecha:</strong>
+                                04/12/2026
+                            </p>
+
+                            <p>
+                                <strong>Método de pago:</strong>
+                                Efectivo
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <h3>Productos adquiridos</h3>
 
                     <div class="venta-tabla-contenedor">
 
                         <table class="venta-tabla">
 
                             <thead>
+
                                 <tr>
+
                                     <th>Producto</th>
+
                                     <th>Cantidad</th>
+
                                     <th>Precio unitario</th>
+
                                     <th>Subtotal</th>
+
                                 </tr>
+
                             </thead>
 
-                            <tbody>
+                            <tbody id="listaDetalleFactura">
 
                                 <tr>
+
                                     <td>Crayolas</td>
+
                                     <td>1</td>
+
                                     <td>$12.000</td>
+
                                     <td>$12.000</td>
+
                                 </tr>
 
                                 <tr>
+
                                     <td>Cuadernos</td>
+
                                     <td>2</td>
+
                                     <td>$8.500</td>
+
                                     <td>$17.000</td>
+
                                 </tr>
 
                             </tbody>
@@ -149,23 +295,45 @@
                     </div>
 
                     <div class="factura-total">
-                        <strong>Total</strong>
-                        <strong>$29.000</strong>
+
+                        <strong>Total de la venta</strong>
+
+                        <strong id="totalFactura">
+                            $29.000
+                        </strong>
+
                     </div>
 
-                    <p>Gracias por comprar en INKORA.</p>
+                    <p>
+
+                        Gracias por elegir INKORA.
+
+                    </p>
 
                 </section>
 
-                <button type="button" class="cliente-btn full" disabled>
+                <button type="button"
+                        class="cliente-btn full"
+                        id="btnDescargarFactura"
+                        disabled>
+
                     <i class="bi bi-file-earmark-pdf"></i>
-                    Descargar PDF
+
+                    Descargar comprobante
+
                 </button>
 
-                <p class="demo-note">Este comprobante es una maqueta y no tiene validez fiscal.</p>
+                <p class="demo-note">
+
+                    Este comprobante es una maqueta
+                    y no tiene validez fiscal.
+
+                </p>
 
                 <footer class="cliente-footer">
-                    © 2026 INKORA
+
+                    INKORA · Facturación comercial · 2026
+
                 </footer>
 
             </div>
@@ -174,7 +342,7 @@
 
     </div>
 
-    <script src="../../Controlador/VistasVendedor.js"></script>
+    <script src="../../Controlador/VistaVendedor.js?v=12"></script>
 
 </body>
 </html>

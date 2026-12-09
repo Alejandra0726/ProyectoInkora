@@ -3,23 +3,39 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Usuarios | INKORA Studio</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Usuarios | INKORA</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <link rel="stylesheet" href="../../Assets/css/administrador.css">
-    <link rel="stylesheet" href="../../Assets/css/admin-control.css?v=4">
-    <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=1">
+    <link rel="stylesheet"
+          href="../../Assets/css/administrador.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/admin-control.css?v=4">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/admin-studio.css?v=5">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/admin-refinado.css?v=2">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/usuarios-admin.css?v=1">
+
 </head>
 
 <body class="administrador">
 
     <div class="panel-layout">
 
-        <aside class="panel-sidebar" id="menuAdministrador"></aside>
+        <aside class="panel-sidebar"
+               id="menuAdministrador">
+        </aside>
 
         <main class="panel-main">
 
@@ -27,119 +43,78 @@
 
                 <strong>Directorio de usuarios</strong>
 
-                <span>
-                    <i class="bi bi-person-circle"></i>
-                    Administrador
-                </span>
+                <span>Administrador</span>
 
             </header>
 
             <div class="panel-content">
 
-                <section class="control-hero">
-
-                    <div class="control-hero-content">
-
-                        <span class="control-hero-label">
-                            <span></span>
-                            STUDIO / 05 — IDENTIDADES DIGITALES
-                        </span>
-
-                        <h1>Más que usuarios.<br>Una comunidad.</h1>
-
-                        <p>
-                            Conoce a las personas que forman parte
-                            de INKORA y consulta su información registrada.
-                        </p>
-
-                        <div class="control-hero-actions">
-
-                            <a href="#directorioUsuarios"
-                               class="control-white-button">
-                                Explorar comunidad
-                                <i class="bi bi-arrow-down"></i>
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <div class="control-hero-art" aria-hidden="true">
-
-                        <div class="control-orbit orbit-one"></div>
-                        <div class="control-orbit orbit-two"></div>
-                        <div class="control-orbit orbit-three"></div>
-
-                        <div class="control-art-center">
-                            <i class="bi bi-people"></i>
-                            <strong>CLIENTES</strong>
-                            <span>INKORA STUDIO</span>
-                        </div>
-
-                        <div class="control-art-icon art-sales">
-                            <i class="bi bi-person-vcard"></i>
-                        </div>
-
-                        <div class="control-art-icon art-stock">
-                            <i class="bi bi-fingerprint"></i>
-                        </div>
-
-                        <div class="control-art-icon art-users">
-                            <i class="bi bi-person-check"></i>
-                        </div>
-
-                    </div>
-
-                </section>
-
-                <div class="control-section-title">
+                <div class="studio-heading">
 
                     <div>
-                        <span class="control-kicker">01 / COMUNIDAD</span>
-                        <h2>Personas conectadas con INKORA.</h2>
-                        <p>Consulta las cuentas de clientes registradas.</p>
+
+                        <span class="studio-eyebrow">
+                            ORGANIZACIÓN
+                        </span>
+
+                        <h1>Usuarios</h1>
+
+                        <p>
+                            Consulta, administra y actualiza
+                            las cuentas de los clientes
+                            registrados en INKORA.
+                        </p>
+
+                    </div>
+
+                    <div class="studio-heading-icon">
+                        <i class="bi bi-people"></i>
                     </div>
 
                 </div>
 
-                <article class="control-income-card">
+                <!-- INDICADORES -->
 
-                    <div class="control-metric-top">
+                <div class="panel-grid">
 
-                        <span>CLIENTES REGISTRADOS</span>
+                    <article class="indicador">
 
-                        <div class="control-metric-icon">
-                            <i class="bi bi-people-fill"></i>
+                        <i class="bi bi-person-check"></i>
+
+                        <div>
+
+                            <p>Clientes registrados</p>
+
+                            <strong id="totalClientes">
+                                —
+                            </strong>
+
                         </div>
 
-                    </div>
+                    </article>
 
-                    <strong id="totalClientes">—</strong>
+                </div>
 
-                    <div class="control-income-bottom">
+                <!-- DIRECTORIO -->
 
-                        <span>
-                            Los clientes crean sus cuentas directamente
-                            desde la plataforma.
-                        </span>
-
-                        <a href="#directorioUsuarios">
-                            Ver directorio
-                            <i class="bi bi-arrow-down"></i>
-                        </a>
-
-                    </div>
-
-                </article>
-
-                <section class="panel-card" id="directorioUsuarios">
+                <section class="panel-card"
+                         id="directorioUsuarios">
 
                     <div class="resumen-card-header">
 
                         <div>
-                            <span class="control-kicker">02 / DIRECTORIO</span>
+
+                            <span class="control-kicker">
+                                DIRECTORIO DE CLIENTES
+                            </span>
+
                             <h2>Clientes registrados</h2>
-                            <p>Consulta la información de los usuarios.</p>
+
+                            <p>
+                                Gestiona las cuentas existentes
+                                desde un solo lugar.
+                            </p>
+
                         </div>
 
                     </div>
@@ -155,20 +130,26 @@
                                 id="btnActualizar">
 
                             <i class="bi bi-arrow-clockwise"></i>
+
                             Actualizar
 
                         </button>
 
                     </div>
 
-                    <p id="mensajeUsuarios" role="status"></p>
+                    <p id="mensajeUsuarios"
+                       class="ua-mensaje"
+                       role="status">
+                    </p>
 
                     <div class="table-container">
 
                         <table class="panel-table">
 
                             <thead>
+
                                 <tr>
+
                                     <th>ID</th>
                                     <th>Nombre completo</th>
                                     <th>Documento</th>
@@ -176,10 +157,13 @@
                                     <th>Teléfono</th>
                                     <th>Rol</th>
                                     <th>Acciones</th>
+
                                 </tr>
+
                             </thead>
 
-                            <tbody id="listaUsuarios"></tbody>
+                            <tbody id="listaUsuarios">
+                            </tbody>
 
                         </table>
 
@@ -189,79 +173,294 @@
 
                 </section>
 
-                <section class="panel-card" id="detalleUsuario" hidden>
+                <!-- DETALLE DEL USUARIO -->
+
+                <section class="panel-card ua-detalle"
+                         id="detalleUsuario"
+                         hidden>
 
                     <div class="resumen-card-header">
 
                         <div>
-                            <span class="control-kicker">FICHA DIGITAL</span>
-                            <h2>Información del cliente</h2>
+
+                            <span class="control-kicker">
+                                INFORMACIÓN PERSONAL
+                            </span>
+
+                            <h2 id="tituloDetalle">
+                                Detalle del cliente
+                            </h2>
+
                         </div>
 
                         <button type="button"
                                 class="panel-btn secondary"
                                 id="btnCerrarDetalle">
+
                             <i class="bi bi-x-lg"></i>
+
                             Cerrar
+
                         </button>
 
                     </div>
 
-                    <div class="form-grid">
+                    <!-- IDENTIDAD DEL CLIENTE -->
 
-                        <div class="form-group">
-                            <label for="detalleNombre">Nombre</label>
-                            <input type="text" id="detalleNombre" readonly>
+                    <div class="ua-identidad">
+
+                        <div class="ua-avatar"
+                             id="avatarUsuario">
+                            U
                         </div>
 
-                        <div class="form-group">
-                            <label for="detalleApellido">Apellido</label>
-                            <input type="text" id="detalleApellido" readonly>
+                        <div class="ua-identidad-info">
+
+                            <small>CUENTA DE CLIENTE</small>
+
+                            <h3 id="nombreCompletoUsuario">
+                                Cliente
+                            </h3>
+
+                            <p id="correoIdentidadUsuario"></p>
+
                         </div>
 
-                        <div class="form-group">
-                            <label for="detalleTipoDocumento">Tipo de documento</label>
-                            <input type="text" id="detalleTipoDocumento" readonly>
-                        </div>
+                        <div class="ua-rol">
 
-                        <div class="form-group">
-                            <label for="detalleDocumento">Número de documento</label>
-                            <input type="text" id="detalleDocumento" readonly>
-                        </div>
+                            <i class="bi bi-person-check"></i>
 
-                        <div class="form-group">
-                            <label for="detalleCorreo">Correo electrónico</label>
-                            <input type="text" id="detalleCorreo" readonly>
-                        </div>
+                            Cliente
 
-                        <div class="form-group">
-                            <label for="detalleTelefono">Teléfono</label>
-                            <input type="text" id="detalleTelefono" readonly>
-                        </div>
-
-                        <div class="form-group full">
-                            <label for="detalleDireccion">Dirección</label>
-                            <input type="text" id="detalleDireccion" readonly>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="detalleFechaNacimiento">Fecha de nacimiento</label>
-                            <input type="text" id="detalleFechaNacimiento" readonly>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="detalleRol">Rol</label>
-                            <input type="text" id="detalleRol" readonly>
                         </div>
 
                     </div>
 
+                    <!-- FORMULARIO -->
+
+                    <form id="FormEditarUsuario">
+
+                        <input type="hidden"
+                               id="detalleIdUsuario">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="detalleNombre">
+                                    Nombre
+                                </label>
+
+                                <input type="text"
+                                       id="detalleNombre"
+                                       maxlength="100"
+                                       required
+                                       readonly>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="detalleApellido">
+                                    Apellido
+                                </label>
+
+                                <input type="text"
+                                       id="detalleApellido"
+                                       maxlength="100"
+                                       readonly>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="detalleTipoDocumento">
+                                    Tipo de documento
+                                </label>
+
+                                <input type="text"
+                                       id="detalleTipoDocumento"
+                                       maxlength="50"
+                                       readonly>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="detalleDocumento">
+                                    Número de documento
+                                </label>
+
+                                <input type="text"
+                                       id="detalleDocumento"
+                                       maxlength="30"
+                                       required
+                                       readonly>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="detalleCorreo">
+                                    Correo electrónico
+                                </label>
+
+                                <input type="email"
+                                       id="detalleCorreo"
+                                       maxlength="100"
+                                       required
+                                       readonly>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="detalleTelefono">
+                                    Teléfono
+                                </label>
+
+                                <input type="tel"
+                                       id="detalleTelefono"
+                                       maxlength="30"
+                                       readonly>
+
+                            </div>
+
+                            <div class="form-group full">
+
+                                <label for="detalleDireccion">
+                                    Dirección
+                                </label>
+
+                                <input type="text"
+                                       id="detalleDireccion"
+                                       maxlength="150"
+                                       readonly>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="detalleFechaNacimiento">
+                                    Fecha de nacimiento
+                                </label>
+
+                                <input type="date"
+                                       id="detalleFechaNacimiento"
+                                       readonly>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="detalleRol">
+
+                                    <i class="bi bi-lock"></i>
+
+                                    Rol
+
+                                </label>
+
+                                <input type="text"
+                                       id="detalleRol"
+                                       value="Cliente"
+                                       readonly>
+
+                            </div>
+
+                        </div>
+
+                        <!-- MENSAJE DE EDICION -->
+
+                        <div class="ua-aviso"
+                             id="avisoEdicion"
+                             hidden>
+
+                            <i class="bi bi-info-circle"></i>
+
+                            <p>
+
+                                Estás editando la información
+                                del cliente. Los cambios se
+                                aplicarán también a su cuenta
+                                de acceso.
+
+                            </p>
+
+                        </div>
+
+                        <p id="mensajeDetalle"
+                           class="ua-mensaje"
+                           role="status">
+                        </p>
+
+                        <!-- ACCIONES DE CONSULTA -->
+
+                        <div class="ua-acciones"
+                             id="accionesConsulta">
+
+                            <button type="button"
+                                    id="btnEliminarUsuario"
+                                    class="ua-btn ua-btn-eliminar">
+
+                                <i class="bi bi-trash3"></i>
+
+                                Eliminar usuario
+
+                            </button>
+
+                            <button type="button"
+                                    id="btnEditarUsuario"
+                                    class="ua-btn ua-btn-editar">
+
+                                <i class="bi bi-pencil-square"></i>
+
+                                Editar usuario
+
+                            </button>
+
+                        </div>
+
+                        <!-- ACCIONES DE EDICION -->
+
+                        <div class="ua-acciones ua-acciones-edicion"
+                             id="accionesEdicion"
+                             hidden>
+
+                            <button type="button"
+                                    id="btnCancelarEdicion"
+                                    class="ua-btn ua-btn-cancelar">
+
+                                <i class="bi bi-x-lg"></i>
+
+                                Cancelar
+
+                            </button>
+
+                            <button type="submit"
+                                    id="btnGuardarUsuario"
+                                    class="ua-btn ua-btn-guardar">
+
+                                <i class="bi bi-check2-circle"></i>
+
+                                Guardar cambios
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
                 </section>
 
                 <footer class="panel-footer">
-                    <strong>INKORA / STUDIO</strong>
-                    <span>Identidades digitales</span>
+
+                    <strong>INKORA</strong>
+
+                    <span>Directorio de usuarios</span>
+
                     <span>© 2026 INKORA</span>
+
                 </footer>
 
             </div>
@@ -270,9 +469,80 @@
 
     </div>
 
-    <script src="../../Controlador/VistasAdministrador.js?v=4"></script>
+    <!-- CONFIRMACION DE ELIMINACION -->
+
+    <dialog id="dialogoEliminarUsuario"
+            class="ua-dialogo"
+            aria-labelledby="tituloEliminarUsuario">
+
+        <div class="ua-dialogo-contenido">
+
+            <div class="ua-dialogo-icono">
+
+                <i class="bi bi-trash3"></i>
+
+            </div>
+
+            <span class="ua-dialogo-etiqueta">
+                GESTIÓN DE CUENTAS
+            </span>
+
+            <h2 id="tituloEliminarUsuario">
+                ¿Eliminar usuario?
+            </h2>
+
+            <p>
+                Estás a punto de eliminar la cuenta de:
+            </p>
+
+            <strong id="nombreEliminarUsuario"></strong>
+
+            <div class="ua-dialogo-advertencia">
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+                Esta acción es permanente. No se podrán
+                eliminar clientes con ventas registradas.
+
+            </div>
+
+            <p id="mensajeEliminarUsuario"
+               class="ua-mensaje"
+               role="alert">
+            </p>
+
+            <div class="ua-dialogo-acciones">
+
+                <button type="button"
+                        id="btnCancelarEliminar"
+                        class="ua-btn ua-btn-cancelar">
+
+                    Cancelar
+
+                </button>
+
+                <button type="button"
+                        id="btnConfirmarEliminar"
+                        class="ua-btn ua-btn-confirmar">
+
+                    <i class="bi bi-trash3"></i>
+
+                    Eliminar usuario
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <script src="../../Controlador/VistasAdministrador.js?v=7"></script>
+
     <script src="../../Controlador/AdminStudio.js?v=1"></script>
-    <script src="../../Controlador/Usuarios.js"></script>
+
+    <script src="../../Controlador/Usuarios.js?v=2"></script>
 
 </body>
+
 </html>

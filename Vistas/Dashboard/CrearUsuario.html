@@ -5,14 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Crear cuenta | INKORA Studio</title>
+    <title>Crear usuario | INKORA</title>
 
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../../Assets/css/administrador.css">
     <link rel="stylesheet" href="../../Assets/css/admin-control.css?v=4">
-    <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=1">
+    <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=5">
+    <link rel="stylesheet" href="../../Assets/css/admin-refinado.css?v=2">
 </head>
 
 <body class="administrador">
@@ -24,7 +23,7 @@
         <main class="panel-main">
 
             <header class="panel-topbar">
-                <strong>Registro de identidades</strong>
+                <strong>Registro de usuarios</strong>
                 <span>Administrador</span>
             </header>
 
@@ -33,13 +32,15 @@
                 <div class="studio-heading">
 
                     <div>
-                        <span class="studio-eyebrow">ORGANIZACIÓN / NUEVA CUENTA</span>
-                        <h1>Una nueva identidad.</h1>
+
+                        <span class="studio-eyebrow">ADMINISTRACIÓN DE CUENTAS</span>
+
+                        <h1>Crear usuario</h1>
 
                         <p>
-                            Configura la información y los permisos
-                            de una cuenta empresarial.
+                            Formulario de registro de cuentas administrativas.
                         </p>
+
                     </div>
 
                     <div class="studio-heading-icon">
@@ -55,8 +56,11 @@
                         <div class="resumen-card-header">
 
                             <div>
-                                <span class="control-kicker">01 / INFORMACIÓN</span>
+
+                                <span class="control-kicker">INFORMACIÓN PERSONAL</span>
+
                                 <h2>Datos de la cuenta</h2>
+
                             </div>
 
                         </div>
@@ -71,7 +75,9 @@
 
                                     <input type="text"
                                            id="nombre"
-                                           placeholder="Nombre del usuario">
+                                           maxlength="100"
+                                           placeholder="Nombre del usuario"
+                                           required>
 
                                 </div>
 
@@ -81,7 +87,9 @@
 
                                     <input type="email"
                                            id="correo"
-                                           placeholder="correo@example.com">
+                                           maxlength="100"
+                                           placeholder="Correo electrónico"
+                                           required>
 
                                 </div>
 
@@ -91,7 +99,11 @@
 
                                     <input type="password"
                                            id="contrasena"
-                                           placeholder="Mínimo 8 caracteres">
+                                           minlength="8"
+                                           maxlength="72"
+                                           autocomplete="new-password"
+                                           placeholder="Mínimo 8 caracteres"
+                                           required>
 
                                 </div>
 
@@ -103,7 +115,11 @@
 
                                     <input type="password"
                                            id="confirmarContrasena"
-                                           placeholder="Repite la contraseña">
+                                           minlength="8"
+                                           maxlength="72"
+                                           autocomplete="new-password"
+                                           placeholder="Repite la contraseña"
+                                           required>
 
                                 </div>
 
@@ -114,10 +130,10 @@
                                     <select id="id_rol">
 
                                         <option value="">Seleccionar rol</option>
-                                        <option value="1">Administrador</option>
-                                        <option value="2">Proveedor</option>
-                                        <option value="3">Vendedor</option>
-                                        <option value="4">Usuario</option>
+                                        <option value="Administrador">Administrador</option>
+                                        <option value="Proveedor">Proveedor</option>
+                                        <option value="Vendedor">Vendedor</option>
+                                        <option value="Usuario">Usuario</option>
 
                                     </select>
 
@@ -130,12 +146,7 @@
                                     </label>
 
                                     <select id="id_proveedor">
-
                                         <option value="">Sin proveedor asociado</option>
-                                        <option>Kores</option>
-                                        <option>Faber Castell</option>
-                                        <option>OFFI-ESCO</option>
-
                                     </select>
 
                                 </div>
@@ -148,16 +159,14 @@
                                         class="panel-btn"
                                         disabled>
 
-                                    <i class="bi bi-check-circle"></i>
+                                    <i class="bi bi-person-check"></i>
+
                                     Crear cuenta
 
                                 </button>
 
-                                <a href="Usuarios.html"
-                                   class="panel-btn secondary">
-
+                                <a href="Usuarios.html" class="panel-btn secondary">
                                     Cancelar
-
                                 </a>
 
                             </div>
@@ -172,31 +181,22 @@
                             <i class="bi bi-shield-check"></i>
                         </div>
 
-                        <span>02 / SEGURIDAD</span>
+                        <span>ADMINISTRACIÓN DE ACCESOS</span>
 
-                        <h2>Cada identidad importa.</h2>
+                        <h2>Registro de cuentas</h2>
 
                         <p>
-                            Los roles determinan los permisos y las
-                            funcionalidades disponibles para cada cuenta.
+                            Cada rol determina los permisos
+                            disponibles dentro de la plataforma.
                         </p>
 
                         <div class="studio-account-note-item">
 
-                            <i class="bi bi-person-gear"></i>
-                            <div>
-                                <strong>Administrador</strong>
-                                <small>Gestión general de la plataforma.</small>
-                            </div>
-
-                        </div>
-
-                        <div class="studio-account-note-item">
-
                             <i class="bi bi-buildings"></i>
+
                             <div>
-                                <strong>Proveedor</strong>
-                                <small>Gestión de productos y reposición.</small>
+                                <strong>Proveedores</strong>
+                                <small>Registro desde el módulo empresarial.</small>
                             </div>
 
                         </div>
@@ -204,19 +204,21 @@
                         <div class="studio-account-note-item">
 
                             <i class="bi bi-person-badge"></i>
+
                             <div>
-                                <strong>Vendedor</strong>
-                                <small>Operaciones comerciales.</small>
+                                <strong>Vendedores</strong>
+                                <small>Registro desde el módulo comercial.</small>
                             </div>
 
                         </div>
 
                         <div class="studio-account-note-item">
 
-                            <i class="bi bi-person"></i>
+                            <i class="bi bi-info-circle"></i>
+
                             <div>
-                                <strong>Usuario</strong>
-                                <small>Experiencia de compra.</small>
+                                <strong>Formulario demostrativo</strong>
+                                <small>No registra cuentas en la base de datos.</small>
                             </div>
 
                         </div>
@@ -225,13 +227,32 @@
 
                 </div>
 
-                <p class="demo-note">
-                    Formulario visual. No crea cuentas reales.
-                </p>
+                <section class="panel-card">
+
+                    <h2>Registro de cuentas comerciales</h2>
+
+                    <p>
+                        Utiliza los módulos correspondientes para registrar
+                        proveedores y vendedores.
+                    </p>
+
+                    <div class="form-actions">
+
+                        <a href="Proveedores.html" class="panel-btn">
+                            Gestionar proveedores
+                        </a>
+
+                        <a href="Vendedores.html" class="panel-btn secondary">
+                            Gestionar vendedores
+                        </a>
+
+                    </div>
+
+                </section>
 
                 <footer class="panel-footer">
-                    <strong>INKORA / STUDIO</strong>
-                    <span>Registro de identidades</span>
+                    <strong>INKORA</strong>
+                    <span>Administración de cuentas</span>
                     <span>© 2026 INKORA</span>
                 </footer>
 
@@ -241,7 +262,7 @@
 
     </div>
 
-    <script src="../../Controlador/VistasAdministrador.js?v=4"></script>
+    <script src="../../Controlador/VistasAdministrador.js?v=7"></script>
     <script src="../../Controlador/AdminStudio.js?v=1"></script>
 
 </body>

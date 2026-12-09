@@ -3,139 +3,336 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Reportes | INKORA</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../../Assets/css/vendedor.css">
+    <title>Reportes comerciales | INKORA</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/Vendedor.css?v=12">
 
 </head>
 
-<body>
+<body class="inkora-vendedor">
 
     <div class="cliente-layout">
 
-        <aside class="cliente-sidebar" id="menuVendedor"></aside>
+        <aside class="cliente-sidebar"
+               id="menuVendedor">
+        </aside>
 
         <main class="cliente-main">
 
             <header class="cliente-topbar">
-                <strong>Reportes de ventas</strong>
+
+                <strong>Rendimiento comercial</strong>
+
                 <span>Vendedor</span>
+
             </header>
 
             <div class="cliente-content">
 
                 <div class="cliente-heading">
-                    <span>INKORA · ESTADÍSTICAS</span>
-                    <h1>Reportes</h1>
-                    <p>Consulta el rendimiento de tus ventas.</p>
+
+                    <span>OPERACIONES / ANÁLISIS</span>
+
+                    <h1>Tu rendimiento, en perspectiva.</h1>
+
+                    <p>
+                        Consulta tus resultados comerciales
+                        y analiza el comportamiento de tus ventas.
+                    </p>
+
                 </div>
+
+                <!-- FILTROS DE FECHA -->
 
                 <section class="cliente-card">
 
-                    <h2>Seleccionar periodo</h2>
+                    <div class="iv-section-heading">
+
+                        <div>
+
+                            <span>PERIODO DE CONSULTA</span>
+
+                            <h2>Seleccionar fechas</h2>
+
+                        </div>
+
+                        <i class="bi bi-calendar-range"></i>
+
+                    </div>
 
                     <div class="cliente-form">
 
                         <div class="campo">
-                            <label for="fechaInicio">Fecha inicial</label>
-                            <input type="date" id="fechaInicio">
+
+                            <label for="fechaInicio">
+                                Fecha inicial
+                            </label>
+
+                            <input type="date"
+                                   id="fechaInicio">
+
                         </div>
 
                         <div class="campo">
-                            <label for="fechaFin">Fecha final</label>
-                            <input type="date" id="fechaFin">
+
+                            <label for="fechaFin">
+                                Fecha final
+                            </label>
+
+                            <input type="date"
+                                   id="fechaFin">
+
                         </div>
 
                     </div>
 
-                    <button type="button" class="cliente-btn full" disabled>
+                    <button type="button"
+                            class="cliente-btn full"
+                            id="btnConsultarReporte"
+                            disabled>
+
                         <i class="bi bi-funnel"></i>
+
                         Consultar reporte
+
                     </button>
 
                 </section>
 
+                <!-- INDICADORES -->
+
                 <div class="venta-grid">
 
                     <article class="venta-indicador">
-                        <i class="bi bi-currency-dollar"></i>
+
+                        <i class="bi bi-wallet2"></i>
+
                         <p>Total vendido</p>
-                        <h2>$450.000</h2>
+
+                        <h2 id="totalVendido">
+                            $450.000
+                        </h2>
+
                     </article>
 
                     <article class="venta-indicador">
+
                         <i class="bi bi-receipt"></i>
-                        <p>Cantidad de ventas</p>
-                        <h2>12</h2>
+
+                        <p>Ventas realizadas</p>
+
+                        <h2 id="cantidadVentas">12</h2>
+
                     </article>
 
                     <article class="venta-indicador">
+
                         <i class="bi bi-box-seam"></i>
+
                         <p>Unidades vendidas</p>
-                        <h2>28</h2>
+
+                        <h2 id="unidadesVendidas">28</h2>
+
                     </article>
 
                 </div>
 
+                <!-- METODOS DE PAGO -->
+
                 <section class="cliente-card">
 
-                    <h2>Ventas por método de pago</h2>
+                    <div class="iv-section-heading">
 
-                    <div class="resumen-linea">
-                        <span><i class="bi bi-cash"></i> Efectivo</span>
-                        <strong>$300.000</strong>
+                        <div>
+
+                            <span>COMPORTAMIENTO COMERCIAL</span>
+
+                            <h2>Ventas por método de pago</h2>
+
+                        </div>
+
+                        <i class="bi bi-pie-chart"></i>
+
                     </div>
 
                     <div class="resumen-linea">
-                        <span><i class="bi bi-bank"></i> Transferencia</span>
-                        <strong>$100.000</strong>
+
+                        <span>
+
+                            <i class="bi bi-cash"></i>
+
+                            Efectivo
+
+                        </span>
+
+                        <strong id="totalEfectivo">
+
+                            $300.000
+
+                        </strong>
+
+                    </div>
+
+                    <div class="barra-stock">
+
+                        <span class="barra-disponible"
+                              style="width: 66.67%">
+                        </span>
+
                     </div>
 
                     <div class="resumen-linea">
-                        <span><i class="bi bi-credit-card"></i> Tarjeta</span>
-                        <strong>$50.000</strong>
+
+                        <span>
+
+                            <i class="bi bi-bank"></i>
+
+                            Transferencia
+
+                        </span>
+
+                        <strong id="totalTransferencia">
+
+                            $100.000
+
+                        </strong>
+
+                    </div>
+
+                    <div class="barra-stock">
+
+                        <span style="width: 22.22%; background: #315d98">
+                        </span>
+
+                    </div>
+
+                    <div class="resumen-linea">
+
+                        <span>
+
+                            <i class="bi bi-credit-card"></i>
+
+                            Tarjeta
+
+                        </span>
+
+                        <strong id="totalTarjeta">
+
+                            $50.000
+
+                        </strong>
+
+                    </div>
+
+                    <div class="barra-stock">
+
+                        <span style="width: 11.11%; background: #93aac9">
+                        </span>
+
                     </div>
 
                     <div class="resumen-total">
-                        <span>Total</span>
-                        <strong>$450.000</strong>
+
+                        <span>Total general</span>
+
+                        <strong id="totalGeneral">
+
+                            $450.000
+
+                        </strong>
+
                     </div>
 
                 </section>
 
+                <!-- PRODUCTOS MAS VENDIDOS -->
+
                 <section class="cliente-card">
 
-                    <h2>Productos más vendidos</h2>
+                    <div class="iv-section-heading">
+
+                        <div>
+
+                            <span>DESEMPEÑO DE PRODUCTOS</span>
+
+                            <h2>Productos más vendidos</h2>
+
+                        </div>
+
+                        <i class="bi bi-bar-chart-line"></i>
+
+                    </div>
 
                     <div class="venta-tabla-contenedor">
 
                         <table class="venta-tabla">
 
                             <thead>
+
                                 <tr>
+
+                                    <th>Posición</th>
+
                                     <th>Producto</th>
+
                                     <th>Unidades vendidas</th>
+
+                                    <th>Participación</th>
+
                                 </tr>
+
                             </thead>
 
-                            <tbody>
+                            <tbody id="productosMasVendidos">
 
                                 <tr>
+
+                                    <td>
+                                        <strong>01</strong>
+                                    </td>
+
                                     <td>Cuadernos escolares</td>
+
                                     <td>12</td>
+
+                                    <td>42,9 %</td>
+
                                 </tr>
 
                                 <tr>
+
+                                    <td>
+                                        <strong>02</strong>
+                                    </td>
+
                                     <td>Crayolas</td>
+
                                     <td>10</td>
+
+                                    <td>35,7 %</td>
+
                                 </tr>
 
                                 <tr>
+
+                                    <td>
+                                        <strong>03</strong>
+                                    </td>
+
                                     <td>Artículos de oficina</td>
+
                                     <td>6</td>
+
+                                    <td>21,4 %</td>
+
                                 </tr>
 
                             </tbody>
@@ -146,10 +343,17 @@
 
                 </section>
 
-                <p class="demo-note">Reporte con cifras ilustrativas.</p>
+                <p class="demo-note">
+
+                    Reporte con cifras ilustrativas.
+                    No representa ventas reales.
+
+                </p>
 
                 <footer class="cliente-footer">
-                    © 2026 INKORA
+
+                    INKORA · Análisis comercial · 2026
+
                 </footer>
 
             </div>
@@ -158,7 +362,7 @@
 
     </div>
 
-    <script src="../../Controlador/VistasVendedor.js"></script>
+    <script src="../../Controlador/VistaVendedor.js?v=12"></script>
 
 </body>
 </html>

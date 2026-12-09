@@ -228,5 +228,127 @@
     .catalogo-banner h1 {
         font-size: 28px;
     }
+    /* ORGANIZACION DE PRODUCTOS */
+
+#listaProductos.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 25px;
+}
+
+#listaProductos .producto-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid #dce3eb;
+    border-radius: 18px;
+    overflow: hidden;
+    color: #10263c;
+    box-shadow: none;
+    transition: box-shadow 0.2s;
+}
+
+#listaProductos .producto-card:hover {
+    transform: none;
+    box-shadow: 0 10px 30px rgba(16, 38, 60, 0.09);
+}
+
+#listaProductos .producto-imagen {
+    height: 230px;
+    min-height: 230px;
+    padding: 20px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+#listaProductos .producto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#listaProductos .producto-informacion {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 25px;
+    background: #ffffff;
+    color: #10263c;
+}
+
+#listaProductos .producto-nombre {
+    color: #10263c;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+#listaProductos .producto-categoria {
+    color: #205c9f;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+#listaProductos .producto-descripcion {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+    flex: 1;
+}
+
+#listaProductos .producto-precio {
+    font-size: 27px;
+    color: #10263c;
+    margin: 18px 0 10px;
+}
+
+#listaProductos .stock-disponible {
+    color: #168047;
+    font-size: 13px;
+}
+
+#listaProductos .stock-agotado {
+    color: #dc2626;
+    font-size: 13px;
+}
+
+#listaProductos .producto-boton {
+    width: 100%;
+    background: #205c9f;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+#listaProductos .producto-boton:hover {
+    background: #123f73;
+}
+
+#listaProductos .producto-boton:disabled {
+    background: #dce3eb;
+    color: #718096;
+    cursor: not-allowed;
+}
+
+@media(max-width: 950px){
+
+    #listaProductos.productos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 600px){
+
+    #listaProductos.productos-grid {
+        grid-template-columns: 1fr;
+    }
+}
 
 }
