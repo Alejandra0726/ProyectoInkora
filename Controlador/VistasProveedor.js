@@ -604,6 +604,7 @@
 
     /* ==========================================
        SINCRONIZAR NOMBRE DEL PROVEEDOR
+       FUNCION CORREGIDA
     ========================================== */
 
     function sincronizarNombreProveedor() {
@@ -633,7 +634,9 @@
 
                 nombreEncabezado.textContent = nombre;
 
-            marca.textContent = nombre;
+                actualizarTexto("marcaProveedor", nombre);
+
+            }
 
         }
 

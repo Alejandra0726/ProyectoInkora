@@ -1,0 +1,5288 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+
+/* ==========================================
+   INKORA STUDIO / EXECUTIVE EDITION
+   SISTEMA VISUAL COMPLETO
+========================================== */
+
+body.administrador.studio-admin {
+
+    --studio-bg: #eef1f5;
+    --studio-surface: #ffffff;
+    --studio-soft: #f5f7fa;
+    --studio-border: #dce3ed;
+
+    --studio-text: #152238;
+    --studio-muted: #687991;
+    --studio-accent: #315fa7;
+
+    --studio-sidebar: #101827;
+    --studio-sidebar-soft: #202d42;
+
+    --studio-hover: #eaf0f9;
+    --studio-input: #f5f7fa;
+
+    --studio-radius: 22px;
+
+    --studio-font:
+        "Manrope",
+        "Inter",
+        "Segoe UI",
+        sans-serif;
+
+    --control-sidebar: 265px;
+
+    --admin-fondo: var(--studio-bg);
+    --admin-texto: var(--studio-text);
+    --admin-gris: var(--studio-muted);
+    --admin-borde: var(--studio-border);
+    --control-blue: var(--studio-accent);
+
+    margin: 0;
+    padding: 0;
+
+    min-height: 100vh;
+
+    background: var(--studio-bg);
+    color: var(--studio-text);
+
+    font-family: var(--studio-font);
+    font-size: 14px;
+
+    -webkit-font-smoothing: antialiased;
+
+}
+
+body.administrador.studio-admin *,
+body.administrador.studio-admin *::before,
+body.administrador.studio-admin *::after {
+
+    box-sizing: border-box;
+
+}
+
+.studio-admin h1,
+.studio-admin h2,
+.studio-admin h3,
+.studio-admin p {
+
+    margin: 0;
+
+}
+
+.studio-admin a {
+
+    text-decoration: none;
+
+}
+
+.studio-admin button,
+.studio-admin input,
+.studio-admin select,
+.studio-admin textarea {
+
+    font-family: inherit;
+
+}
+
+.studio-admin button {
+
+    cursor: pointer;
+
+}
+
+.studio-admin [hidden] {
+
+    display: none !important;
+
+}
+
+.studio-admin :focus-visible {
+
+    outline: 3px solid #91b6ed;
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================
+   MODO NOCTURNO
+========================================== */
+
+body.administrador.studio-admin.studio-dark {
+
+    --studio-bg: #0b111c;
+    --studio-surface: #151e2c;
+    --studio-soft: #1b2636;
+    --studio-border: #2b394d;
+
+    --studio-text: #edf2fa;
+    --studio-muted: #a7b5c9;
+    --studio-accent: #a1c4ff;
+
+    --studio-hover: #22334c;
+    --studio-input: #1b2636;
+
+    color-scheme: dark;
+
+}
+
+
+/* ==========================================
+   DISTRIBUCION GENERAL
+========================================== */
+
+.studio-admin .panel-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        var(--control-sidebar)
+        minmax(0, 1fr);
+
+    width: 100%;
+    min-height: 100vh;
+
+}
+
+.studio-admin .panel-main {
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    background: var(--studio-bg);
+
+}
+
+.studio-admin .panel-content {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 27px;
+
+    width: 100%;
+    max-width: 1800px;
+    min-width: 0;
+
+    padding: clamp(22px, 3vw, 43px);
+
+    margin: 0 auto;
+
+}
+
+.studio-admin .panel-content > * {
+
+    min-width: 0;
+
+}
+
+.studio-admin section[id] {
+
+    scroll-margin-top: 105px;
+
+}
+
+
+/* ==========================================
+   MENU LATERAL
+========================================== */
+
+.studio-admin .panel-sidebar {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 60;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 100vh;
+    height: 100dvh;
+
+    padding: 24px 17px;
+
+    background:
+
+        radial-gradient(
+            ellipse at top left,
+            #243653,
+            transparent 42%
+        ),
+
+        #101827;
+
+    color: #dce6f5;
+
+    border: none;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #354763 transparent;
+
+}
+
+.studio-admin .panel-sidebar::-webkit-scrollbar {
+
+    width: 4px;
+
+}
+
+.studio-admin .panel-sidebar::-webkit-scrollbar-thumb {
+
+    background: #354763;
+
+    border-radius: 5px;
+
+}
+
+
+/* ==========================================
+   MARCA INKORA
+========================================== */
+
+.studio-admin .admin-marca,
+.studio-admin .studio-brand {
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 3px 6px 21px;
+
+    margin: 0 0 18px;
+
+    border-bottom: 1px solid #ffffff16;
+
+    color: white;
+
+}
+
+.studio-admin .control-brand-logo {
+
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    background: white;
+
+    border-radius: 13px;
+
+    overflow: hidden;
+
+}
+
+.studio-admin .control-brand-logo img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 3px;
+
+    object-fit: contain;
+
+}
+
+.studio-admin .admin-marca strong {
+
+    display: block;
+
+    color: #ffffff;
+
+    font-size: 25px;
+    font-weight: 800;
+
+    letter-spacing: -.9px;
+
+    line-height: 1.1;
+
+}
+
+.studio-admin .admin-marca small {
+
+    display: block;
+
+    margin-top: 7px;
+
+    color: #9ab3d9;
+
+    font-size: 9px;
+
+    font-weight: 650;
+
+    letter-spacing: 3px;
+
+}
+
+
+/* ==========================================
+   ESPACIO DE TRABAJO
+========================================== */
+
+.studio-admin .studio-workspace {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 15px;
+
+    margin-bottom: 15px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #293f5d,
+            #1b293f
+        );
+
+    border: 1px solid #ffffff15;
+
+    border-radius: 15px;
+
+}
+
+.studio-admin .studio-workspace > div {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.studio-admin .studio-workspace span {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #a3b8d7;
+
+    font-size: 8px;
+
+    font-weight: 750;
+
+    letter-spacing: 1.2px;
+
+}
+
+.studio-admin .studio-workspace strong {
+
+    display: block;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 750;
+
+}
+
+.studio-admin .studio-workspace > i {
+
+    color: #a7c7ff;
+
+    font-size: 23px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* ==========================================
+   BUSCADOR LATERAL
+========================================== */
+
+.studio-admin .studio-search-button {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+    min-height: 43px;
+
+    padding: 10px 11px;
+
+    margin-bottom: 8px;
+
+    background: #ffffff06;
+
+    color: #b5c5dd;
+
+    border: 1px solid #ffffff16;
+
+    border-radius: 11px;
+
+    box-shadow: none;
+
+    font-size: 12px;
+
+    text-align: left;
+
+    transition:
+        background .2s,
+        border-color .2s;
+
+}
+
+.studio-admin .studio-search-button:hover {
+
+    background: #ffffff10;
+
+    border-color: #ffffff30;
+
+}
+
+.studio-admin .studio-search-button > i {
+
+    font-size: 15px;
+
+}
+
+.studio-admin .studio-search-button > span {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.studio-admin .studio-search-button kbd {
+
+    padding: 4px 6px;
+
+    background: #ffffff09;
+
+    border: 1px solid #ffffff12;
+
+    border-radius: 5px;
+
+    color: #b5c5dd;
+
+    font-size: 9px;
+
+    white-space: nowrap;
+
+}
+
+
+/* ==========================================
+   NAVEGACION ADMINISTRATIVA
+========================================== */
+
+.studio-admin .admin-menu {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+.studio-admin .control-nav-label {
+
+    padding: 16px 10px 8px;
+
+    color: #8fa5c4;
+
+    font-size: 9px;
+
+    font-weight: 750;
+
+    letter-spacing: 1.7px;
+
+}
+
+.studio-admin .admin-menu a {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 53px;
+
+    padding: 10px 12px;
+
+    background: transparent;
+
+    color: #c4d1e6;
+
+    border: 1px solid transparent;
+
+    border-radius: 12px;
+
+    box-shadow: none;
+
+    transition:
+        background .2s,
+        border-color .2s,
+        transform .2s;
+
+}
+
+.studio-admin .admin-menu a > i {
+
+    flex-shrink: 0;
+
+    width: 22px;
+
+    color: #a8bedf;
+
+    font-size: 19px;
+
+    text-align: center;
+
+}
+
+.studio-admin .studio-nav-information {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    gap: 4px;
+
+}
+
+.studio-admin .studio-nav-information strong {
+
+    display: block;
+
+    color: inherit;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+}
+
+.studio-admin .studio-nav-information small {
+
+    display: block;
+
+    color: #95a9c6;
+
+    font-size: 9px;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+}
+
+.studio-admin .admin-menu a > .studio-nav-number {
+
+    flex: 0;
+
+    color: #8196b5;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+}
+
+.studio-admin .admin-menu a:hover {
+
+    background: #ffffff09;
+
+    color: #ffffff;
+
+    transform: translateX(2px);
+
+}
+
+.studio-admin .admin-menu a.active {
+
+    background:
+
+        linear-gradient(
+            115deg,
+            #2d4669,
+            #21324c
+        );
+
+    color: #ffffff;
+
+    border-color: #809fcd30;
+
+}
+
+.studio-admin .admin-menu a.active::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+
+    width: 3px;
+
+    background: #b5d0ff;
+
+    border-radius: 0 4px 4px 0;
+
+}
+
+
+/* ==========================================
+   PARTE INFERIOR DEL MENU
+========================================== */
+
+.studio-admin .control-sidebar-bottom {
+
+    margin-top: auto;
+
+    padding-top: 25px;
+
+}
+
+.studio-admin .studio-sidebar-edition {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 16px 10px;
+
+    border-top: 1px solid #ffffff17;
+
+}
+
+.studio-admin .studio-sidebar-edition > i {
+
+    color: #a4c6ff;
+
+    font-size: 23px;
+
+}
+
+.studio-admin .studio-sidebar-edition strong {
+
+    display: block;
+
+    color: #dfe8f7;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+.studio-admin .studio-sidebar-edition small {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: #92a7c4;
+
+    font-size: 10px;
+
+}
+
+.studio-admin .control-exit {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px 10px;
+
+    color: #b7c7df;
+
+    font-size: 12px;
+
+    border-radius: 9px;
+
+}
+
+.studio-admin .control-exit:hover {
+
+    background: #ffffff09;
+
+    color: white;
+
+}
+
+.studio-admin .control-copyright {
+
+    display: block;
+
+    padding: 14px 10px 0;
+
+    color: #859bb9;
+
+    font-size: 10px;
+
+}
+
+
+/* ==========================================
+   MENU CONTRAIDO
+========================================== */
+
+.studio-admin.control-collapsed .panel-layout {
+
+    grid-template-columns:
+        0 minmax(0, 1fr);
+
+}
+
+.studio-admin.control-collapsed .panel-sidebar {
+
+    visibility: hidden;
+
+    padding: 0;
+
+    overflow: hidden;
+
+}
+
+.studio-admin .control-overlay {
+
+    display: none;
+
+}
+
+
+/* ==========================================
+   ENCABEZADO SUPERIOR
+========================================== */
+
+.studio-admin .panel-topbar {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 40;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    min-height: 77px;
+
+    padding: 14px clamp(20px, 3vw, 43px);
+
+    background: var(--studio-surface);
+
+    border-bottom: 1px solid var(--studio-border);
+
+    color: var(--studio-text);
+
+    box-shadow: none;
+
+}
+
+.studio-admin .control-top-left,
+.studio-admin .control-top-right {
+
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    min-width: 0;
+
+}
+
+.studio-admin .control-top-left strong {
+
+    color: var(--studio-text);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+}
+
+.studio-admin .control-toggle,
+.studio-admin .studio-theme-toggle {
+
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+    margin: 0;
+
+    background: var(--studio-soft);
+
+    color: var(--studio-text);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 12px;
+
+    font-size: 19px;
+
+    box-shadow: none;
+
+    cursor: pointer;
+
+    transition:
+        background .2s,
+        transform .2s;
+
+}
+
+.studio-admin .control-toggle:hover,
+.studio-admin .studio-theme-toggle:hover {
+
+    background: var(--studio-hover);
+
+    transform: translateY(-1px);
+
+}
+
+.studio-admin .control-header-date {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--studio-muted);
+
+    font-size: 12px;
+
+    white-space: nowrap;
+
+}
+
+.studio-admin .control-header-date i {
+
+    color: var(--studio-accent);
+
+    font-size: 16px;
+
+}
+
+.studio-admin .control-header-separator {
+
+    width: 1px;
+    height: 35px;
+
+    background: var(--studio-border);
+
+}
+
+.studio-admin .control-header-account {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.studio-admin .studio-header-avatar {
+
+    display: grid;
+    place-items: center;
+
+    width: 43px;
+    height: 43px;
+
+    flex-shrink: 0;
+
+    background: #243c64;
+
+    color: #ffffff;
+
+    border: none;
+
+    border-radius: 13px;
+
+    font-size: 20px;
+
+}
+
+.studio-admin .control-account-info {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 0;
+
+}
+
+.studio-admin .control-account-info > span {
+
+    color: var(--studio-text);
+
+    font-size: 13px;
+
+    font-weight: 750;
+
+}
+
+.studio-admin .control-account-info small {
+
+    color: var(--studio-muted);
+
+    font-size: 10px;
+
+}
+
+
+/* ==========================================
+   RUTA DE NAVEGACION
+========================================== */
+
+.studio-admin .control-breadcrumb {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 11px;
+
+    color: var(--studio-muted);
+
+    font-size: 12px;
+
+}
+
+.studio-admin .control-breadcrumb a {
+
+    color: var(--studio-muted);
+
+}
+
+.studio-admin .control-breadcrumb a:hover {
+
+    color: var(--studio-accent);
+
+}
+
+.studio-admin .control-breadcrumb strong {
+
+    color: var(--studio-text);
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================
+   PORTADAS DE LOS MODULOS
+========================================== */
+
+.studio-admin .control-hero {
+
+    position: relative;
+
+    isolation: isolate;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(0, .8fr);
+
+    align-items: center;
+
+    min-height: 320px;
+
+    padding: 38px 42px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 92% 0%,
+            #46658f,
+            transparent 65%
+        ),
+
+        linear-gradient(
+            125deg,
+            #142139,
+            #223957
+        );
+
+    color: white;
+
+    border-radius: 26px;
+
+    overflow: hidden;
+
+}
+
+.studio-admin .control-hero-content {
+
+    position: relative;
+
+    z-index: 3;
+
+    min-width: 0;
+
+}
+
+.studio-admin .control-hero-label {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 20px;
+
+    color: #aac5ed;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.7px;
+
+}
+
+.studio-admin .control-hero-label > span {
+
+    width: 7px;
+    height: 7px;
+
+    background: #a0c3ff;
+
+    border-radius: 50%;
+
+}
+
+.studio-admin .control-hero h1 {
+
+    color: #ffffff;
+
+    font-size: clamp(34px, 3.9vw, 60px);
+
+    font-weight: 800;
+
+    letter-spacing: -2.7px;
+
+    line-height: 1.08;
+
+}
+
+.studio-admin .control-hero h2 {
+
+    margin-top: 20px;
+
+    color: #dbe8fc;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+}
+
+.studio-admin .control-hero p {
+
+    max-width: 540px;
+
+    margin-top: 14px;
+
+    color: #bdcde5;
+
+    font-size: 13px;
+
+    line-height: 1.85;
+
+}
+
+.studio-admin .control-hero-actions {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+}
+
+.studio-admin .control-white-button,
+.studio-admin .control-outline-button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 44px;
+
+    padding: 12px 21px;
+
+    border-radius: 25px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition:
+        background .2s,
+        transform .2s;
+
+}
+
+.studio-admin .control-white-button {
+
+    background: #ffffff;
+
+    color: #142139;
+
+    border: 1px solid transparent;
+
+}
+
+.studio-admin .control-white-button:hover {
+
+    background: #e5efff;
+
+    transform: translateY(-2px);
+
+}
+
+.studio-admin .control-outline-button {
+
+    background: transparent;
+
+    color: white;
+
+    border: 1px solid #ffffff35;
+
+}
+
+.studio-admin .control-outline-button:hover {
+
+    background: #ffffff12;
+
+}
+
+.studio-admin .control-hero-date {
+
+    position: absolute;
+
+    right: 26px;
+    bottom: 20px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #b5c9e8;
+
+    font-size: 11px;
+
+}
+
+
+/* ==========================================
+   ARTE GEOMETRICO DE PORTADAS
+========================================== */
+
+.studio-admin .control-hero-art {
+
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+
+    min-height: 260px;
+
+}
+
+.studio-admin .control-orbit {
+
+    position: absolute;
+
+    border: 1px solid #a1bdec35;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+}
+
+.studio-admin .orbit-one {
+
+    width: 160px;
+    height: 160px;
+
+}
+
+.studio-admin .orbit-two {
+
+    width: 220px;
+    height: 220px;
+
+}
+
+.studio-admin .orbit-three {
+
+    width: 285px;
+    height: 285px;
+
+}
+
+.studio-admin .control-art-center {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 135px;
+    height: 135px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff20,
+        #ffffff08
+    );
+
+    border: 1px solid #ffffff35;
+
+    border-radius: 28px;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+
+        0 20px 60px #0003,
+
+        inset 0 1px 0 #ffffff20;
+
+    animation: studioFloat 6s ease-in-out infinite;
+
+}
+
+.studio-admin .control-art-center i {
+
+    color: #d8e7ff;
+
+    font-size: 36px;
+
+}
+
+.studio-admin .control-art-center strong {
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+
+}
+
+.studio-admin .control-art-center span {
+
+    color: #acc4e6;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+}
+
+.studio-admin .control-art-icon {
+
+    position: absolute;
+
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    background: #365d99;
+
+    color: #ffffff;
+
+    border: 1px solid #ffffff30;
+
+    border-radius: 14px;
+
+    font-size: 22px;
+
+    box-shadow: 0 12px 25px #0002;
+
+    animation: studioFloat 5s ease-in-out infinite;
+
+}
+
+.studio-admin .art-sales {
+
+    top: 5px;
+
+    left: calc(50% - 24px);
+
+}
+
+.studio-admin .art-stock {
+
+    bottom: 25px;
+
+    left: calc(50% - 137px);
+
+    animation-delay: -2s;
+
+}
+
+.studio-admin .art-users {
+
+    bottom: 25px;
+
+    right: calc(50% - 137px);
+
+    animation-delay: -3s;
+
+}
+
+@keyframes studioFloat {
+
+    0%, 100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-7px);
+
+    }
+
+}
+
+@keyframes studioSpin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+.studio-admin .control-loading i {
+
+    animation: studioSpin .9s linear infinite;
+
+}
+
+
+/* ==========================================
+   ENCABEZADOS Y TITULOS
+========================================== */
+
+.studio-admin .control-section-title {
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 8px;
+
+}
+
+.studio-admin .control-kicker,
+.studio-admin .studio-eyebrow {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--studio-accent);
+
+    font-size: 10px;
+
+    font-weight: 750;
+
+    letter-spacing: 1.7px;
+
+}
+
+.studio-admin .control-section-title h2 {
+
+    color: var(--studio-text);
+
+    font-size: clamp(25px, 2.6vw, 35px);
+
+    font-weight: 800;
+
+    letter-spacing: -1.4px;
+
+    line-height: 1.2;
+
+}
+
+.studio-admin .control-section-title p {
+
+    margin-top: 10px;
+
+    color: var(--studio-muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+.studio-admin .control-section-link {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--studio-accent);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+.studio-admin .control-section-link:hover {
+
+    text-decoration: underline;
+
+}
+
+.studio-admin .studio-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 7px 0;
+
+}
+
+.studio-admin .studio-heading h1 {
+
+    color: var(--studio-text);
+
+    font-size: clamp(34px, 4vw, 55px);
+
+    font-weight: 800;
+
+    letter-spacing: -2.5px;
+
+    line-height: 1.1;
+
+}
+
+.studio-admin .studio-heading p {
+
+    margin-top: 13px;
+
+    color: var(--studio-muted);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+.studio-admin .studio-heading-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 78px;
+    height: 78px;
+
+    flex-shrink: 0;
+
+    background: var(--studio-surface);
+
+    color: var(--studio-accent);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 22px;
+
+    font-size: 35px;
+
+}
+
+
+/* ==========================================
+   ENCABEZADOS DE VISTAS ANTERIORES
+========================================== */
+
+.studio-admin .panel-heading {
+
+    position: relative;
+
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-height: 210px;
+
+    padding: 35px 40px;
+
+    background:
+
+        radial-gradient(
+            ellipse at top right,
+            #46658f,
+            transparent 65%
+        ),
+
+        #182c49;
+
+    border-radius: 23px;
+
+    overflow: hidden;
+
+}
+
+.studio-admin .panel-heading::before {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    width: 330px;
+    height: 330px;
+
+    top: -100px;
+    right: -60px;
+
+    border: 1px solid #ffffff20;
+
+    border-radius: 50%;
+
+    box-shadow:
+
+        0 0 0 35px #ffffff05,
+
+        0 0 0 70px #ffffff04,
+
+        0 0 0 105px #ffffff03;
+
+}
+
+.studio-admin .panel-heading > span {
+
+    display: block;
+
+    margin-bottom: 13px;
+
+    color: #aac5ed;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+.studio-admin .panel-heading h1 {
+
+    color: white;
+
+    font-size: clamp(30px, 3.8vw, 51px);
+
+    font-weight: 800;
+
+    letter-spacing: -2px;
+
+}
+
+.studio-admin .panel-heading p {
+
+    margin-top: 13px;
+
+    color: #bdcde5;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================
+   TARJETAS GENERALES
+========================================== */
+
+.studio-admin .panel-card {
+
+    width: 100%;
+
+    min-width: 0;
+
+    margin: 0;
+
+    padding: 28px;
+
+    background: var(--studio-surface);
+
+    color: var(--studio-text);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: var(--studio-radius);
+
+    box-shadow: 0 5px 25px #182d4e03;
+
+}
+
+.studio-admin .panel-card h2 {
+
+    color: var(--studio-text);
+
+    font-size: 23px;
+
+    font-weight: 750;
+
+    letter-spacing: -.8px;
+
+}
+
+.studio-admin .panel-card h3 {
+
+    margin: 23px 0 16px;
+
+    color: var(--studio-text);
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+}
+
+.studio-admin .panel-card > p {
+
+    color: var(--studio-muted);
+
+    line-height: 1.8;
+
+}
+
+.studio-admin .resumen-card-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+
+}
+
+.studio-admin .resumen-card-header p {
+
+    margin-top: 10px;
+
+    color: var(--studio-muted);
+
+    font-size: 13px;
+
+    line-height: 1.75;
+
+}
+
+
+/* ==========================================
+   INDICADORES FINANCIEROS
+========================================== */
+
+.studio-admin .control-finance-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 19px;
+
+}
+
+.studio-admin .control-income-card {
+
+    position: relative;
+
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    min-height: 190px;
+
+    padding: 25px;
+
+    background:
+
+        linear-gradient(
+            125deg,
+            #243c64,
+            #426798
+        );
+
+    color: white;
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+}
+
+.studio-admin .control-income-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: -90px;
+    right: -70px;
+
+    width: 240px;
+    height: 240px;
+
+    border: 35px solid #ffffff08;
+
+    border-radius: 50%;
+
+}
+
+.studio-admin .control-metric-top {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+}
+
+.studio-admin .control-metric-top > span {
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: .8px;
+
+}
+
+.studio-admin .control-metric-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    flex-shrink: 0;
+
+    background: #ffffff18;
+
+    color: inherit;
+
+    border-radius: 13px;
+
+    font-size: 21px;
+
+}
+
+.studio-admin .control-income-card > strong {
+
+    display: block;
+
+    margin: 20px 0 18px;
+
+    color: white;
+
+    font-size: clamp(27px, 3vw, 42px);
+
+    font-weight: 750;
+
+    letter-spacing: -1.5px;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+
+}
+
+.studio-admin .control-income-bottom {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: auto;
+
+    color: #d0def3;
+
+    font-size: 11px;
+
+}
+
+.studio-admin .control-income-bottom a {
+
+    color: white;
+
+    font-size: 11px;
+
+}
+
+.studio-admin .control-metric {
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 25px;
+
+    background: var(--studio-surface);
+
+    color: var(--studio-text);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 22px;
+
+    transition:
+        transform .25s,
+        box-shadow .25s;
+
+}
+
+.studio-admin .control-metric:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 12px 30px #1421390c;
+
+}
+
+.studio-admin .control-metric-top > span {
+
+    line-height: 1.5;
+
+}
+
+.studio-admin .control-metric .control-metric-top > span {
+
+    color: var(--studio-muted);
+
+}
+
+.studio-admin .control-metric > strong {
+
+    display: block;
+
+    margin: 20px 0 10px;
+
+    color: var(--studio-text);
+
+    font-size: 36px;
+
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.studio-admin .control-metric p {
+
+    color: var(--studio-muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+.studio-admin .control-metric-link {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: auto;
+
+    padding-top: 17px;
+
+    color: var(--studio-accent);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================
+   INDICADORES GENERALES
+========================================== */
+
+.studio-admin .panel-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(185px, 1fr));
+
+    gap: 18px;
+
+}
+
+.studio-admin .indicador {
+
+    display: flex;
+    align-items: center;
+
+    gap: 17px;
+
+    min-width: 0;
+
+    min-height: 125px;
+
+    padding: 22px;
+
+    background: var(--studio-surface);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 20px;
+
+    box-shadow: none;
+
+    transition:
+        transform .2s,
+        border-color .2s;
+
+}
+
+.studio-admin .indicador:hover {
+
+    transform: translateY(-3px);
+
+    border-color: var(--studio-accent);
+
+}
+
+.studio-admin .indicador > i {
+
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    background: var(--studio-soft);
+
+    color: var(--studio-accent);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 14px;
+
+    font-size: 23px;
+
+}
+
+.studio-admin .indicador > div {
+
+    min-width: 0;
+
+}
+
+.studio-admin .indicador p {
+
+    margin-bottom: 8px;
+
+    color: var(--studio-muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+.studio-admin .indicador strong {
+
+    display: block;
+
+    color: var(--studio-text);
+
+    font-size: clamp(25px, 2.8vw, 35px);
+
+    font-weight: 800;
+
+    letter-spacing: -1.2px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================
+   COLORES DE ICONOS
+========================================== */
+
+.studio-admin .control-metric-icon.blue,
+.studio-admin .control-radar-icon.blue,
+.studio-admin .control-person-icon.blue {
+
+    background: #e7eefb;
+
+    color: #315fa7;
+
+}
+
+.studio-admin .control-metric-icon.amber,
+.studio-admin .control-radar-icon.amber {
+
+    background: #fff1d9;
+
+    color: #a47423;
+
+}
+
+.studio-admin .control-radar-icon.red {
+
+    background: #fbe6eb;
+
+    color: #bf4560;
+
+}
+
+.studio-admin .control-person-icon.purple {
+
+    background: #eee8fa;
+
+    color: #7955b5;
+
+}
+
+.studio-admin .control-person-icon.green {
+
+    background: #e3f2ea;
+
+    color: #27855e;
+
+}
+
+
+/* ==========================================
+   GRAFICAS DEL CENTRO DE CONTROL
+========================================== */
+
+.studio-admin .control-overview {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(270px, 1fr);
+
+    gap: 22px;
+
+}
+
+.studio-admin .control-period {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 12px;
+
+    background: var(--studio-soft);
+
+    color: var(--studio-muted);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 9px;
+
+    font-size: 11px;
+
+}
+
+.studio-admin .control-chart-legend {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 18px;
+
+    color: var(--studio-muted);
+
+    font-size: 11px;
+
+}
+
+.studio-admin .control-chart-legend > span {
+
+    width: 9px;
+    height: 9px;
+
+    background: #4269a7;
+
+    border-radius: 3px;
+
+}
+
+.studio-admin .grafica-ventas {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(7, minmax(0, 1fr));
+
+    align-items: end;
+
+    gap: 9px;
+
+    min-height: 240px;
+
+    padding: 10px 0 20px;
+
+    background:
+
+        repeating-linear-gradient(
+            to top,
+            transparent 0,
+            transparent 49px,
+            var(--studio-border) 50px,
+            transparent 51px
+        );
+
+}
+
+.studio-admin .grafica-columna {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 9px;
+
+    min-width: 0;
+
+}
+
+.studio-admin .grafica-valor {
+
+    color: var(--studio-text);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+
+}
+
+.studio-admin .grafica-contenedor-barra {
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    width: 100%;
+    height: 180px;
+
+}
+
+.studio-admin .grafica-barra {
+
+    width: min(36px, 75%);
+
+    background:
+
+        linear-gradient(
+            to top,
+            #31558b,
+            #8baee2
+        );
+
+    border-radius: 7px 7px 3px 3px;
+
+    transition:
+        height .5s,
+        filter .2s;
+
+}
+
+.studio-admin .grafica-barra:hover {
+
+    filter: brightness(1.12);
+
+}
+
+.studio-admin .grafica-dia {
+
+    color: var(--studio-muted);
+
+    font-size: 11px;
+
+    text-align: center;
+
+}
+
+.studio-admin .grafica-total {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    padding-top: 22px;
+
+    background: transparent;
+
+    border-top: 1px solid var(--studio-border);
+
+}
+
+.studio-admin .grafica-total small {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--studio-muted);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+.studio-admin .grafica-total strong {
+
+    color: var(--studio-text);
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+}
+
+
+/* ==========================================
+   RADAR OPERATIVO
+========================================== */
+
+.studio-admin .control-radar {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+}
+
+.studio-admin .control-radar > div:first-child p {
+
+    margin-top: 10px;
+
+    color: var(--studio-muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+.studio-admin .control-radar-item {
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 15px;
+
+    background: var(--studio-soft);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 14px;
+
+    transition:
+        background .2s,
+        transform .2s;
+
+}
+
+.studio-admin .control-radar-item:hover {
+
+    background: var(--studio-hover);
+
+    transform: translateX(3px);
+
+}
+
+.studio-admin .control-radar-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    font-size: 20px;
+
+}
+
+.studio-admin .control-radar-text {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.studio-admin .control-radar-text span {
+
+    display: block;
+
+    color: var(--studio-muted);
+
+    font-size: 11px;
+
+}
+
+.studio-admin .control-radar-text strong {
+
+    display: block;
+
+    margin-top: 6px;
+
+    color: var(--studio-text);
+
+    font-size: 26px;
+
+    font-weight: 800;
+
+}
+
+.studio-admin .control-radar-item > i {
+
+    color: var(--studio-muted);
+
+    font-size: 12px;
+
+}
+
+.studio-admin .control-radar-note {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    margin-top: auto;
+
+    background: var(--studio-soft);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 12px;
+
+}
+
+.studio-admin .control-radar-note i {
+
+    color: var(--studio-accent);
+
+    font-size: 17px;
+
+}
+
+.studio-admin .control-radar-note p {
+
+    color: var(--studio-muted);
+
+    font-size: 11px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================
+   ORGANIZACION EMPRESARIAL
+========================================== */
+
+.studio-admin .control-people-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 19px;
+
+}
+
+.studio-admin .control-person-card {
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    min-width: 0;
+
+    padding: 22px;
+
+    background: var(--studio-surface);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 20px;
+
+    transition: transform .2s;
+
+}
+
+.studio-admin .control-person-card:hover {
+
+    transform: translateY(-3px);
+
+}
+
+.studio-admin .control-person-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    border-radius: 14px;
+
+    font-size: 24px;
+
+}
+
+.studio-admin .control-person-card > div:nth-child(2) {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.studio-admin .control-person-card span {
+
+    color: var(--studio-muted);
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+}
+
+.studio-admin .control-person-card strong {
+
+    display: block;
+
+    margin-top: 6px;
+
+    color: var(--studio-text);
+
+    font-size: 30px;
+
+    font-weight: 800;
+
+}
+
+.studio-admin .control-person-card > a {
+
+    color: var(--studio-accent);
+
+    font-size: 15px;
+
+}
+
+
+/* ==========================================
+   PERFIL / TARJETA DE IDENTIDAD
+========================================== */
+
+.studio-admin .studio-identity {
+
+    position: relative;
+
+    isolation: isolate;
+
+    display: block;
+
+    padding: 32px 37px;
+
+    background:
+
+        radial-gradient(
+            ellipse at top right,
+            #47658e,
+            transparent 65%
+        ),
+
+        linear-gradient(
+            125deg,
+            #142139,
+            #223957
+        );
+
+    color: #ffffff;
+
+    border: 1px solid #ffffff18;
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+}
+
+.studio-admin .studio-identity-decoration {
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: -230px;
+    right: -110px;
+
+    width: 580px;
+    height: 580px;
+
+    border: 1px solid #ffffff18;
+
+    border-radius: 50%;
+
+    box-shadow:
+
+        0 0 0 45px #ffffff05,
+
+        0 0 0 90px #ffffff04,
+
+        0 0 0 135px #ffffff03;
+
+}
+
+.studio-admin .studio-identity-top {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 27px;
+
+}
+
+.studio-admin .studio-identity-top span {
+
+    color: #afc7e9;
+
+    font-size: 10px;
+
+    font-weight: 750;
+
+    letter-spacing: 2px;
+
+}
+
+.studio-admin .studio-identity-top i {
+
+    color: #c2d7f4;
+
+    font-size: 26px;
+
+}
+
+.studio-admin .studio-identity-person {
+
+    display: flex;
+    align-items: center;
+
+    gap: 24px;
+
+    margin: 0;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+}
+
+.studio-admin .studio-profile-avatar {
+
+    display: grid;
+    place-items: center;
+
+    width: 98px;
+    height: 98px;
+
+    flex-shrink: 0;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #6483af,
+            #385479
+        );
+
+    border: 1px solid #ffffff35;
+
+    border-radius: 25px;
+
+    box-shadow: 0 12px 35px #0002;
+
+}
+
+.studio-admin .studio-profile-avatar span {
+
+    color: white;
+
+    font-size: 40px;
+
+    font-weight: 800;
+
+}
+
+.studio-admin .studio-identity-person .perfil-informacion {
+
+    min-width: 0;
+
+}
+
+.studio-admin .studio-identity-person .perfil-informacion > small {
+
+    color: #aac1e2;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+}
+
+.studio-admin .studio-identity-person h2 {
+
+    margin: 7px 0;
+
+    color: #ffffff;
+
+    font-size: clamp(28px, 4vw, 43px);
+
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.studio-admin .studio-identity-person p {
+
+    color: #c5d5eb;
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.studio-admin .studio-role {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 13px;
+
+    padding: 8px 12px;
+
+    background: #ffffff12;
+
+    border: 1px solid #ffffff20;
+
+    border-radius: 9px;
+
+    color: #dfeaff;
+
+    font-size: 11px;
+
+}
+
+.studio-admin .studio-identity-bottom {
+
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+
+    gap: 40px;
+
+    margin-top: 30px;
+
+    padding-top: 23px;
+
+    border-top: 1px solid #ffffff20;
+
+}
+
+.studio-admin .studio-identity-bottom small {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #a9c1e3;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+}
+
+.studio-admin .studio-identity-bottom strong {
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+.studio-admin .studio-identity-symbol {
+
+    margin-left: auto;
+
+    color: #b7cdec;
+
+    font-size: 30px;
+
+}
+
+
+/* ==========================================
+   PERFIL / DISTRIBUCION PRINCIPAL
+========================================== */
+
+.studio-admin .studio-profile-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 22px;
+
+}
+
+.studio-admin .studio-profile-card {
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 29px;
+
+    background: var(--studio-surface);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 23px;
+
+}
+
+.studio-admin .studio-profile-card form {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+}
+
+.studio-admin .studio-card-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 21px;
+
+}
+
+.studio-admin .studio-card-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 54px;
+    height: 54px;
+
+    background: var(--studio-soft);
+
+    color: var(--studio-accent);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 15px;
+
+    font-size: 26px;
+
+}
+
+.studio-admin .studio-card-heading > span {
+
+    color: var(--studio-muted);
+
+    font-size: 12px;
+
+    font-weight: 650;
+
+    letter-spacing: 2px;
+
+}
+
+.studio-admin .studio-profile-card h2 {
+
+    color: var(--studio-text);
+
+    font-size: 24px;
+
+    font-weight: 800;
+
+    letter-spacing: -.9px;
+
+    line-height: 1.3;
+
+}
+
+.studio-admin .studio-card-description {
+
+    margin: 12px 0 25px;
+
+    color: var(--studio-muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================
+   FORMULARIOS GENERALES
+========================================== */
+
+.studio-admin .form-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+
+}
+
+.studio-admin .studio-form {
+
+    grid-template-columns: 1fr;
+
+    gap: 23px;
+
+}
+
+.studio-admin .form-group {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    min-width: 0;
+
+}
+
+.studio-admin .form-group label {
+
+    color: var(--studio-text);
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+}
+
+.studio-admin .form-group input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.studio-admin .form-group select,
+.studio-admin .form-group textarea {
+
+    display: block;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 49px;
+
+    padding: 13px 15px;
+
+    background: var(--studio-input);
+
+    color: var(--studio-text);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 11px;
+
+    outline: none;
+
+    font-size: 13px;
+
+    box-shadow: none;
+
+    transition:
+
+        background .2s,
+
+        border-color .2s,
+
+        box-shadow .2s;
+
+}
+
+.studio-admin .form-group input::placeholder,
+.studio-admin .form-group textarea::placeholder {
+
+    color: var(--studio-muted);
+
+    opacity: .85;
+
+}
+
+.studio-admin .form-group input:focus,
+.studio-admin .form-group select:focus,
+.studio-admin .form-group textarea:focus {
+
+    background: var(--studio-surface);
+
+    border-color: var(--studio-accent);
+
+    box-shadow: 0 0 0 3px #779ddd20;
+
+}
+
+.studio-admin .form-group input[readonly],
+.studio-admin .form-group input:disabled {
+
+    background: var(--studio-soft);
+
+    color: var(--studio-muted);
+
+}
+
+.studio-admin .form-group textarea {
+
+    min-height: 110px;
+
+    resize: vertical;
+
+}
+
+.studio-admin .form-group small {
+
+    color: var(--studio-muted);
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+}
+
+.studio-admin .form-group.full,
+.studio-admin .form-group.full-width {
+
+    grid-column: 1 / -1;
+
+}
+
+.studio-admin .studio-readonly {
+
+    position: relative;
+
+    width: 100%;
+
+}
+
+.studio-admin .studio-readonly input {
+
+    padding-right: 45px !important;
+
+}
+
+.studio-admin .studio-readonly > i {
+
+    position: absolute;
+
+    top: 50%;
+
+    right: 15px;
+
+    transform: translateY(-50%);
+
+    color: var(--studio-muted);
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   CONTRASEÑAS / OJOS CORREGIDOS
+========================================== */
+
+.studio-admin .perfil-campo-password {
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+.studio-admin .perfil-campo-password input {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 49px;
+
+    padding-right: 53px !important;
+
+    background: var(--studio-input);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 11px;
+
+    color: var(--studio-text);
+
+}
+
+.studio-admin .perfil-campo-password .mostrar-contrasena {
+
+    position: absolute;
+
+    top: 50%;
+    right: 6px;
+
+    transform: translateY(-50%);
+
+    display: grid;
+    place-items: center;
+
+    width: 37px;
+    height: 37px;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+
+    color: var(--studio-muted);
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-size: 17px;
+
+    box-shadow: none;
+
+    cursor: pointer;
+
+}
+
+.studio-admin .perfil-campo-password .mostrar-contrasena:hover {
+
+    background: var(--studio-hover);
+
+    color: var(--studio-accent);
+
+}
+
+
+/* ==========================================
+   FORTALEZA DE CONTRASEÑA
+========================================== */
+
+.studio-admin .studio-password-strength {
+
+    margin-top: 5px;
+
+}
+
+.studio-admin .studio-strength-bars {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 6px;
+
+    margin-bottom: 8px;
+
+}
+
+.studio-admin .studio-strength-bars span {
+
+    display: block;
+
+    height: 5px;
+
+    background: var(--studio-border);
+
+    border-radius: 6px;
+
+    transition: background .2s;
+
+}
+
+.studio-admin .studio-match {
+
+    color: #258b62 !important;
+
+}
+
+.studio-admin .studio-no-match {
+
+    color: #d45f73 !important;
+
+}
+
+
+/* ==========================================
+   RECOMENDACIONES DE SEGURIDAD
+========================================== */
+
+.studio-admin .perfil-recomendacion {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 17px;
+
+    margin-top: 23px;
+
+    background: var(--studio-soft);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 13px;
+
+}
+
+.studio-admin .perfil-recomendacion > i {
+
+    flex-shrink: 0;
+
+    color: var(--studio-accent);
+
+    font-size: 18px;
+
+}
+
+.studio-admin .perfil-recomendacion strong {
+
+    display: block;
+
+    color: var(--studio-text);
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+}
+
+.studio-admin .perfil-recomendacion p {
+
+    margin-top: 7px;
+
+    color: var(--studio-muted);
+
+    font-size: 11px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================
+   BOTONES GENERALES
+========================================== */
+
+.studio-admin .panel-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    width: auto;
+
+    min-height: 44px;
+
+    padding: 12px 20px;
+
+    background: #243c64;
+
+    color: #ffffff;
+
+    border: 1px solid transparent;
+
+    border-radius: 11px;
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+    box-shadow: none;
+
+    cursor: pointer;
+
+    transition:
+
+        background .2s,
+
+        transform .2s;
+
+}
+
+.studio-admin .panel-btn:hover:not(:disabled) {
+
+    background: #365888;
+
+    transform: translateY(-2px);
+
+}
+
+.studio-admin .panel-btn.secondary {
+
+    background: var(--studio-soft);
+
+    color: var(--studio-text);
+
+    border-color: var(--studio-border);
+
+}
+
+.studio-admin .panel-btn.secondary:hover:not(:disabled) {
+
+    background: var(--studio-hover);
+
+}
+
+.studio-admin button:disabled {
+
+    opacity: .45;
+
+    cursor: not-allowed;
+
+}
+
+.studio-admin .form-actions {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid var(--studio-border);
+
+}
+
+.studio-admin .studio-form-actions {
+
+    margin-top: auto;
+
+    padding-top: 24px;
+
+}
+
+.studio-admin .studio-profile-card .studio-form-actions {
+
+    margin-top: 25px;
+
+}
+
+.studio-admin #camposContrasena:not([hidden]) {
+
+    margin-top: 24px;
+
+    padding-top: 24px;
+
+    border-top: 1px solid var(--studio-border);
+
+}
+
+
+/* ==========================================
+   PERSONALIZACION DEL PERFIL
+========================================== */
+
+.studio-admin .studio-preferences {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(260px, 1fr);
+
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 30px;
+
+    background: var(--studio-surface);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 23px;
+
+}
+
+.studio-admin .studio-preferences h2 {
+
+    color: var(--studio-text);
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+}
+
+.studio-admin .studio-preferences p {
+
+    margin-top: 12px;
+
+    color: var(--studio-muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+.studio-admin .studio-theme-options {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+}
+
+.studio-admin .studio-theme-option {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 12px;
+
+    background: var(--studio-surface);
+
+    color: var(--studio-text);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 14px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    text-align: left;
+
+    box-shadow: none;
+
+    transition:
+        border-color .2s,
+        transform .2s;
+
+}
+
+.studio-admin .studio-theme-option:hover {
+
+    transform: translateY(-2px);
+
+    border-color: var(--studio-accent);
+
+}
+
+.studio-admin .studio-theme-option.selected {
+
+    border-color: var(--studio-accent);
+
+    box-shadow: 0 0 0 2px #779ddd20;
+
+}
+
+.studio-admin .studio-theme-preview {
+
+    display: flex;
+
+    gap: 7px;
+
+    width: 100%;
+    height: 105px;
+
+    padding: 10px;
+
+    border-radius: 9px;
+
+    overflow: hidden;
+
+}
+
+.studio-admin .studio-theme-preview.light {
+
+    background: #e8edf4;
+
+}
+
+.studio-admin .studio-theme-preview.dark {
+
+    background: #0b111c;
+
+}
+
+.studio-admin .studio-theme-preview > span {
+
+    display: block;
+
+    width: 26%;
+
+    background: #24354f;
+
+    border-radius: 5px;
+
+}
+
+.studio-admin .studio-theme-preview > div {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 7px;
+
+}
+
+.studio-admin .studio-theme-preview > div > span {
+
+    display: block;
+
+    flex: 1;
+
+    background: #ffffff;
+
+    border-radius: 5px;
+
+}
+
+.studio-admin .studio-theme-preview.dark > div > span {
+
+    background: #263449;
+
+}
+
+
+/* ==========================================
+   BUSCADOR INTELIGENTE / CTRL K
+========================================== */
+
+.studio-admin .studio-command-dialog {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: min(590px, 92vw);
+
+    max-height: 85dvh;
+
+    margin: auto;
+
+    padding: 0;
+
+    background: var(--studio-surface);
+
+    color: var(--studio-text);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 23px;
+
+    box-shadow: 0 30px 100px #0005;
+
+    overflow: auto;
+
+}
+
+.studio-admin .studio-command-dialog:not([open]) {
+
+    display: none;
+
+}
+
+.studio-admin .studio-command-dialog::backdrop {
+
+    background: #07101d99;
+
+    backdrop-filter: blur(6px);
+
+}
+
+.studio-admin .studio-command-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 22px;
+
+    border-bottom: 1px solid var(--studio-border);
+
+}
+
+.studio-admin .studio-command-header > i {
+
+    color: var(--studio-accent);
+
+    font-size: 21px;
+
+}
+
+.studio-admin .studio-command-header input {
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 8px 0;
+
+    background: transparent;
+
+    color: var(--studio-text);
+
+    border: none;
+
+    outline: none;
+
+    font-size: 16px;
+
+    box-shadow: none;
+
+}
+
+.studio-admin .studio-command-header input::placeholder {
+
+    color: var(--studio-muted);
+
+}
+
+.studio-admin .studio-command-header button {
+
+    display: grid;
+    place-items: center;
+
+    width: 33px;
+    height: 33px;
+
+    padding: 0;
+
+    background: var(--studio-soft);
+
+    color: var(--studio-muted);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 8px;
+
+}
+
+.studio-admin .studio-command-label {
+
+    padding: 18px 23px 12px;
+
+    color: var(--studio-muted);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+}
+
+.studio-admin .studio-command-results {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    max-height: 420px;
+
+    padding: 0 12px 15px;
+
+    overflow-y: auto;
+
+}
+
+.studio-admin .studio-command-results a {
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 12px;
+
+    color: var(--studio-text);
+
+    border-radius: 11px;
+
+}
+
+.studio-admin .studio-command-results a:hover,
+.studio-admin .studio-command-results a:focus-visible {
+
+    background: var(--studio-hover);
+
+}
+
+.studio-admin .studio-command-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    background: var(--studio-soft);
+
+    color: var(--studio-accent);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 12px;
+
+    font-size: 19px;
+
+}
+
+.studio-admin .studio-command-results a > div:nth-child(2) {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.studio-admin .studio-command-results strong {
+
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 750;
+
+}
+
+.studio-admin .studio-command-results small {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--studio-muted);
+
+    font-size: 11px;
+
+}
+
+.studio-admin .studio-command-results a > i {
+
+    color: var(--studio-muted);
+
+    font-size: 13px;
+
+}
+
+.studio-admin .studio-command-results p {
+
+    padding: 25px 15px;
+
+    color: var(--studio-muted);
+
+    text-align: center;
+
+}
+
+.studio-admin .studio-command-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 16px 22px;
+
+    background: var(--studio-soft);
+
+    color: var(--studio-muted);
+
+    border-top: 1px solid var(--studio-border);
+
+    font-size: 11px;
+
+}
+
+.studio-admin .studio-command-footer kbd {
+
+    padding: 5px 8px;
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 5px;
+
+}
+
+
+/* ==========================================
+   BUSQUEDAS Y FILTROS
+========================================== */
+
+.studio-admin .toolbar {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    padding: 16px;
+
+    margin: 18px 0 24px;
+
+    background: var(--studio-soft);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 14px;
+
+}
+
+.studio-admin .toolbar input,
+.studio-admin .toolbar select {
+
+    min-width: 0;
+
+    min-height: 45px;
+
+    padding: 12px 15px;
+
+    background: var(--studio-surface);
+
+    color: var(--studio-text);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+}
+
+.studio-admin .toolbar input[type="search"],
+.studio-admin .toolbar input[type="text"] {
+
+    flex: 1;
+
+    width: 100%;
+
+    max-width: 550px;
+
+}
+
+.studio-admin .toolbar input::placeholder {
+
+    color: var(--studio-muted);
+
+}
+
+.studio-admin .toolbar input:focus,
+.studio-admin .toolbar select:focus {
+
+    outline: none;
+
+    border-color: var(--studio-accent);
+
+    box-shadow: 0 0 0 3px #779ddd20;
+
+}
+
+
+/* ==========================================
+   TABLAS ADMINISTRATIVAS
+========================================== */
+
+.studio-admin .table-container {
+
+    width: 100%;
+
+    min-width: 0;
+
+    margin-top: 18px;
+
+    background: var(--studio-surface);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 14px;
+
+    overflow-x: auto;
+
+    scrollbar-width: thin;
+
+}
+
+.studio-admin .panel-table {
+
+    width: 100%;
+
+    min-width: 650px;
+
+    background: var(--studio-surface);
+
+    border-collapse: collapse;
+
+    text-align: left;
+
+}
+
+.studio-admin .panel-table th {
+
+    padding: 18px 16px;
+
+    background: var(--studio-soft);
+
+    color: var(--studio-muted);
+
+    font-size: 10px;
+
+    font-weight: 750;
+
+    letter-spacing: .7px;
+
+    text-align: left;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+}
+
+.studio-admin .panel-table td {
+
+    padding: 18px 16px;
+
+    color: var(--studio-text);
+
+    border-bottom: 1px solid var(--studio-border);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    vertical-align: middle;
+
+}
+
+.studio-admin .panel-table tbody tr:hover {
+
+    background: var(--studio-hover);
+
+}
+
+.studio-admin .panel-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+.studio-admin .panel-table td img {
+
+    width: 63px;
+    height: 63px;
+
+    padding: 5px;
+
+    background: white;
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 11px;
+
+    object-fit: contain;
+
+}
+
+.studio-admin .panel-table td[colspan] {
+
+    padding: 35px 20px;
+
+    color: var(--studio-muted);
+
+    text-align: center;
+
+}
+
+
+/* ==========================================
+   ESTADOS
+========================================== */
+
+.studio-admin .estado {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    border-radius: 9px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+}
+
+.studio-admin .estado.verde,
+.studio-admin .estado.aprobado,
+.studio-admin .estado.aprobada,
+.studio-admin .estado.activo,
+.studio-admin .estado.disponible {
+
+    background: #e5f4ed;
+
+    color: #21764e;
+
+}
+
+.studio-admin .estado.amarillo,
+.studio-admin .estado.pendiente,
+.studio-admin .estado.stock-bajo {
+
+    background: #fff2db;
+
+    color: #94661c;
+
+}
+
+.studio-admin .estado.rojo,
+.studio-admin .estado.rechazado,
+.studio-admin .estado.rechazada,
+.studio-admin .estado.agotado,
+.studio-admin .estado.inactivo {
+
+    background: #fbe7eb;
+
+    color: #b63b51;
+
+}
+
+
+/* ==========================================
+   DETALLE DE VENTAS
+========================================== */
+
+.studio-admin .venta-total {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding: 24px;
+
+    margin-top: 24px;
+
+    background: var(--studio-soft);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 15px;
+
+}
+
+.studio-admin .venta-total span {
+
+    color: var(--studio-muted);
+
+    font-size: 13px;
+
+}
+
+.studio-admin .venta-total strong {
+
+    color: var(--studio-text);
+
+    font-size: 29px;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+}
+
+
+/* ==========================================
+   CREACION Y EDICION DE USUARIOS
+========================================== */
+
+.studio-admin .studio-account-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(240px, 1fr);
+
+    align-items: start;
+
+    gap: 22px;
+
+}
+
+.studio-admin .studio-account-note {
+
+    position: relative;
+
+    padding: 30px;
+
+    background:
+
+        radial-gradient(
+            ellipse at top right,
+            #45648e,
+            transparent 65%
+        ),
+
+        #17263f;
+
+    color: white;
+
+    border-radius: 23px;
+
+    overflow: hidden;
+
+}
+
+.studio-admin .studio-account-symbol {
+
+    display: grid;
+    place-items: center;
+
+    width: 60px;
+    height: 60px;
+
+    margin-bottom: 22px;
+
+    background: #ffffff15;
+
+    color: #c7dbff;
+
+    border: 1px solid #ffffff25;
+
+    border-radius: 17px;
+
+    font-size: 30px;
+
+}
+
+.studio-admin .studio-account-note > span {
+
+    display: block;
+
+    margin-bottom: 14px;
+
+    color: #a8c1e9;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+}
+
+.studio-admin .studio-account-note h2 {
+
+    color: white;
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+}
+
+.studio-admin .studio-account-note p {
+
+    margin: 15px 0 23px;
+
+    color: #bccde5;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+.studio-admin .studio-account-note-item {
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 17px 0;
+
+    border-top: 1px solid #ffffff15;
+
+}
+
+.studio-admin .studio-account-note-item > i {
+
+    color: #abc6ee;
+
+    font-size: 23px;
+
+}
+
+.studio-admin .studio-account-note-item strong {
+
+    display: block;
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+.studio-admin .studio-account-note-item small {
+
+    display: block;
+
+    margin-top: 6px;
+
+    color: #b6c7e0;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+}
+
+.studio-admin .demo-note {
+
+    padding: 17px 20px;
+
+    background: var(--studio-soft);
+
+    color: var(--studio-muted);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 12px;
+
+    font-size: 12px;
+
+}
+
+
+/* ==========================================
+   ACCESOS DIRECTOS
+========================================== */
+
+.studio-admin .control-shortcuts {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 23px;
+
+    padding: 27px;
+
+    background: var(--studio-soft);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 23px;
+
+}
+
+.studio-admin .control-shortcuts h2 {
+
+    color: var(--studio-text);
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    letter-spacing: -.9px;
+
+}
+
+.studio-admin .control-shortcuts-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 15px;
+
+}
+
+.studio-admin .control-shortcuts-grid a {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 22px;
+
+    background: var(--studio-surface);
+
+    color: var(--studio-text);
+
+    border: 1px solid var(--studio-border);
+
+    border-radius: 17px;
+
+    transition: transform .2s;
+
+}
+
+.studio-admin .control-shortcuts-grid a:hover {
+
+    transform: translateY(-3px);
+
+}
+
+.studio-admin .control-shortcuts-grid a > i:first-child {
+
+    color: var(--studio-accent);
+
+    font-size: 28px;
+
+    margin-bottom: 8px;
+
+}
+
+.studio-admin .control-shortcuts-grid strong {
+
+    color: var(--studio-text);
+
+    font-size: 14px;
+
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+
+}
+
+.studio-admin .control-shortcuts-grid span {
+
+    color: var(--studio-muted);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+}
+
+.studio-admin .control-shortcuts-grid a > i:last-child {
+
+    position: absolute;
+
+    top: 22px;
+
+    right: 18px;
+
+    color: var(--studio-muted);
+
+    font-size: 12px;
+
+}
+
+
+/* ==========================================
+   MENSAJES DEL SISTEMA
+========================================== */
+
+.studio-admin p[role="status"]:empty,
+.studio-admin .perfil-mensaje:empty {
+
+    display: none;
+
+}
+
+.studio-admin p[role="status"]:not(:empty),
+.studio-admin .perfil-mensaje:not(:empty) {
+
+    margin: 15px 0;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+
+}
+
+.studio-admin #cantidadResultados {
+
+    margin-top: 17px;
+
+    color: var(--studio-muted);
+
+    font-size: 12px;
+
+}
+
+
+/* ==========================================
+   PIE DE PAGINA
+========================================== */
+
+.studio-admin .panel-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding: 25px 0 10px;
+
+    margin: 0;
+
+    background: transparent;
+
+    color: var(--studio-muted);
+
+    border-top: 1px solid var(--studio-border);
+
+    font-size: 11px;
+
+}
+
+.studio-admin .panel-footer strong {
+
+    color: var(--studio-text);
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+
+}
+
+.studio-admin .control-footer > div {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+
+/* ==========================================
+   COMPLEMENTOS MODO NOCTURNO
+========================================== */
+
+.studio-admin.studio-dark .panel-card,
+.studio-admin.studio-dark .indicador {
+
+    box-shadow: none;
+
+}
+
+.studio-admin.studio-dark .estado.verde,
+.studio-admin.studio-dark .estado.aprobado,
+.studio-admin.studio-dark .estado.aprobada,
+.studio-admin.studio-dark .estado.disponible,
+.studio-admin.studio-dark .estado.activo {
+
+    background: #183b30;
+
+    color: #95e0ba;
+
+}
+
+.studio-admin.studio-dark .estado.amarillo,
+.studio-admin.studio-dark .estado.pendiente,
+.studio-admin.studio-dark .estado.stock-bajo {
+
+    background: #44351d;
+
+    color: #f2d18f;
+
+}
+
+.studio-admin.studio-dark .estado.rojo,
+.studio-admin.studio-dark .estado.rechazado,
+.studio-admin.studio-dark .estado.rechazada,
+.studio-admin.studio-dark .estado.agotado,
+.studio-admin.studio-dark .estado.inactivo {
+
+    background: #472733;
+
+    color: #f2a5b5;
+
+}
+
+.studio-admin.studio-dark .studio-match {
+
+    color: #95e0ba !important;
+
+}
+
+.studio-admin.studio-dark .studio-no-match {
+
+    color: #f2a5b5 !important;
+
+}
+
+
+/* ==========================================
+   PANTALLAS GRANDES
+========================================== */
+
+@media (min-width: 1600px) {
+
+    body.administrador.studio-admin {
+
+        --control-sidebar: 275px;
+
+    }
+
+    .studio-admin .studio-profile-card {
+
+        padding: 32px;
+
+    }
+
+}
+
+
+/* ==========================================
+   COMPUTADORES MEDIANOS
+========================================== */
+
+@media (max-width: 1300px) {
+
+    body.administrador.studio-admin {
+
+        --control-sidebar: 240px;
+
+    }
+
+    .studio-admin .panel-content {
+
+        padding: 27px;
+
+    }
+
+    .studio-admin .panel-sidebar {
+
+        padding: 20px 14px;
+
+    }
+
+    .studio-admin .studio-profile-card {
+
+        padding: 23px;
+
+    }
+
+    .studio-admin .studio-profile-grid {
+
+        gap: 17px;
+
+    }
+
+    .studio-admin .control-hero {
+
+        padding: 32px;
+
+    }
+
+    .studio-admin .control-person-card {
+
+        padding: 18px;
+
+        gap: 12px;
+
+    }
+
+    .studio-admin .indicador {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+}
+
+
+/* ==========================================
+   PANTALLAS MEDIANAS
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .studio-admin .control-overview {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .studio-admin .control-finance-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .studio-admin .control-income-card {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .studio-admin .control-people-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .studio-admin .studio-profile-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .studio-admin .studio-preferences {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .studio-admin .studio-account-layout {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .studio-admin .control-shortcuts-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .studio-admin .orbit-three {
+
+        width: 240px;
+        height: 240px;
+
+    }
+
+    .studio-admin .orbit-two {
+
+        width: 190px;
+        height: 190px;
+
+    }
+
+    .studio-admin .art-stock {
+
+        left: calc(50% - 115px);
+
+    }
+
+    .studio-admin .art-users {
+
+        right: calc(50% - 115px);
+
+    }
+
+}
+
+
+/* ==========================================
+   TABLETAS
+========================================== */
+
+@media (max-width: 900px) {
+
+    .studio-admin .panel-layout,
+    .studio-admin.control-collapsed .panel-layout {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .studio-admin .panel-sidebar,
+    .studio-admin.control-collapsed .panel-sidebar {
+
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        z-index: 100;
+
+        width: min(285px, 88vw);
+
+        height: 100dvh;
+
+        padding: 22px 16px;
+
+        visibility: hidden;
+
+        transform: translateX(-100%);
+
+        transition:
+            transform .25s,
+            visibility .25s;
+
+    }
+
+    .studio-admin.control-open .panel-sidebar {
+
+        visibility: visible;
+
+        transform: translateX(0);
+
+    }
+
+    .studio-admin .control-overlay:not([hidden]) {
+
+        position: fixed;
+
+        inset: 0;
+
+        z-index: 90;
+
+        display: block;
+
+        background: #0b111c80;
+
+        border: none;
+
+    }
+
+    .studio-admin .control-header-date,
+    .studio-admin .control-header-separator {
+
+        display: none;
+
+    }
+
+    .studio-admin .indicador {
+
+        flex-direction: row;
+
+        align-items: center;
+
+    }
+
+}
+
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .studio-admin .panel-content {
+
+        padding: 20px 15px;
+
+        gap: 22px;
+
+    }
+
+    .studio-admin .panel-topbar {
+
+        min-height: 65px;
+
+        padding: 12px 15px;
+
+        gap: 10px;
+
+    }
+
+    .studio-admin .control-top-left,
+    .studio-admin .control-top-right {
+
+        gap: 9px;
+
+    }
+
+    .studio-admin .control-toggle,
+    .studio-admin .studio-theme-toggle,
+    .studio-admin .studio-header-avatar {
+
+        width: 36px;
+        height: 36px;
+
+        font-size: 17px;
+
+    }
+
+    .studio-admin .control-account-info {
+
+        display: none;
+
+    }
+
+    .studio-admin .control-top-left strong {
+
+        font-size: 12px;
+
+    }
+
+    .studio-admin .control-hero {
+
+        grid-template-columns: 1fr;
+
+        min-height: auto;
+
+        padding: 27px 22px 40px;
+
+        border-radius: 21px;
+
+    }
+
+    .studio-admin .control-hero h1 {
+
+        font-size: 35px;
+
+        letter-spacing: -1.5px;
+
+    }
+
+    .studio-admin .control-hero-art {
+
+        min-height: 250px;
+
+    }
+
+    .studio-admin .control-white-button,
+    .studio-admin .control-outline-button {
+
+        width: 100%;
+
+    }
+
+    .studio-admin .control-hero-date {
+
+        right: 18px;
+
+        bottom: 18px;
+
+        font-size: 9px;
+
+    }
+
+    .studio-admin .studio-heading {
+
+        align-items: flex-start;
+
+    }
+
+    .studio-admin .studio-heading h1 {
+
+        font-size: 34px;
+
+        letter-spacing: -1.5px;
+
+    }
+
+    .studio-admin .studio-heading-icon {
+
+        width: 50px;
+        height: 50px;
+
+        border-radius: 13px;
+
+        font-size: 25px;
+
+    }
+
+    .studio-admin .studio-identity {
+
+        padding: 23px;
+
+    }
+
+    .studio-admin .studio-identity-person {
+
+        gap: 15px;
+
+    }
+
+    .studio-admin .studio-profile-avatar {
+
+        width: 65px;
+        height: 65px;
+
+        border-radius: 18px;
+
+    }
+
+    .studio-admin .studio-profile-avatar span {
+
+        font-size: 28px;
+
+    }
+
+    .studio-admin .studio-identity-top span {
+
+        font-size: 8px;
+
+    }
+
+    .studio-admin .studio-identity-person h2 {
+
+        font-size: 25px;
+
+    }
+
+    .studio-admin .studio-identity-bottom {
+
+        gap: 20px;
+
+    }
+
+    .studio-admin .studio-identity-symbol {
+
+        display: none;
+
+    }
+
+    .studio-admin .panel-card,
+    .studio-admin .studio-profile-card,
+    .studio-admin .studio-preferences {
+
+        padding: 21px 17px;
+
+        border-radius: 19px;
+
+    }
+
+    .studio-admin .panel-card h2 {
+
+        font-size: 21px;
+
+    }
+
+    .studio-admin .panel-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+    }
+
+    .studio-admin .indicador {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 17px;
+
+        gap: 12px;
+
+    }
+
+    .studio-admin .indicador strong {
+
+        font-size: 25px;
+
+    }
+
+    .studio-admin .control-finance-grid {
+
+        gap: 12px;
+
+    }
+
+    .studio-admin .control-income-card,
+    .studio-admin .control-metric {
+
+        padding: 17px;
+
+        border-radius: 18px;
+
+    }
+
+    .studio-admin .control-metric-top {
+
+        flex-direction: column-reverse;
+
+        align-items: flex-start;
+
+    }
+
+    .studio-admin .control-income-card .control-metric-top {
+
+        flex-direction: row;
+
+        align-items: center;
+
+    }
+
+    .studio-admin .control-metric > strong {
+
+        font-size: 30px;
+
+    }
+
+    .studio-admin .form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .studio-admin .form-actions {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    .studio-admin .form-actions .panel-btn {
+
+        width: 100%;
+
+    }
+
+    .studio-admin .toolbar {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        padding: 13px;
+
+    }
+
+    .studio-admin .toolbar input,
+    .studio-admin .toolbar select,
+    .studio-admin .toolbar .panel-btn {
+
+        width: 100%;
+
+        max-width: 100%;
+
+    }
+
+    .studio-admin .studio-theme-preview {
+
+        height: 80px;
+
+    }
+
+    .studio-admin .control-shortcuts-grid {
+
+        gap: 12px;
+
+    }
+
+    .studio-admin .control-shortcuts-grid a {
+
+        padding: 17px;
+
+    }
+
+    .studio-admin .grafica-ventas {
+
+        gap: 5px;
+
+    }
+
+    .studio-admin .grafica-valor {
+
+        font-size: 8px;
+
+    }
+
+    .studio-admin .grafica-dia {
+
+        font-size: 9px;
+
+    }
+
+    .studio-admin .grafica-contenedor-barra {
+
+        height: 150px;
+
+    }
+
+    .studio-admin .panel-footer {
+
+        flex-direction: column;
+
+        align-items: center;
+
+        text-align: center;
+
+    }
+
+}
+
+
+/* ==========================================
+   CELULARES PEQUENOS
+========================================== */
+
+@media (max-width: 380px) {
+
+    .studio-admin .panel-grid,
+    .studio-admin .control-finance-grid,
+    .studio-admin .control-shortcuts-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .studio-admin .control-hero h1,
+    .studio-admin .studio-heading h1 {
+
+        font-size: 29px;
+
+    }
+
+}
+
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .studio-admin *,
+    .studio-admin *::before,
+    .studio-admin *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+/* FIN DEL SISTEMA VISUAL INKORA STUDIO */

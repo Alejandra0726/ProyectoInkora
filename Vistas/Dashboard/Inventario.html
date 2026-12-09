@@ -2,97 +2,30 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Inventario | INKORA</title>
+    <title>Inventario | INKORA Studio</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet" href="../../Assets/css/administrador.css">
-
+    <link rel="stylesheet" href="../../Assets/css/admin-control.css?v=4">
+    <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=1">
 </head>
 
 <body class="administrador">
 
     <div class="panel-layout">
 
-        <aside class="panel-sidebar" id="menuAdministrador">
-
-            <a href="Index.html" class="admin-marca">
-
-                <img src="../../Assets/img/logo-inkora.png"
-                     alt="INKORA"
-                     width="45"
-                     height="45">
-
-                <strong>INKORA</strong>
-
-            </a>
-
-            <nav class="admin-menu">
-
-                <a href="Index.html">
-                    <i class="bi bi-grid"></i>
-                    Resumen
-                </a>
-
-                <a href="Usuarios.html">
-                    <i class="bi bi-people"></i>
-                    Usuarios
-                </a>
-
-                <a href="Inventario.html" class="active">
-                    <i class="bi bi-boxes"></i>
-                    Inventario
-                </a>
-
-                <a href="Ventas.html">
-                    <i class="bi bi-bar-chart"></i>
-                    Ventas
-                </a>
-
-                <a href="Proveedores.html">
-                    <i class="bi bi-truck"></i>
-                    Proveedores
-                </a>
-
-                <a href="Vendedores.html">
-                    <i class="bi bi-person-badge"></i>
-                    Vendedores
-                </a>
-
-                <a href="Solicitudes.html">
-                    <i class="bi bi-clipboard-check"></i>
-                    Solicitudes
-                </a>
-
-                <a href="Perfil.html">
-                    <i class="bi bi-person-circle"></i>
-                    Mi perfil
-                </a>
-
-            </nav>
-
-            <div class="admin-menu-footer">
-
-                <p>Administrador</p>
-
-                <a href="../Account/Login.html">
-                    <i class="bi bi-box-arrow-right"></i>
-                    Volver al login
-                </a>
-
-            </div>
-
-        </aside>
+        <aside class="panel-sidebar" id="menuAdministrador"></aside>
 
         <main class="panel-main">
 
             <header class="panel-topbar">
 
-                <strong>Gestión de inventario</strong>
+                <strong>Control de existencias</strong>
 
                 <span>
                     <i class="bi bi-person-circle"></i>
@@ -103,16 +36,73 @@
 
             <div class="panel-content">
 
-                <div class="panel-heading">
+                <section class="control-hero">
 
-                    <span>GESTIÓN INKORA</span>
+                    <div class="control-hero-content">
 
-                    <h1>Inventario</h1>
+                        <span class="control-hero-label">
+                            <span></span>
+                            STUDIO / 03 — INVENTARIO INTELIGENTE
+                        </span>
 
-                    <p>
-                        Consulta los productos registrados y controla
-                        las existencias de INKORA.
-                    </p>
+                        <h1>Todo en su lugar.<br>Todo bajo control.</h1>
+
+                        <p>
+                            Supervisa los productos, las existencias y
+                            la disponibilidad del catálogo de INKORA.
+                        </p>
+
+                        <div class="control-hero-actions">
+
+                            <a href="#inventarioGeneral" class="control-white-button">
+                                Explorar inventario
+                                <i class="bi bi-arrow-down"></i>
+                            </a>
+
+                            <a href="Solicitudes.html" class="control-outline-button">
+                                Gestionar reposición
+                                <i class="bi bi-arrow-up-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="control-hero-art" aria-hidden="true">
+
+                        <div class="control-orbit orbit-one"></div>
+                        <div class="control-orbit orbit-two"></div>
+                        <div class="control-orbit orbit-three"></div>
+
+                        <div class="control-art-center">
+                            <i class="bi bi-boxes"></i>
+                            <strong>STOCK</strong>
+                            <span>INKORA STUDIO</span>
+                        </div>
+
+                        <div class="control-art-icon art-sales">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                        <div class="control-art-icon art-stock">
+                            <i class="bi bi-tags"></i>
+                        </div>
+
+                        <div class="control-art-icon art-users">
+                            <i class="bi bi-check2-square"></i>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <div class="control-section-title">
+
+                    <div>
+                        <span class="control-kicker">01 / EXISTENCIAS</span>
+                        <h2>El estado de tu inventario.</h2>
+                        <p>Una visión general de los productos registrados.</p>
+                    </div>
 
                 </div>
 
@@ -145,7 +135,7 @@
                         <i class="bi bi-exclamation-triangle"></i>
 
                         <div>
-                            <p>Stock bajo</p>
+                            <p>Productos con stock bajo</p>
                             <strong id="totalStockBajo">—</strong>
                         </div>
 
@@ -153,7 +143,7 @@
 
                     <article class="indicador">
 
-                        <i class="bi bi-box"></i>
+                        <i class="bi bi-x-circle"></i>
 
                         <div>
                             <p>Productos agotados</p>
@@ -164,13 +154,17 @@
 
                 </div>
 
-                <section class="panel-card">
+                <section class="panel-card" id="inventarioGeneral">
 
-                    <h2>Inventario general</h2>
+                    <div class="resumen-card-header">
 
-                    <p>
-                        Productos registrados por los proveedores.
-                    </p>
+                        <div>
+                            <span class="control-kicker">02 / CATÁLOGO GENERAL</span>
+                            <h2>Inventario general</h2>
+                            <p>Productos registrados por los proveedores.</p>
+                        </div>
+
+                    </div>
 
                     <div class="toolbar">
 
@@ -178,23 +172,12 @@
                                id="buscarProducto"
                                placeholder="Buscar producto, categoría o proveedor">
 
-                        <select id="filtroEstado">
+                        <select id="filtroEstado" aria-label="Estado del producto">
 
-                            <option value="todos">
-                                Todos los estados
-                            </option>
-
-                            <option value="disponible">
-                                Disponibles
-                            </option>
-
-                            <option value="bajo">
-                                Stock bajo
-                            </option>
-
-                            <option value="agotado">
-                                Agotados
-                            </option>
+                            <option value="todos">Todos los estados</option>
+                            <option value="disponible">Disponibles</option>
+                            <option value="bajo">Stock bajo</option>
+                            <option value="agotado">Agotados</option>
 
                         </select>
 
@@ -203,7 +186,6 @@
                                 id="btnActualizar">
 
                             <i class="bi bi-arrow-clockwise"></i>
-
                             Actualizar
 
                         </button>
@@ -219,30 +201,19 @@
                             <thead>
 
                                 <tr>
-
                                     <th>Producto</th>
-
                                     <th>Categoría</th>
-
                                     <th>Proveedor / Marca</th>
-
                                     <th>Precio de venta</th>
-
                                     <th>Stock actual</th>
-
                                     <th>Stock mínimo</th>
-
                                     <th>Estado</th>
-
                                     <th>Acciones</th>
-
                                 </tr>
 
                             </thead>
 
-                            <tbody id="listaInventario">
-
-                            </tbody>
+                            <tbody id="listaInventario"></tbody>
 
                         </table>
 
@@ -253,7 +224,9 @@
                 </section>
 
                 <footer class="panel-footer">
-                    © 2026 INKORA
+                    <strong>INKORA / STUDIO</strong>
+                    <span>Control de inventario</span>
+                    <span>© 2026 INKORA</span>
                 </footer>
 
             </div>
@@ -262,8 +235,9 @@
 
     </div>
 
+    <script src="../../Controlador/VistasAdministrador.js?v=4"></script>
+    <script src="../../Controlador/AdminStudio.js?v=1"></script>
     <script src="../../Controlador/Inventario.js?v=2"></script>
 
 </body>
-
 </html>

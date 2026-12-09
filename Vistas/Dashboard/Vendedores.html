@@ -2,96 +2,30 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Vendedores | INKORA</title>
+    <title>Vendedores | INKORA Studio</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet" href="../../Assets/css/administrador.css">
-
+    <link rel="stylesheet" href="../../Assets/css/admin-control.css?v=4">
+    <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=1">
 </head>
 
 <body class="administrador">
 
     <div class="panel-layout">
 
-        <aside class="panel-sidebar" id="menuAdministrador">
-
-            <a href="Index.html" class="admin-marca">
-
-                <img src="../../Assets/img/logo-inkora.png" alt="INKORA" width="45" height="45">
-
-                <strong>INKORA</strong>
-
-            </a>
-
-            <nav class="admin-menu">
-
-                <a href="Index.html">
-                    <i class="bi bi-grid"></i>
-                    Resumen
-                </a>
-
-                <a href="Usuarios.html">
-                    <i class="bi bi-people"></i>
-                    Usuarios
-                </a>
-
-                <a href="Inventario.html">
-                    <i class="bi bi-boxes"></i>
-                    Inventario
-                </a>
-
-                <a href="Ventas.html">
-                    <i class="bi bi-bar-chart"></i>
-                    Ventas
-                </a>
-
-                <a href="Proveedores.html">
-                    <i class="bi bi-truck"></i>
-                    Proveedores
-                </a>
-
-                <a href="Vendedores.html" class="active">
-                    <i class="bi bi-person-badge"></i>
-                    Vendedores
-                </a>
-
-                <a href="Solicitudes.html">
-                    <i class="bi bi-clipboard-check"></i>
-                    Solicitudes
-                </a>
-
-                <a href="Perfil.html">
-                    <i class="bi bi-person-circle"></i>
-                    Mi perfil
-                </a>
-
-            </nav>
-
-            <div class="admin-menu-footer">
-
-                <p>Administrador</p>
-
-                <a href="../Account/Login.html">
-                    <i class="bi bi-box-arrow-right"></i>
-                    Volver al login
-                </a>
-
-            </div>
-
-        </aside>
-
+        <aside class="panel-sidebar" id="menuAdministrador"></aside>
 
         <main class="panel-main">
 
             <header class="panel-topbar">
 
-                <strong>Gestión de vendedores</strong>
+                <strong>Equipo comercial</strong>
 
                 <span>
                     <i class="bi bi-person-circle"></i>
@@ -100,180 +34,247 @@
 
             </header>
 
-
             <div class="panel-content">
 
-                <div class="panel-heading">
+                <section class="control-hero">
 
-                    <span>EQUIPO INKORA</span>
+                    <div class="control-hero-content">
 
-                    <h1>Vendedores</h1>
+                        <span class="control-hero-label">
+                            <span></span>
+                            STUDIO / 07 — TALENTO COMERCIAL
+                        </span>
 
-                    <p>
-                        Administra las cuentas del personal
-                        encargado de las ventas.
-                    </p>
+                        <h1>El talento que<br>nos hace crecer.</h1>
 
-                </div>
+                        <p>
+                            Administra el equipo comercial y las cuentas
+                            que impulsan las ventas de INKORA.
+                        </p>
 
+                        <div class="control-hero-actions">
 
-                <!-- INDICADORES -->
+                            <a href="#directorioVendedores"
+                               class="control-white-button">
+                                Explorar equipo
+                                <i class="bi bi-arrow-down"></i>
+                            </a>
 
-                <div class="panel-grid">
-
-                    <article class="indicador">
-
-                        <i class="bi bi-person-badge"></i>
-
-                        <div>
-
-                            <p>Vendedores registrados</p>
-
-                            <strong id="totalVendedores">—</strong>
+                            <a href="Ventas.html"
+                               class="control-outline-button">
+                                Consultar ventas
+                                <i class="bi bi-arrow-up-right"></i>
+                            </a>
 
                         </div>
 
-                    </article>
+                    </div>
+
+                    <div class="control-hero-art" aria-hidden="true">
+
+                        <div class="control-orbit orbit-one"></div>
+                        <div class="control-orbit orbit-two"></div>
+                        <div class="control-orbit orbit-three"></div>
+
+                        <div class="control-art-center">
+                            <i class="bi bi-person-badge"></i>
+                            <strong>EQUIPO</strong>
+                            <span>INKORA STUDIO</span>
+                        </div>
+
+                        <div class="control-art-icon art-sales">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+
+                        <div class="control-art-icon art-stock">
+                            <i class="bi bi-person-check"></i>
+                        </div>
+
+                        <div class="control-art-icon art-users">
+                            <i class="bi bi-bag-check"></i>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <div class="control-section-title">
+
+                    <div>
+                        <span class="control-kicker">01 / ORGANIZACIÓN</span>
+                        <h2>Un equipo. Un mismo propósito.</h2>
+                        <p>Consulta las cuentas del personal comercial.</p>
+                    </div>
 
                 </div>
 
+                <article class="control-income-card">
 
-                <!-- LISTADO -->
+                    <div class="control-metric-top">
 
-                <section class="panel-card">
+                        <span>VENDEDORES REGISTRADOS</span>
 
-                    <h2>Equipo de ventas</h2>
+                        <div class="control-metric-icon">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+
+                    </div>
+
+                    <strong id="totalVendedores">—</strong>
+
+                    <div class="control-income-bottom">
+
+                        <span>Equipo comercial de INKORA</span>
+
+                        <a href="#directorioVendedores">
+                            Ver equipo
+                            <i class="bi bi-arrow-down"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <section class="panel-card" id="directorioVendedores">
+
+                    <div class="resumen-card-header">
+
+                        <div>
+                            <span class="control-kicker">02 / DIRECTORIO</span>
+                            <h2>Equipo de ventas</h2>
+                            <p>Consulta y administra las cuentas de vendedores.</p>
+                        </div>
+
+                    </div>
 
                     <div class="toolbar">
 
-                        <input type="search" id="buscarVendedor" placeholder="Buscar vendedor por nombre o correo">
+                        <input type="search"
+                               id="buscarVendedor"
+                               placeholder="Buscar vendedor por nombre o correo">
 
-                        <button type="button" class="panel-btn secondary" id="btnActualizar">
+                        <button type="button"
+                                class="panel-btn secondary"
+                                id="btnActualizar">
 
                             <i class="bi bi-arrow-clockwise"></i>
-
                             Actualizar
 
                         </button>
 
-                        <button type="button" class="panel-btn" id="btnNuevo">
+                        <button type="button"
+                                class="panel-btn"
+                                id="btnNuevo">
 
                             <i class="bi bi-person-plus"></i>
-
                             Nuevo vendedor
 
                         </button>
 
                     </div>
 
-
                     <p id="mensajeVendedores" role="status"></p>
-
 
                     <div class="table-container">
 
                         <table class="panel-table">
 
                             <thead>
-
                                 <tr>
-
                                     <th>ID</th>
-
                                     <th>Nombre</th>
-
                                     <th>Correo</th>
-
                                     <th>Rol</th>
-
                                     <th>Acciones</th>
-
                                 </tr>
-
                             </thead>
 
-                            <tbody id="listaVendedores">
-
-                            </tbody>
+                            <tbody id="listaVendedores"></tbody>
 
                         </table>
 
                     </div>
 
-
                     <p id="cantidadResultados"></p>
 
                 </section>
 
-
-                <!-- FORMULARIO DE REGISTRO Y EDICION -->
-
                 <section class="panel-card" id="seccionFormulario" hidden>
 
-                    <h2 id="tituloFormulario">
-                        Registrar vendedor
-                    </h2>
+                    <div class="resumen-card-header">
 
+                        <div>
+
+                            <span class="control-kicker">IDENTIDAD COMERCIAL</span>
+
+                            <h2 id="tituloFormulario">Registrar vendedor</h2>
+
+                            <p>
+                                Administra la información y los datos
+                                de acceso del vendedor.
+                            </p>
+
+                        </div>
+
+                    </div>
 
                     <form id="FormVendedor">
 
                         <input type="hidden" id="id_usuario">
 
-
                         <div class="form-grid">
 
                             <div class="form-group">
 
-                                <label for="nombre">
-                                    Nombre completo
-                                </label>
+                                <label for="nombre">Nombre completo</label>
 
-                                <input type="text" id="nombre" maxlength="100" placeholder="Nombre del vendedor"
-                                    required>
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="correo">
-                                    Correo electrónico
-                                </label>
-
-                                <input type="email" id="correo" maxlength="100" placeholder="Correo del vendedor"
-                                    required>
+                                <input type="text"
+                                       id="nombre"
+                                       maxlength="100"
+                                       placeholder="Nombre del vendedor"
+                                       required>
 
                             </div>
 
+                            <div class="form-group">
+
+                                <label for="correo">Correo electrónico</label>
+
+                                <input type="email"
+                                       id="correo"
+                                       maxlength="100"
+                                       placeholder="Correo del vendedor"
+                                       required>
+
+                            </div>
 
                             <div class="form-group">
 
-                                <label for="rol">
-                                    Rol asignado
-                                </label>
+                                <label for="rol">Rol asignado</label>
 
-                                <input type="text" id="rol" value="Vendedor" readonly>
+                                <input type="text"
+                                       id="rol"
+                                       value="Vendedor"
+                                       readonly>
 
                             </div>
 
                         </div>
 
-
-                        <!-- CONTRASEÑAS PARA REGISTRO -->
-
                         <div class="form-grid" id="camposContrasena">
 
                             <div class="form-group">
 
-                                <label for="contrasena">
-                                    Contraseña
-                                </label>
+                                <label for="contrasena">Contraseña</label>
 
-                                <input type="password" id="contrasena" minlength="8" maxlength="72"
-                                    autocomplete="new-password" placeholder="Mínimo 8 caracteres">
+                                <input type="password"
+                                       id="contrasena"
+                                       minlength="8"
+                                       maxlength="72"
+                                       autocomplete="new-password"
+                                       placeholder="Mínimo 8 caracteres">
 
                             </div>
-
 
                             <div class="form-group">
 
@@ -281,23 +282,30 @@
                                     Confirmar contraseña
                                 </label>
 
-                                <input type="password" id="confirmarContrasena" minlength="8" maxlength="72"
-                                    autocomplete="new-password" placeholder="Repite la contraseña">
+                                <input type="password"
+                                       id="confirmarContrasena"
+                                       minlength="8"
+                                       maxlength="72"
+                                       autocomplete="new-password"
+                                       placeholder="Repite la contraseña">
 
                             </div>
 
                         </div>
 
-
                         <div class="form-actions">
 
-                            <button type="submit" class="panel-btn" id="btnGuardar">
+                            <button type="submit"
+                                    class="panel-btn"
+                                    id="btnGuardar">
 
                                 Guardar vendedor
 
                             </button>
 
-                            <button type="button" class="panel-btn secondary" id="btnCancelar">
+                            <button type="button"
+                                    class="panel-btn secondary"
+                                    id="btnCancelar">
 
                                 Cancelar
 
@@ -310,9 +318,9 @@
                 </section>
 
                 <footer class="panel-footer">
-
-                    © 2026 INKORA
-
+                    <strong>INKORA / STUDIO</strong>
+                    <span>Talento comercial</span>
+                    <span>© 2026 INKORA</span>
                 </footer>
 
             </div>
@@ -321,8 +329,9 @@
 
     </div>
 
+    <script src="../../Controlador/VistasAdministrador.js?v=4"></script>
+    <script src="../../Controlador/AdminStudio.js?v=1"></script>
     <script src="../../Controlador/Vendedores.js"></script>
 
 </body>
-
 </html>
