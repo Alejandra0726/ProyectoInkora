@@ -2,102 +2,30 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Proveedores | INKORA</title>
+    <title>Proveedores | INKORA Studio</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <link rel="stylesheet"
-          href="../../Assets/css/administrador.css">
-
+    <link rel="stylesheet" href="../../Assets/css/administrador.css">
+    <link rel="stylesheet" href="../../Assets/css/admin-control.css?v=4">
+    <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=1">
 </head>
 
 <body class="administrador">
 
     <div class="panel-layout">
 
-        <aside class="panel-sidebar" id="menuAdministrador">
-
-            <a href="Index.html" class="admin-marca">
-
-                <img src="../../Assets/img/logo-inkora.png"
-                     alt="INKORA"
-                     width="45"
-                     height="45">
-
-                <strong>INKORA</strong>
-
-            </a>
-
-            <nav class="admin-menu">
-
-                <a href="Index.html">
-                    <i class="bi bi-grid"></i>
-                    Resumen
-                </a>
-
-                <a href="Usuarios.html">
-                    <i class="bi bi-people"></i>
-                    Usuarios
-                </a>
-
-                <a href="Inventario.html">
-                    <i class="bi bi-boxes"></i>
-                    Inventario
-                </a>
-
-                <a href="Ventas.html">
-                    <i class="bi bi-bar-chart"></i>
-                    Ventas
-                </a>
-
-                <a href="Proveedores.html" class="active">
-                    <i class="bi bi-truck"></i>
-                    Proveedores
-                </a>
-
-                <a href="Vendedores.html">
-                    <i class="bi bi-person-badge"></i>
-                    Vendedores
-                </a>
-
-                <a href="Solicitudes.html">
-                    <i class="bi bi-clipboard-check"></i>
-                    Solicitudes
-                </a>
-
-                <a href="Perfil.html">
-                    <i class="bi bi-person-circle"></i>
-                    Mi perfil
-                </a>
-
-            </nav>
-
-            <div class="admin-menu-footer">
-
-                <p>Administrador</p>
-
-                <a href="../Account/Login.html">
-                    <i class="bi bi-box-arrow-right"></i>
-                    Volver al login
-                </a>
-
-            </div>
-
-        </aside>
-
+        <aside class="panel-sidebar" id="menuAdministrador"></aside>
 
         <main class="panel-main">
 
             <header class="panel-topbar">
 
-                <strong>Gestión de proveedores</strong>
+                <strong>Alianzas empresariales</strong>
 
                 <span>
                     <i class="bi bi-person-circle"></i>
@@ -106,85 +34,122 @@
 
             </header>
 
-
             <div class="panel-content">
 
-                <div class="panel-heading">
+                <section class="control-hero">
 
-                    <span>GESTIÓN INKORA</span>
+                    <div class="control-hero-content">
 
-                    <h1>Proveedores</h1>
+                        <span class="control-hero-label">
+                            <span></span>
+                            STUDIO / 06 — ALIANZAS ESTRATÉGICAS
+                        </span>
 
-                    <p>
-                        Administra las empresas y marcas
-                        asociadas a INKORA.
-                    </p>
+                        <h1>Grandes aliados.<br>Un futuro compartido.</h1>
+
+                        <p>
+                            Gestiona las empresas que hacen posible
+                            el catálogo y el crecimiento de INKORA.
+                        </p>
+
+                        <div class="control-hero-actions">
+
+                            <a href="#directorioProveedores"
+                               class="control-white-button">
+                                Explorar alianzas
+                                <i class="bi bi-arrow-down"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="control-hero-art" aria-hidden="true">
+
+                        <div class="control-orbit orbit-one"></div>
+                        <div class="control-orbit orbit-two"></div>
+                        <div class="control-orbit orbit-three"></div>
+
+                        <div class="control-art-center">
+                            <i class="bi bi-buildings"></i>
+                            <strong>ALIADOS</strong>
+                            <span>INKORA STUDIO</span>
+                        </div>
+
+                        <div class="control-art-icon art-sales">
+                            <i class="bi bi-globe2"></i>
+                        </div>
+
+                        <div class="control-art-icon art-stock">
+                            <i class="bi bi-truck"></i>
+                        </div>
+
+                        <div class="control-art-icon art-users">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <div class="control-section-title">
+
+                    <div>
+                        <span class="control-kicker">01 / ALIANZAS</span>
+                        <h2>Un ecosistema de empresas.</h2>
+                        <p>Supervisa tus proveedores y su participación comercial.</p>
+                    </div>
 
                 </div>
-
-
-                <!-- INDICADORES -->
 
                 <div class="panel-grid">
 
                     <article class="indicador">
 
-                        <i class="bi bi-truck"></i>
+                        <i class="bi bi-buildings"></i>
 
                         <div>
-
                             <p>Proveedores registrados</p>
-
                             <strong id="totalProveedores">—</strong>
-
                         </div>
 
                     </article>
-
 
                     <article class="indicador">
 
                         <i class="bi bi-box-seam"></i>
 
                         <div>
-
-                            <p>Productos asociados</p>
-
+                            <p>Productos registrados</p>
                             <strong id="totalProductos">—</strong>
-
                         </div>
 
                     </article>
-
 
                     <article class="indicador">
 
                         <i class="bi bi-exclamation-circle"></i>
 
                         <div>
-
                             <p>Proveedores sin productos</p>
-
                             <strong id="sinProductos">—</strong>
-
                         </div>
 
                     </article>
 
                 </div>
 
+                <section class="panel-card" id="directorioProveedores">
 
-                <!-- LISTADO DE PROVEEDORES -->
+                    <div class="resumen-card-header">
 
-                <section class="panel-card">
+                        <div>
+                            <span class="control-kicker">02 / DIRECTORIO EMPRESARIAL</span>
+                            <h2>Proveedores registrados</h2>
+                            <p>Consulta y administra las cuentas empresariales.</p>
+                        </div>
 
-                    <h2>Proveedores registrados</h2>
-
-                    <p>
-                        Consulta y administra las cuentas
-                        de los proveedores.
-                    </p>
-
+                    </div>
 
                     <div class="toolbar">
 
@@ -193,91 +158,72 @@
                                placeholder="Buscar nombre, NIT o correo">
 
                         <button type="button"
-                                id="btnActualizar"
-                                class="panel-btn secondary">
+                                class="panel-btn secondary"
+                                id="btnActualizar">
 
                             <i class="bi bi-arrow-clockwise"></i>
-
                             Actualizar
 
                         </button>
 
-
                         <button type="button"
-                                id="btnNuevo"
-                                class="panel-btn">
+                                class="panel-btn"
+                                id="btnNuevo">
 
                             <i class="bi bi-plus-lg"></i>
-
                             Nuevo proveedor
 
                         </button>
 
                     </div>
 
-
                     <p id="mensajeProveedores" role="status"></p>
-
 
                     <div class="table-container">
 
                         <table class="panel-table">
 
                             <thead>
-
                                 <tr>
-
                                     <th>Empresa</th>
-
                                     <th>NIT</th>
-
                                     <th>Contacto</th>
-
                                     <th>Dirección</th>
-
                                     <th>Productos</th>
-
                                     <th>Acciones</th>
-
                                 </tr>
-
                             </thead>
 
-                            <tbody id="listaProveedores">
-
-                            </tbody>
+                            <tbody id="listaProveedores"></tbody>
 
                         </table>
 
                     </div>
 
-
                     <p id="cantidadResultados"></p>
 
                 </section>
 
+                <section class="panel-card" id="seccionFormulario" hidden>
 
-                <!-- FORMULARIO -->
+                    <div class="resumen-card-header">
 
-                <section class="panel-card"
-                         id="seccionFormulario"
-                         hidden>
+                        <div>
+                            <span class="control-kicker">REGISTRO EMPRESARIAL</span>
 
-                    <h2 id="tituloFormulario">
-                        Nuevo proveedor
-                    </h2>
+                            <h2 id="tituloFormulario">Nuevo proveedor</h2>
 
-                    <p>
-                        Completa la información empresarial
-                        del proveedor.
-                    </p>
+                            <p>
+                                Completa la información empresarial
+                                del proveedor.
+                            </p>
+                        </div>
 
+                    </div>
 
                     <form id="FormProveedor">
 
-                        <input type="hidden"
-                               id="id_proveedor">
-
+                        <input type="hidden" id="id_proveedor">
 
                         <div class="form-grid">
 
@@ -295,12 +241,9 @@
 
                             </div>
 
-
                             <div class="form-group">
 
-                                <label for="nit">
-                                    NIT
-                                </label>
+                                <label for="nit">NIT</label>
 
                                 <input type="text"
                                        id="nit"
@@ -310,12 +253,9 @@
 
                             </div>
 
-
                             <div class="form-group">
 
-                                <label for="telefono">
-                                    Teléfono
-                                </label>
+                                <label for="telefono">Teléfono</label>
 
                                 <input type="tel"
                                        id="telefono"
@@ -325,12 +265,9 @@
 
                             </div>
 
-
                             <div class="form-group">
 
-                                <label for="correo">
-                                    Correo electrónico
-                                </label>
+                                <label for="correo">Correo electrónico</label>
 
                                 <input type="email"
                                        id="correo"
@@ -340,12 +277,9 @@
 
                             </div>
 
+                            <div class="form-group">
 
-                            <div class="form-group full">
-
-                                <label for="direccion">
-                                    Dirección
-                                </label>
+                                <label for="direccion">Dirección</label>
 
                                 <input type="text"
                                        id="direccion"
@@ -355,12 +289,9 @@
 
                             </div>
 
-
                             <div class="form-group">
 
-                                <label for="rol">
-                                    Rol asignado
-                                </label>
+                                <label for="rol">Rol asignado</label>
 
                                 <input type="text"
                                        id="rol"
@@ -371,17 +302,11 @@
 
                         </div>
 
-
-                        <!-- CONTRASEÑAS -->
-
-                        <div id="camposContrasena"
-                             class="form-grid">
+                        <div class="form-grid" id="camposContrasena">
 
                             <div class="form-group">
 
-                                <label for="contrasena">
-                                    Contraseña
-                                </label>
+                                <label for="contrasena">Contraseña</label>
 
                                 <input type="password"
                                        id="contrasena"
@@ -391,7 +316,6 @@
                                        placeholder="Mínimo 8 caracteres">
 
                             </div>
-
 
                             <div class="form-group">
 
@@ -410,21 +334,19 @@
 
                         </div>
 
-
                         <div class="form-actions">
 
                             <button type="submit"
-                                    id="btnGuardar"
-                                    class="panel-btn">
+                                    class="panel-btn"
+                                    id="btnGuardar">
 
                                 Guardar proveedor
 
                             </button>
 
-
                             <button type="button"
-                                    id="btnCancelar"
-                                    class="panel-btn secondary">
+                                    class="panel-btn secondary"
+                                    id="btnCancelar">
 
                                 Cancelar
 
@@ -436,11 +358,10 @@
 
                 </section>
 
-
                 <footer class="panel-footer">
-
-                    © 2026 INKORA
-
+                    <strong>INKORA / STUDIO</strong>
+                    <span>Alianzas empresariales</span>
+                    <span>© 2026 INKORA</span>
                 </footer>
 
             </div>
@@ -449,8 +370,9 @@
 
     </div>
 
+    <script src="../../Controlador/VistasAdministrador.js?v=4"></script>
+    <script src="../../Controlador/AdminStudio.js?v=1"></script>
     <script src="../../Controlador/Proveedores.js?v=2"></script>
 
 </body>
-
 </html>

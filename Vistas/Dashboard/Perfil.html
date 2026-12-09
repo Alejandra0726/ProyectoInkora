@@ -8,7 +8,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Mi perfil | INKORA</title>
+    <title>Mi identidad | INKORA Studio</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -16,135 +16,93 @@
     <link rel="stylesheet"
           href="../../Assets/css/administrador.css">
 
+    <link rel="stylesheet"
+          href="../../Assets/css/admin-control.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/admin-studio.css?v=1">
+
 </head>
 
-<body class="administrador">
+<body class="administrador studio-perfil">
 
     <div class="panel-layout">
 
-        <aside class="panel-sidebar" id="menuAdministrador">
-
-            <a href="Index.html" class="admin-marca">
-
-                <img src="../../Assets/img/logo-inkora.png"
-                     alt="INKORA"
-                     width="45"
-                     height="45">
-
-                <strong>INKORA</strong>
-
-            </a>
-
-            <nav class="admin-menu">
-
-                <a href="Index.html">
-                    <i class="bi bi-grid"></i>
-                    Resumen
-                </a>
-
-                <a href="Usuarios.html">
-                    <i class="bi bi-people"></i>
-                    Usuarios
-                </a>
-
-                <a href="Inventario.html">
-                    <i class="bi bi-boxes"></i>
-                    Inventario
-                </a>
-
-                <a href="Ventas.html">
-                    <i class="bi bi-bar-chart"></i>
-                    Ventas
-                </a>
-
-                <a href="Proveedores.html">
-                    <i class="bi bi-truck"></i>
-                    Proveedores
-                </a>
-
-                <a href="Vendedores.html">
-                    <i class="bi bi-person-badge"></i>
-                    Vendedores
-                </a>
-
-                <a href="Solicitudes.html">
-                    <i class="bi bi-clipboard-check"></i>
-                    Solicitudes
-                </a>
-
-                <a href="Perfil.html" class="active">
-                    <i class="bi bi-person-circle"></i>
-                    Mi perfil
-                </a>
-
-            </nav>
-
-            <div class="admin-menu-footer">
-
-                <p>Administrador</p>
-
-                <a href="../Account/Login.html">
-
-                    <i class="bi bi-box-arrow-right"></i>
-
-                    Volver al login
-
-                </a>
-
-            </div>
-
+        <aside class="panel-sidebar"
+               id="menuAdministrador">
         </aside>
-
 
         <main class="panel-main">
 
             <header class="panel-topbar">
 
-                <strong>Mi cuenta</strong>
+                <strong>Identidad digital</strong>
 
-                <span>
-
-                    <i class="bi bi-person-circle"></i>
-
-                    <span id="nombreEncabezado">
-                        Administrador
-                    </span>
-
+                <span id="nombreEncabezado">
+                    Administrador
                 </span>
 
             </header>
 
-
             <div class="panel-content">
 
-                <div class="panel-heading">
+                <div class="studio-heading">
 
-                    <span>MI CUENTA INKORA</span>
+                    <div>
 
-                    <h1>Mi perfil</h1>
+                        <span class="studio-eyebrow">
+                            CONFIGURACIÓN / 08
+                        </span>
 
-                    <p>
-                        Administra tu información personal
-                        y la seguridad de tu cuenta.
-                    </p>
+                        <h1>Tu identidad digital.</h1>
+
+                        <p>
+                            Tu información, tus preferencias
+                            y la protección de tu cuenta.
+                        </p>
+
+                    </div>
+
+                    <div class="studio-heading-icon">
+
+                        <i class="bi bi-fingerprint"></i>
+
+                    </div>
 
                 </div>
 
 
-                <!-- INFORMACION PERSONAL -->
+                <!-- IDENTIDAD PERSONAL -->
 
-                <section class="panel-card">
+                <section class="studio-identity">
 
-                    <div class="perfil-admin">
+                    <div class="studio-identity-decoration"></div>
 
-                        <div class="perfil-avatar">
+                    <div class="studio-identity-top">
 
-                            <i class="bi bi-person-circle"></i>
+                        <span>
+                            INKORA / EXECUTIVE IDENTITY
+                        </span>
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </div>
+
+                    <div class="perfil-admin studio-identity-person">
+
+                        <div class="perfil-avatar studio-profile-avatar">
+
+                            <span id="studioInicial">
+                                A
+                            </span>
 
                         </div>
 
-
                         <div class="perfil-informacion">
+
+                            <small>
+                                TITULAR DE LA CUENTA
+                            </small>
 
                             <h2 id="nombrePerfil">
                                 Administrador
@@ -152,270 +110,426 @@
 
                             <p id="correoPerfil">—</p>
 
-                            <span class="estado verde">
+                            <span class="studio-role">
+
+                                <i class="bi bi-person-badge"></i>
+
                                 Cuenta administrativa
+
                             </span>
 
                         </div>
 
                     </div>
 
+                    <div class="studio-identity-bottom">
 
-                    <div class="perfil-separador"></div>
+                        <div>
 
+                            <small>ORGANIZACIÓN</small>
 
-                    <h2>Información personal</h2>
-
-                    <p>
-                        Actualiza los datos asociados a tu cuenta.
-                    </p>
-
-
-                    <form id="FormPerfilAdmin">
-
-                        <div class="form-grid">
-
-                            <div class="form-group">
-
-                                <label for="nombre">
-                                    Nombre
-                                </label>
-
-                                <input type="text"
-                                       id="nombre"
-                                       maxlength="100"
-                                       required>
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="correo">
-                                    Correo electrónico
-                                </label>
-
-                                <input type="email"
-                                       id="correo"
-                                       maxlength="100"
-                                       required>
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="rol">
-                                    Rol asignado
-                                </label>
-
-                                <input type="text"
-                                       id="rol"
-                                       readonly>
-
-                            </div>
-
-                        </div>
-
-
-                        <p id="mensajePerfil"
-                           role="status"
-                           class="perfil-mensaje"></p>
-
-
-                        <div class="form-actions">
-
-                            <button type="submit"
-                                    class="panel-btn"
-                                    id="btnGuardarPerfil"
-                                    disabled>
-
-                                <i class="bi bi-check-circle"></i>
-
-                                Guardar cambios
-
-                            </button>
-
-                            <button type="button"
-                                    class="panel-btn secondary"
-                                    id="btnCancelarPerfil"
-                                    disabled>
-
-                                Cancelar cambios
-
-                            </button>
-
-                        </div>
-
-                    </form>
-
-                </section>
-
-
-                <!-- SEGURIDAD -->
-
-                <section class="panel-card">
-
-                    <div class="perfil-seguridad">
-
-                        <div class="perfil-icono">
-
-                            <i class="bi bi-shield-lock"></i>
+                            <strong>INKORA</strong>
 
                         </div>
 
                         <div>
 
-                            <h2>Cambiar contraseña</h2>
+                            <small>DEPARTAMENTO</small>
 
-                            <p>
-                                Protege el acceso a tu cuenta administrativa.
-                            </p>
+                            <strong>Dirección general</strong>
+
+                        </div>
+
+                        <div class="studio-identity-symbol">
+
+                            <i class="bi bi-command"></i>
 
                         </div>
 
                     </div>
 
-
-                    <form id="FormCambiarContrasena">
-
-                        <div class="form-grid">
+                </section>
 
 
-                            <!-- CONTRASEÑA ACTUAL -->
+                <div class="studio-profile-grid">
 
-                            <div class="form-group full">
+                    <!-- INFORMACION PERSONAL -->
 
-                                <label for="contrasenaActual">
-                                    Contraseña actual
-                                </label>
+                    <section class="panel-card studio-profile-card">
 
-                                <div class="perfil-campo-password">
+                        <div class="studio-card-heading">
 
-                                    <input type="password"
-                                           id="contrasenaActual"
-                                           autocomplete="current-password"
-                                           placeholder="Ingresa tu contraseña actual"
+                            <div class="studio-card-icon">
+
+                                <i class="bi bi-person-vcard"></i>
+
+                            </div>
+
+                            <span>01</span>
+
+                        </div>
+
+                        <h2>Información personal.</h2>
+
+                        <p class="studio-card-description">
+
+                            Mantén actualizada tu identidad dentro
+                            de la organización.
+
+                        </p>
+
+                        <form id="FormPerfilAdmin">
+
+                            <div class="form-grid studio-form">
+
+                                <div class="form-group">
+
+                                    <label for="nombre">
+                                        Nombre
+                                    </label>
+
+                                    <input type="text"
+                                           id="nombre"
+                                           maxlength="100"
+                                           autocomplete="name"
                                            required>
 
-                                    <button type="button"
-                                            class="mostrar-contrasena"
-                                            data-campo="contrasenaActual"
-                                            aria-label="Mostrar contraseña">
+                                </div>
 
-                                        <i class="bi bi-eye"></i>
+                                <div class="form-group">
 
-                                    </button>
+                                    <label for="correo">
+                                        Correo electrónico
+                                    </label>
+
+                                    <input type="email"
+                                           id="correo"
+                                           maxlength="100"
+                                           autocomplete="email"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="rol">
+                                        Rol asignado
+                                    </label>
+
+                                    <div class="studio-readonly">
+
+                                        <input type="text"
+                                               id="rol"
+                                               readonly>
+
+                                        <i class="bi bi-lock"></i>
+
+                                    </div>
+
+                                    <small>
+                                        El rol está definido por el sistema.
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <p id="mensajePerfil"
+                               role="status"
+                               class="perfil-mensaje">
+                            </p>
+
+                            <div class="form-actions studio-form-actions">
+
+                                <button type="submit"
+                                        class="panel-btn"
+                                        id="btnGuardarPerfil"
+                                        disabled>
+
+                                    <i class="bi bi-check2"></i>
+
+                                    Guardar cambios
+
+                                </button>
+
+                                <button type="button"
+                                        class="panel-btn secondary"
+                                        id="btnCancelarPerfil"
+                                        disabled>
+
+                                    Cancelar cambios
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </section>
+
+
+                    <!-- SEGURIDAD -->
+
+                    <section class="panel-card studio-profile-card">
+
+                        <div class="studio-card-heading">
+
+                            <div class="studio-card-icon security">
+
+                                <i class="bi bi-shield-lock"></i>
+
+                            </div>
+
+                            <span>02</span>
+
+                        </div>
+
+                        <h2>Seguridad de acceso.</h2>
+
+                        <p class="studio-card-description">
+
+                            Actualiza tu contraseña y protege
+                            tu espacio administrativo.
+
+                        </p>
+
+                        <form id="FormCambiarContrasena">
+
+                            <div class="form-grid studio-form">
+
+                                <div class="form-group full">
+
+                                    <label for="contrasenaActual">
+                                        Contraseña actual
+                                    </label>
+
+                                    <div class="perfil-campo-password">
+
+                                        <input type="password"
+                                               id="contrasenaActual"
+                                               autocomplete="current-password"
+                                               placeholder="Contraseña actual"
+                                               required>
+
+                                        <button type="button"
+                                                class="mostrar-contrasena"
+                                                data-campo="contrasenaActual"
+                                                aria-label="Mostrar contraseña">
+
+                                            <i class="bi bi-eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="nuevaContrasena">
+                                        Nueva contraseña
+                                    </label>
+
+                                    <div class="perfil-campo-password">
+
+                                        <input type="password"
+                                               id="nuevaContrasena"
+                                               minlength="8"
+                                               maxlength="72"
+                                               autocomplete="new-password"
+                                               placeholder="Mínimo 8 caracteres"
+                                               required>
+
+                                        <button type="button"
+                                                class="mostrar-contrasena"
+                                                data-campo="nuevaContrasena"
+                                                aria-label="Mostrar contraseña">
+
+                                            <i class="bi bi-eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                    <div class="studio-password-strength">
+
+                                        <div class="studio-strength-bars">
+
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+
+                                        </div>
+
+                                        <small id="studioPasswordLevel">
+                                            Fortaleza orientativa
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="confirmarContrasena">
+                                        Confirmar contraseña
+                                    </label>
+
+                                    <div class="perfil-campo-password">
+
+                                        <input type="password"
+                                               id="confirmarContrasena"
+                                               minlength="8"
+                                               maxlength="72"
+                                               autocomplete="new-password"
+                                               placeholder="Repite la contraseña"
+                                               required>
+
+                                        <button type="button"
+                                                class="mostrar-contrasena"
+                                                data-campo="confirmarContrasena"
+                                                aria-label="Mostrar contraseña">
+
+                                            <i class="bi bi-eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                    <small id="studioPasswordMatch"
+                                           aria-live="polite">
+                                    </small>
 
                                 </div>
 
                             </div>
 
 
-                            <!-- NUEVA CONTRASEÑA -->
+                            <div class="perfil-recomendacion">
 
-                            <div class="form-group">
+                                <i class="bi bi-info-circle"></i>
 
-                                <label for="nuevaContrasena">
-                                    Nueva contraseña
-                                </label>
+                                <div>
 
-                                <div class="perfil-campo-password">
+                                    <strong>Protege tu identidad.</strong>
 
-                                    <input type="password"
-                                           id="nuevaContrasena"
-                                           minlength="8"
-                                           maxlength="72"
-                                           autocomplete="new-password"
-                                           placeholder="Mínimo 8 caracteres"
-                                           required>
-
-                                    <button type="button"
-                                            class="mostrar-contrasena"
-                                            data-campo="nuevaContrasena"
-                                            aria-label="Mostrar contraseña">
-
-                                        <i class="bi bi-eye"></i>
-
-                                    </button>
+                                    <p>
+                                        Utiliza una contraseña única,
+                                        larga y difícil de adivinar.
+                                    </p>
 
                                 </div>
 
                             </div>
 
 
-                            <!-- CONFIRMAR CONTRASEÑA -->
+                            <p id="mensajeContrasena"
+                               role="status"
+                               class="perfil-mensaje">
+                            </p>
 
-                            <div class="form-group">
+                            <div class="form-actions studio-form-actions">
 
-                                <label for="confirmarContrasena">
-                                    Confirmar contraseña
-                                </label>
+                                <button type="submit"
+                                        class="panel-btn"
+                                        id="btnCambiarContrasena"
+                                        disabled>
 
-                                <div class="perfil-campo-password">
+                                    <i class="bi bi-shield-check"></i>
 
-                                    <input type="password"
-                                           id="confirmarContrasena"
-                                           minlength="8"
-                                           maxlength="72"
-                                           autocomplete="new-password"
-                                           placeholder="Repite la contraseña"
-                                           required>
+                                    Actualizar contraseña
 
-                                    <button type="button"
-                                            class="mostrar-contrasena"
-                                            data-campo="confirmarContrasena"
-                                            aria-label="Mostrar contraseña">
+                                </button>
 
-                                        <i class="bi bi-eye"></i>
+                            </div>
 
-                                    </button>
+                        </form>
 
+                    </section>
+
+                </div>
+
+
+                <!-- PERSONALIZACION -->
+
+                <section class="panel-card studio-preferences">
+
+                    <div>
+
+                        <span class="studio-eyebrow">
+                            03 / EXPERIENCIA
+                        </span>
+
+                        <h2>Un espacio a tu medida.</h2>
+
+                        <p>
+                            Personaliza la apariencia de tu
+                            entorno administrativo.
+                        </p>
+
+                    </div>
+
+                    <div class="studio-theme-options">
+
+                        <button type="button"
+                                class="studio-theme-option"
+                                data-studio-theme="light">
+
+                            <div class="studio-theme-preview light">
+
+                                <span></span>
+
+                                <div>
+                                    <span></span>
+                                    <span></span>
                                 </div>
 
                             </div>
 
-                        </div>
+                            <i class="bi bi-sun"></i>
 
+                            Modo claro
 
-                        <div class="perfil-recomendacion">
+                        </button>
 
-                            <i class="bi bi-info-circle"></i>
+                        <button type="button"
+                                class="studio-theme-option"
+                                data-studio-theme="dark">
 
-                            Utiliza una contraseña segura de al menos
-                            8 caracteres que no uses en otras cuentas.
+                            <div class="studio-theme-preview dark">
 
-                        </div>
+                                <span></span>
 
+                                <div>
+                                    <span></span>
+                                    <span></span>
+                                </div>
 
-                        <p id="mensajeContrasena"
-                           role="status"
-                           class="perfil-mensaje"></p>
+                            </div>
 
+                            <i class="bi bi-moon-stars"></i>
 
-                        <div class="form-actions">
+                            Modo nocturno
 
-                            <button type="submit"
-                                    class="panel-btn"
-                                    id="btnCambiarContrasena"
-                                    disabled>
+                        </button>
 
-                                <i class="bi bi-shield-check"></i>
-
-                                Actualizar contraseña
-
-                            </button>
-
-                        </div>
-
-                    </form>
+                    </div>
 
                 </section>
 
 
                 <footer class="panel-footer">
 
-                    © 2026 INKORA
+                    <strong>INKORA / STUDIO</strong>
+
+                    <span>
+                        Executive Edition
+                    </span>
+
+                    <span>© 2026 INKORA</span>
 
                 </footer>
 
@@ -424,6 +538,10 @@
         </main>
 
     </div>
+
+    <script src="../../Controlador/VistasAdministrador.js?v=4"></script>
+
+    <script src="../../Controlador/AdminStudio.js?v=1"></script>
 
     <script src="../../Controlador/PerfilAdmin.js"></script>
 
