@@ -3,7 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Nuevo producto | INKORA</title>
 
@@ -14,14 +16,20 @@
           href="../../Assets/css/proveedor.css">
 
     <link rel="stylesheet"
-          href="../../Assets/css/proveedor-premium.css?v=7">
+          href="../../Assets/css/proveedor-premium.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/registro-producto.css?v=1">
+
 </head>
 
-<body class="ip-body">
+<body class="ip-body inkora-registro-producto">
 
     <div class="ip-layout">
 
-        <aside class="ip-sidebar" id="menuProveedor"></aside>
+        <aside class="ip-sidebar"
+               id="menuProveedor">
+        </aside>
 
         <main class="ip-main">
 
@@ -29,27 +37,30 @@
 
                 <!-- ENCABEZADO -->
 
-                <section class="ip-page-heading">
+                <section class="irp-heading">
 
                     <div>
 
-                        <span class="ip-eyebrow">
-                            GESTIÓN COMERCIAL
+                        <span class="irp-eyebrow">
+                            GESTIÓN DE CATÁLOGO / NUEVO PRODUCTO
                         </span>
 
-                        <h1 id="tituloProducto">Nuevo producto</h1>
+                        <h1 id="tituloProducto">
+                            Nuevo producto
+                        </h1>
 
                         <p>
-                            Cada gran catálogo comienza con un producto.
-                            Administra su información desde un solo lugar.
+                            Incorpora nuevos productos al catálogo
+                            comercial de INKORA.
                         </p>
 
                     </div>
 
                     <a href="Productos.html"
-                       class="ip-button ip-secondary">
+                       class="irp-button irp-secondary">
 
                         <i class="bi bi-arrow-left"></i>
+
                         Volver al catálogo
 
                     </a>
@@ -57,39 +68,43 @@
                 </section>
 
 
-                <!-- FORMULARIO -->
+                <!-- FORMULARIO PRINCIPAL -->
 
                 <form id="FormProductoProveedor">
 
-                    <div class="ip-editor-layout">
+                    <div class="irp-editor">
 
-                        <!-- COLUMNA PRINCIPAL -->
-
-                        <div class="ip-editor-main">
+                        <div class="irp-main-column">
 
                             <!-- INFORMACION GENERAL -->
 
-                            <section class="ip-card">
+                            <section class="irp-card">
 
-                                <div class="ip-form-section-heading">
+                                <div class="irp-card-heading">
 
-                                    <span class="ip-step-number">01</span>
+                                    <div class="irp-step">
+                                        01
+                                    </div>
 
                                     <div>
 
-                                        <h2>Información general</h2>
+                                        <h2>Información del producto</h2>
 
                                         <p>
-                                            Define la identidad de tu producto.
+                                            Define las características
+                                            principales del artículo.
                                         </p>
 
                                     </div>
 
+                                    <i class="bi bi-box-seam irp-section-icon"></i>
+
                                 </div>
 
-                                <div class="form-grid">
 
-                                    <div class="form-group full">
+                                <div class="irp-fields">
+
+                                    <div class="irp-field">
 
                                         <label for="nombre">
                                             Nombre del producto
@@ -98,16 +113,13 @@
                                         <input type="text"
                                                id="nombre"
                                                maxlength="100"
-                                               placeholder="Escribe el nombre comercial"
+                                               placeholder="Ej. Resaltador pastel"
                                                required>
-
-                                        <small>
-                                            Utiliza un nombre claro y fácil de identificar.
-                                        </small>
 
                                     </div>
 
-                                    <div class="form-group">
+
+                                    <div class="irp-field">
 
                                         <label for="id_categoria">
                                             Categoría
@@ -116,29 +128,19 @@
                                         <select id="id_categoria" required>
 
                                             <option value="">
-                                                Seleccionar categoría
+                                                Selecciona una categoría
                                             </option>
 
                                         </select>
 
                                     </div>
 
-                    <span>GESTIÓN DE CATÁLOGO</span>
 
-                    <h1 id="tituloProducto">
-                        Nuevo producto
-                    </h1>
+                                    <div class="irp-field irp-full">
 
-                    <p>
-                        Registra la información de tus productos
-                        en el catálogo de INKORA.
-                    </p>
-
-                                    </div>
-
-                                    <div class="form-group full">
-
-                    <h2>Información del producto</h2>
+                                        <label for="descripcion">
+                                            Descripción del producto
+                                        </label>
 
                                         <textarea id="descripcion"
                                                   maxlength="255"
@@ -152,46 +154,44 @@
 
                                 </div>
 
-                                <input type="text"
-                                       id="nombre"
-                                       maxlength="100"
-                                       placeholder="Nombre del producto"
-                                       required>
+                            </section>
 
 
-                            <div class="form-group">
+                            <!-- INFORMACION COMERCIAL -->
 
-                                <div class="ip-form-section-heading">
+                            <section class="irp-card">
 
-                                    <span class="ip-step-number">02</span>
+                                <div class="irp-card-heading">
 
-                                    <option value="">
-                                        Selecciona una categoría
-                                    </option>
+                                    <div class="irp-step">
+                                        02
+                                    </div>
+
+                                    <div>
 
                                         <h2>Información comercial</h2>
 
                                         <p>
-                                            Establece los valores de compra y venta.
+                                            Establece los precios de
+                                            compra y venta.
                                         </p>
 
-                            <div class="form-group">
+                                    </div>
 
-                                <div class="form-grid">
+                                    <i class="bi bi-tags irp-section-icon"></i>
 
-                                <input type="number"
-                                       id="precio_compra"
-                                       min="0"
-                                       max="99999999.99"
-                                       step="0.01"
-                                       placeholder="Costo del producto"
-                                       required>
+                                </div>
 
-                                <small>
-                                    Valor que INKORA paga al proveedor.
-                                </small>
 
-                            </div>
+                                <div class="irp-fields">
+
+                                    <div class="irp-field">
+
+                                        <label for="precio_compra">
+                                            Precio de compra
+                                        </label>
+
+                                        <div class="irp-money">
 
                                             <span>$</span>
 
@@ -203,104 +203,103 @@
                                                    placeholder="0"
                                                    required>
 
-                                <input type="number"
-                                       id="precio_venta"
-                                       min="0"
-                                       max="99999999.99"
-                                       step="0.01"
-                                       placeholder="Precio al público"
-                                       required>
+                                        </div>
 
-                                <small>
-                                    Valor que paga el cliente.
-                                </small>
+                                        <small>
+                                            Valor que INKORA paga al proveedor.
+                                        </small>
 
-                            </div>
+                                    </div>
 
-                                    <div class="form-group">
 
-                                <label for="stock">
-                                    Stock actual
-                                </label>
+                                    <div class="irp-field">
 
-                                <input type="number"
-                                       id="stock"
-                                       min="0"
-                                       max="2147483647"
-                                       step="1"
-                                       placeholder="Cantidad disponible"
-                                       required>
+                                        <label for="precio_venta">
+                                            Precio de venta
+                                        </label>
+
+                                        <div class="irp-money">
 
                                             <span>$</span>
 
-                            <div class="form-group">
+                                            <input type="number"
+                                                   id="precio_venta"
+                                                   min="0"
+                                                   max="99999999.99"
+                                                   step="0.01"
+                                                   placeholder="0"
+                                                   required>
 
-                                <label for="stock_minimo">
+                                        </div>
 
-                                    <i class="bi bi-lock"></i>
+                                        <small>
+                                            Valor de venta al público.
+                                        </small>
 
-                                    Stock mínimo
+                                    </div>
 
-                                </label>
+                                </div>
 
-                                <input type="number"
-                                       id="stock_minimo"
-                                       value="10"
-                                       readonly
-                                       disabled>
+                            </section>
 
-                                <small>
-                                    Este campo no se puede modificar, es un valor fijo. 
-                                </small>
-
-                            </div>
-
-                            <div class="form-group">
 
                             <!-- INVENTARIO -->
 
-                            <section class="ip-card">
+                            <section class="irp-card">
 
-                                <div class="ip-form-section-heading">
+                                <div class="irp-card-heading">
 
-                            <div class="form-group">
+                                    <div class="irp-step">
+                                        03
+                                    </div>
 
-                                        <h2>Disponibilidad e inventario</h2>
+                                    <div>
+
+                                        <h2>Control de existencias</h2>
 
                                         <p>
-                                            Controla las existencias de tu producto.
+                                            Configura la disponibilidad
+                                            inicial del producto.
                                         </p>
 
                                     </div>
 
-                            <div class="form-group full">
+                                    <i class="bi bi-boxes irp-section-icon"></i>
 
-                                <label for="descripcion">
-                                    Descripción
-                                </label>
+                                </div>
 
-                                <textarea id="descripcion"
-                                          maxlength="255"
-                                          placeholder="Descripción del producto"></textarea>
+
+                                <div class="irp-fields">
+
+                                    <div class="irp-field">
+
+                                        <label for="stock">
+                                            Stock actual
+                                        </label>
 
                                         <input type="number"
                                                id="stock"
                                                min="0"
                                                max="2147483647"
                                                step="1"
-                                               placeholder="0"
+                                               placeholder="Cantidad disponible"
                                                required>
 
                                         <small>
-                                            Cantidad disponible actualmente.
+                                            Unidades disponibles para la venta.
                                         </small>
 
                                     </div>
 
-                                    <div class="form-group">
+
+                                    <div class="irp-field">
 
                                         <label for="stock_minimo">
+
+                                            <i class="bi bi-lock"></i>
+
                                             Stock mínimo
+
                                         </label>
 
                                         <input type="number"
@@ -309,10 +308,34 @@
                                                max="2147483647"
                                                step="1"
                                                value="10"
+                                               readonly
                                                required>
 
                                         <small>
-                                            Límite para identificar stock bajo.
+                                            Nivel mínimo de existencias.
+                                        </small>
+
+                                    </div>
+
+
+                                    <div class="irp-field irp-full">
+
+                                        <label for="proveedor">
+                                            Proveedor responsable
+                                        </label>
+
+                                        <div class="irp-locked">
+
+                                            <input type="text"
+                                                   id="proveedor"
+                                                   readonly>
+
+                                            <i class="bi bi-shield-check"></i>
+
+                                        </div>
+
+                                        <small>
+                                            Empresa asociada a tu sesión actual.
                                         </small>
 
                                     </div>
@@ -323,45 +346,52 @@
 
                         </div>
 
-                        <div class="form-actions">
 
-                            <button type="submit"
-                                    class="panel-btn"
-                                    id="btnGuardar"
-                                    disabled>
+                        <!-- COLUMNA DERECHA -->
 
-                                <i class="bi bi-check-circle"></i>
+                        <aside class="irp-side-column">
 
-                                Guardar producto
+                            <!-- IMAGEN DEL PRODUCTO -->
 
-                                <div class="ip-form-section-heading">
+                            <section class="irp-card irp-image-card">
 
-                                    <span class="ip-step-number">04</span>
+                                <div class="irp-card-heading">
+
+                                    <div class="irp-step">
+                                        04
+                                    </div>
 
                                     <div>
 
-                                        <h2>Imagen del producto</h2>
+                                        <h2>Imagen comercial</h2>
 
-                                        <p>Presentación comercial.</p>
+                                        <p>Presentación del producto.</p>
 
                                     </div>
 
                                 </div>
 
-                                <div class="ip-preview">
+
+                                <div class="irp-preview">
 
                                     <div id="imagenVaciaProducto"
-                                         class="ip-preview-placeholder">
+                                         class="irp-preview-empty">
 
-                                        <i class="bi bi-image"></i>
+                                        <div class="irp-image-symbol">
+
+                                            <i class="bi bi-image"></i>
+
+                                        </div>
 
                                         <strong>Vista previa</strong>
 
                                         <p>
-                                            Agrega la URL de tu imagen.
+                                            Aquí aparecerá la imagen
+                                            de tu producto.
                                         </p>
 
                                     </div>
+
 
                                     <img id="vistaPreviaProducto"
                                          alt="Vista previa del producto"
@@ -369,7 +399,8 @@
 
                                 </div>
 
-                                <div class="form-group">
+
+                                <div class="irp-field">
 
                                     <label for="imagen_url">
                                         URL de la imagen
@@ -381,8 +412,8 @@
                                            placeholder="https://...">
 
                                     <small>
-                                        Utiliza preferiblemente una imagen
-                                        nítida y con fondo limpio.
+                                        Utiliza una dirección válida
+                                        de una imagen pública.
                                     </small>
 
                                 </div>
@@ -390,19 +421,51 @@
                             </section>
 
 
-                            <!-- INFORMACION COMPLEMENTARIA -->
+                            <!-- RECOMENDACIONES -->
 
-                            <section class="ip-card ip-help-card">
+                            <section class="irp-help">
 
-                                <i class="bi bi-lightbulb"></i>
+                                <div class="irp-help-icon">
 
-                                <h3>Los detalles hacen la diferencia.</h3>
+                                    <i class="bi bi-stars"></i>
+
+                                </div>
+
+                                <span>INKORA / CATÁLOGO</span>
+
+                                <h2>
+                                    Los detalles hacen la diferencia.
+                                </h2>
 
                                 <p>
-                                    Una buena imagen, una descripción clara
-                                    y precios actualizados mejoran la
-                                    presentación de tu catálogo.
+                                    Una presentación clara facilita
+                                    que los clientes encuentren y
+                                    conozcan tus productos.
                                 </p>
+
+                                <div class="irp-help-item">
+
+                                    <i class="bi bi-check-circle"></i>
+
+                                    <span>Utiliza nombres descriptivos.</span>
+
+                                </div>
+
+                                <div class="irp-help-item">
+
+                                    <i class="bi bi-check-circle"></i>
+
+                                    <span>Verifica los precios registrados.</span>
+
+                                </div>
+
+                                <div class="irp-help-item">
+
+                                    <i class="bi bi-check-circle"></i>
+
+                                    <span>Selecciona imágenes de calidad.</span>
+
+                                </div>
 
                             </section>
 
@@ -411,24 +474,35 @@
                     </div>
 
 
-                    <!-- BOTONES -->
+                    <!-- ACCIONES DEL FORMULARIO -->
 
-                    <div class="ip-form-bottom">
+                    <section class="irp-bottom">
 
-                        <div>
+                        <div class="irp-bottom-information">
 
-                            <strong>Información del producto</strong>
+                            <div class="irp-bottom-icon">
 
-                            <p>
-                                Revisa los datos antes de guardar.
-                            </p>
+                                <i class="bi bi-shield-check"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>Registro de producto</strong>
+
+                                <p>
+                                    Verifica la información antes de guardar.
+                                </p>
+
+                            </div>
 
                         </div>
 
-                        <div class="ip-form-buttons">
+
+                        <div class="irp-actions">
 
                             <a href="Productos.html"
-                               class="panel-btn secondary ip-button ip-secondary">
+                               class="irp-button irp-secondary">
 
                                 Cancelar
 
@@ -436,24 +510,33 @@
 
                             <button type="submit"
                                     id="btnGuardar"
-                                    class="panel-btn ip-button ip-primary"
+                                    class="irp-button irp-primary"
                                     disabled>
 
-                                Registrar producto
+                                <i class="bi bi-check2-circle"></i>
+
+                                Guardar producto
 
                             </button>
 
                         </div>
 
-                    </div>
+                    </section>
+
+                    <p id="mensajeProducto"
+                       class="irp-message"
+                       role="status"></p>
 
                 </form>
 
-                <footer class="ip-footer">
 
-                    <strong>INKORA</strong>
+                <footer class="irp-footer">
 
-                    <p>Portal de proveedores</p>
+                    <strong>INKORA.</strong>
+
+                    <span>Portal de proveedores</span>
+
+                    <span>© 2026 INKORA</span>
 
                 </footer>
 
@@ -463,66 +546,82 @@
 
     </div>
 
-    <script src="../../Controlador/VistasProveedor.js?v=7"></script>
+
+    <script src="../../Controlador/ProveedorVisual.js"></script>
+
+    <script src="../../Controlador/VistasProveedor.js?v=15"></script>
 
     <script src="../../Controlador/ProductosProveedor.js"></script>
 
-    <!-- VISTA PREVIA VISUAL -->
+
+    <!-- VISTA PREVIA DE IMAGEN -->
 
     <script>
 
         (function () {
 
-            const campoImagen =
-                document.getElementById("imagen_url");
+            const campo = document.getElementById("imagen_url");
 
-            const imagen =
-                document.getElementById("vistaPreviaProducto");
+            const imagen = document.getElementById(
+                "vistaPreviaProducto"
+            );
 
-            const placeholder =
-                document.getElementById("imagenVaciaProducto");
+            const vacio = document.getElementById(
+                "imagenVaciaProducto"
+            );
 
-            let ultimaRuta = null;
+            let ultimaUrl = null;
+
+
+            function ocultarImagen() {
+
+                imagen.hidden = true;
+
+                vacio.hidden = false;
+
+            }
 
 
             function actualizarImagen() {
 
-                const ruta = campoImagen.value.trim();
+                const url = campo.value.trim();
 
-                if (ruta === ultimaRuta) {
+                if (url === ultimaUrl) {
                     return;
                 }
 
-                ultimaRuta = ruta;
+                ultimaUrl = url;
 
-                imagen.hidden = true;
+                ocultarImagen();
 
-                placeholder.hidden = false;
+                if (!url) {
 
-                imagen.removeAttribute("src");
+                    imagen.removeAttribute("src");
 
-                if (!ruta) {
                     return;
+
                 }
 
                 try {
 
-                    const url = new URL(ruta);
+                    const direccion = new URL(url);
 
                     if (
-                        url.protocol !== "https:" &&
-                        url.protocol !== "http:"
+                        direccion.protocol !== "https:" &&
+                        direccion.protocol !== "http:"
                     ) {
+
+                        imagen.removeAttribute("src");
+
                         return;
+
                     }
 
-                    imagen.src = url.href;
+                    imagen.src = direccion.href;
 
                 } catch (error) {
 
-                    imagen.hidden = true;
-
-                    placeholder.hidden = false;
+                    imagen.removeAttribute("src");
 
                 }
 
@@ -533,55 +632,26 @@
 
                 imagen.hidden = false;
 
-                placeholder.hidden = true;
+                vacio.hidden = true;
 
             });
 
 
-            imagen.addEventListener("error", function () {
-
-                imagen.hidden = true;
-
-                placeholder.hidden = false;
-
-            });
+            imagen.addEventListener("error", ocultarImagen);
 
 
-            campoImagen.addEventListener(
-                "input",
-                actualizarImagen
-            );
+            campo.addEventListener("input", actualizarImagen);
 
-            campoImagen.addEventListener(
-                "change",
-                actualizarImagen
-            );
+            campo.addEventListener("change", actualizarImagen);
 
-            window.addEventListener(
-                "load",
-                actualizarImagen
-            );
-
-            // Detectar datos cargados al editar un producto.
-
-            const intervalo = setInterval(
-                actualizarImagen,
-                500
-            );
-
-            window.addEventListener("pagehide", function () {
-
-                clearInterval(intervalo);
-
-            });
 
             actualizarImagen();
+
+            setInterval(actualizarImagen, 500);
 
         })();
 
     </script>
-
-    <script src="../../Controlador/ProductosProveedor.js"></script>
 
 </body>
 

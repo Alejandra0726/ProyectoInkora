@@ -1,0 +1,1014 @@
+/* =====================================================
+   INKORA STUDIO
+   GESTION DE USUARIOS
+===================================================== */
+
+body.administrador {
+
+    --ua-navy: #203b61;
+    --ua-blue: #315fa7;
+    --ua-surface: #ffffff;
+    --ua-soft: #f3f6fa;
+    --ua-text: #152238;
+    --ua-muted: #687991;
+    --ua-border: #dce3ed;
+    --ua-danger: #b04455;
+    --ua-danger-soft: #fff0f2;
+    --ua-success: #26714e;
+
+}
+
+body.administrador [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* =====================================================
+   MODO OSCURO
+===================================================== */
+
+body.administrador.studio-dark {
+
+    --ua-surface: #151e2c;
+    --ua-soft: #1b2636;
+    --ua-text: #edf2fa;
+    --ua-muted: #a7b5c9;
+    --ua-border: #2b394d;
+    --ua-danger: #f1a0ad;
+    --ua-danger-soft: #39242d;
+    --ua-success: #91d6b1;
+
+}
+
+
+/* =====================================================
+   DETALLE DEL USUARIO
+===================================================== */
+
+.administrador .ua-detalle {
+
+    scroll-margin-top: 110px;
+
+    min-width: 0;
+
+    margin-top: 25px;
+
+    animation: uaEntrada .25s ease;
+
+}
+
+@keyframes uaEntrada {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   IDENTIDAD DEL CLIENTE
+===================================================== */
+
+.administrador .ua-identidad {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 21px;
+
+    margin-block: 25px 30px;
+
+    padding: 28px;
+
+    background: linear-gradient(
+
+        125deg,
+
+        #14243d,
+
+        #34567f
+
+    );
+
+    color: #ffffff;
+
+    border: 1px solid #ffffff15;
+
+    border-radius: 18px;
+
+}
+
+.administrador .ua-avatar {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 78px;
+
+    height: 78px;
+
+    flex-shrink: 0;
+
+    background: #ffffff17;
+
+    color: white;
+
+    border: 1px solid #ffffff30;
+
+    border-radius: 20px;
+
+    font-size: 29px;
+
+    font-weight: 800;
+
+}
+
+.administrador .ua-identidad-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.administrador .ua-identidad-info small {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #b4c9e8;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+}
+
+.administrador .ua-identidad-info h3 {
+
+    margin: 0;
+
+    color: white;
+
+    font-size: clamp(22px, 3vw, 32px);
+
+    font-weight: 800;
+
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+
+}
+
+.administrador .ua-identidad-info p {
+
+    margin: 9px 0 0;
+
+    color: #d1def0;
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.administrador .ua-rol {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 14px;
+
+    background: #ffffff12;
+
+    color: #e3edfc;
+
+    border: 1px solid #ffffff25;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+
+}
+
+
+/* =====================================================
+   FORMULARIO
+===================================================== */
+
+.administrador #FormEditarUsuario {
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+.administrador #FormEditarUsuario .form-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(2, minmax(0, 1fr));
+
+    gap: 23px;
+
+}
+
+.administrador #FormEditarUsuario .form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+
+}
+
+.administrador #FormEditarUsuario .form-group.full {
+
+    grid-column: 1 / -1;
+
+}
+
+.administrador #FormEditarUsuario label {
+
+    color: var(--ua-text);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+.administrador #FormEditarUsuario input:not([type="hidden"]) {
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 48px;
+
+    padding: 13px 15px;
+
+    background: var(--ua-surface);
+
+    color: var(--ua-text);
+
+    border: 1px solid var(--ua-border);
+
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    box-sizing: border-box;
+
+    outline: none;
+
+    transition:
+
+        background .2s ease,
+
+        border-color .2s ease,
+
+        box-shadow .2s ease;
+
+}
+
+.administrador #FormEditarUsuario input[readonly] {
+
+    background: var(--ua-soft);
+
+    color: var(--ua-muted);
+
+    cursor: default;
+
+}
+
+.administrador .ua-editando #FormEditarUsuario input:not([readonly]):not([type="hidden"]) {
+
+    border-color: #91acd0;
+
+}
+
+.administrador #FormEditarUsuario input:not([readonly]):focus {
+
+    border-color: #315fa7;
+
+    box-shadow: 0 0 0 4px #315fa715;
+
+}
+
+.administrador.studio-dark #FormEditarUsuario input[type="date"] {
+
+    color-scheme: dark;
+
+}
+
+
+/* =====================================================
+   AVISO DE EDICION
+===================================================== */
+
+.administrador .ua-aviso {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    margin-top: 25px;
+
+    padding: 15px 18px;
+
+    background: #edf3fc;
+
+    color: #315b90;
+
+    border: 1px solid #dbe6f6;
+
+    border-radius: 11px;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+.administrador .ua-aviso > i {
+
+    flex-shrink: 0;
+
+    font-size: 19px;
+
+}
+
+.administrador .ua-aviso p {
+
+    margin: 0;
+
+}
+
+.administrador.studio-dark .ua-aviso {
+
+    background: #20324b;
+
+    color: #bfd5f7;
+
+    border-color: #344966;
+
+}
+
+
+/* =====================================================
+   BOTONES GENERALES
+===================================================== */
+
+.administrador .ua-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 46px;
+
+    padding: 12px 20px;
+
+    border: 1px solid transparent;
+
+    border-radius: 11px;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+
+        background .25s ease,
+
+        color .25s ease,
+
+        border-color .25s ease,
+
+        transform .25s ease,
+
+        box-shadow .25s ease;
+
+}
+
+.administrador .ua-btn i {
+
+    font-size: 16px;
+
+}
+
+.administrador .ua-btn:hover:not(:disabled) {
+
+    transform: translateY(-2px);
+
+}
+
+.administrador .ua-btn:active:not(:disabled) {
+
+    transform: scale(.98);
+
+}
+
+.administrador .ua-btn:disabled {
+
+    opacity: .55;
+
+    cursor: not-allowed;
+
+}
+
+.administrador .ua-btn:focus-visible {
+
+    outline: 3px solid #8bade2;
+
+    outline-offset: 3px;
+
+}
+
+
+/* =====================================================
+   CONSULTAR USUARIO
+===================================================== */
+
+.administrador .ua-btn-consultar {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    white-space: nowrap;
+
+}
+
+
+/* =====================================================
+   ACCIONES DEL FORMULARIO
+===================================================== */
+
+.administrador .ua-acciones {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 29px;
+
+    padding-top: 24px;
+
+    border-top: 1px solid var(--ua-border);
+
+}
+
+.administrador .ua-acciones-edicion {
+
+    justify-content: flex-end;
+
+}
+
+
+/* =====================================================
+   EDITAR USUARIO
+===================================================== */
+
+.administrador .ua-btn-editar,
+
+.administrador .ua-btn-guardar {
+
+    background: #203b61;
+
+    color: #ffffff;
+
+    border-color: #203b61;
+
+}
+
+.administrador .ua-btn-editar:hover:not(:disabled),
+
+.administrador .ua-btn-guardar:hover:not(:disabled) {
+
+    background: #315fa7;
+
+    border-color: #315fa7;
+
+    box-shadow: 0 7px 20px #315fa722;
+
+}
+
+
+/* =====================================================
+   ELIMINAR USUARIO
+===================================================== */
+
+.administrador .ua-btn-eliminar {
+
+    background: var(--ua-danger-soft);
+
+    color: var(--ua-danger);
+
+    border-color: #eed1d7;
+
+}
+
+.administrador .ua-btn-eliminar:hover:not(:disabled) {
+
+    background: #b04455;
+
+    color: #ffffff;
+
+    border-color: #b04455;
+
+    box-shadow: 0 7px 20px #b0445520;
+
+}
+
+.administrador.studio-dark .ua-btn-eliminar {
+
+    border-color: #69404c;
+
+}
+
+
+/* =====================================================
+   CANCELAR
+===================================================== */
+
+.administrador .ua-btn-cancelar {
+
+    background: var(--ua-soft);
+
+    color: var(--ua-text);
+
+    border-color: var(--ua-border);
+
+}
+
+.administrador .ua-btn-cancelar:hover:not(:disabled) {
+
+    background: #e2eaf6;
+
+    color: #203b61;
+
+    border-color: #c5d4e9;
+
+}
+
+
+/* =====================================================
+   MENSAJES
+===================================================== */
+
+.administrador .ua-mensaje:empty {
+
+    display: none;
+
+}
+
+.administrador .ua-mensaje:not(:empty) {
+
+    margin-block: 17px;
+
+    padding: 14px 16px;
+
+    background: var(--ua-soft);
+
+    color: var(--ua-text);
+
+    border: 1px solid var(--ua-border);
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    line-height: 1.65;
+
+    overflow-wrap: anywhere;
+
+}
+
+.administrador .ua-mensaje.exito {
+
+    background: #eaf6ef;
+
+    color: #26714e;
+
+    border-color: #c8e5d3;
+
+}
+
+.administrador .ua-mensaje.error {
+
+    background: var(--ua-danger-soft);
+
+    color: var(--ua-danger);
+
+    border-color: #e9c5ce;
+
+}
+
+.administrador.studio-dark .ua-mensaje.exito {
+
+    background: #19382d;
+
+    color: #91d6b1;
+
+    border-color: #315c4b;
+
+}
+
+
+/* =====================================================
+   VENTANA DE ELIMINACION
+===================================================== */
+
+.administrador .ua-dialogo {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: min(480px, calc(100% - 30px));
+
+    max-height: 90dvh;
+
+    margin: auto;
+
+    padding: 0;
+
+    background: var(--ua-surface);
+
+    color: var(--ua-text);
+
+    border: 1px solid var(--ua-border);
+
+    border-radius: 23px;
+
+    box-shadow: 0 25px 90px #101e3445;
+
+    overflow: auto;
+
+}
+
+.administrador .ua-dialogo:not([open]) {
+
+    display: none;
+
+}
+
+.administrador .ua-dialogo[open] {
+
+    animation: uaEntrada .25s ease;
+
+}
+
+.administrador .ua-dialogo::backdrop {
+
+    background: #101e3495;
+
+    backdrop-filter: blur(5px);
+
+}
+
+.administrador .ua-dialogo-contenido {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    padding: 34px;
+
+    text-align: center;
+
+}
+
+
+/* ICONO */
+
+.administrador .ua-dialogo-icono {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 74px;
+
+    height: 74px;
+
+    margin-bottom: 23px;
+
+    background: var(--ua-danger-soft);
+
+    color: var(--ua-danger);
+
+    border-radius: 22px;
+
+    font-size: 32px;
+
+}
+
+
+/* TEXTOS */
+
+.administrador .ua-dialogo-etiqueta {
+
+    margin-bottom: 11px;
+
+    color: var(--ua-muted);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+
+}
+
+.administrador .ua-dialogo h2 {
+
+    margin: 0;
+
+    color: var(--ua-text);
+
+    font-size: 26px;
+
+    font-weight: 800;
+
+}
+
+.administrador .ua-dialogo p {
+
+    margin-top: 14px;
+
+    color: var(--ua-muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+.administrador #nombreEliminarUsuario {
+
+    display: block;
+
+    margin-top: 13px;
+
+    color: var(--ua-text);
+
+    font-size: 18px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ADVERTENCIA */
+
+.administrador .ua-dialogo-advertencia {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 11px;
+
+    width: 100%;
+
+    margin-top: 23px;
+
+    padding: 15px;
+
+    background: var(--ua-danger-soft);
+
+    color: var(--ua-danger);
+
+    border-radius: 10px;
+
+    font-size: 12px;
+
+    text-align: left;
+
+    line-height: 1.7;
+
+}
+
+.administrador .ua-dialogo-advertencia i {
+
+    flex-shrink: 0;
+
+    font-size: 17px;
+
+}
+
+
+/* BOTONES DE CONFIRMACION */
+
+.administrador .ua-dialogo-acciones {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(2, minmax(0, 1fr));
+
+    gap: 11px;
+
+    width: 100%;
+
+    margin-top: 25px;
+
+}
+
+.administrador .ua-btn-confirmar {
+
+    background: #b04455;
+
+    color: white;
+
+    border-color: #b04455;
+
+}
+
+.administrador .ua-btn-confirmar:hover:not(:disabled) {
+
+    background: #913444;
+
+    border-color: #913444;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .administrador #FormEditarUsuario .form-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+
+    }
+
+    .administrador .ua-identidad {
+
+        gap: 14px;
+
+        padding: 20px;
+
+    }
+
+    .administrador .ua-avatar {
+
+        width: 58px;
+
+        height: 58px;
+
+        font-size: 23px;
+
+        border-radius: 15px;
+
+    }
+
+    .administrador .ua-identidad-info h3 {
+
+        font-size: 21px;
+
+    }
+
+    .administrador .ua-rol {
+
+        margin-left: 72px;
+
+    }
+
+    .administrador .ua-acciones {
+
+        display: grid;
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+
+    }
+
+    .administrador .ua-btn {
+
+        padding: 12px 10px;
+
+        font-size: 11px;
+
+        white-space: normal;
+
+    }
+
+    .administrador .ua-dialogo-contenido {
+
+        padding: 26px 20px;
+
+    }
+
+    .administrador .ua-dialogo h2 {
+
+        font-size: 23px;
+
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .administrador .ua-acciones,
+
+    .administrador .ua-dialogo-acciones {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .administrador .ua-detalle,
+
+    .administrador .ua-btn,
+
+    .administrador .ua-dialogo {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+/* =====================================================
+   FIN GESTION DE USUARIOS
+===================================================== */

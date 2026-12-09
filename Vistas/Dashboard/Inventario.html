@@ -7,12 +7,11 @@
 
     <title>Inventario | INKORA Studio</title>
 
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../../Assets/css/administrador.css">
     <link rel="stylesheet" href="../../Assets/css/admin-control.css?v=4">
-    <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=1">
+    <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=5">
+    <link rel="stylesheet" href="../../Assets/css/admin-refinado.css?v=2">
 </head>
 
 <body class="administrador">
@@ -21,87 +20,32 @@
 
         <aside class="panel-sidebar" id="menuAdministrador"></aside>
 
-        <main class="panel-main">
+                    <div class="control-hero-art" aria-hidden="true">
 
             <header class="panel-topbar">
-
-                <strong>Control de existencias</strong>
-
-                <span>
-                    <i class="bi bi-person-circle"></i>
-                    Administrador
-                </span>
-
+                <strong>Control de inventario</strong>
+                <span>Administrador</span>
             </header>
 
             <div class="panel-content">
 
-                <section class="control-hero">
-
-                    <div class="control-hero-content">
-
-                        <span class="control-hero-label">
-                            <span></span>
-                            STUDIO / 03 — INVENTARIO INTELIGENTE
-                        </span>
-
-                        <h1>Todo en su lugar.<br>Todo bajo control.</h1>
-
-                        <p>
-                            Supervisa los productos, las existencias y
-                            la disponibilidad del catálogo de INKORA.
-                        </p>
-
-                        <div class="control-hero-actions">
-
-                            <a href="#inventarioGeneral" class="control-white-button">
-                                Explorar inventario
-                                <i class="bi bi-arrow-down"></i>
-                            </a>
-
-                            <a href="Solicitudes.html" class="control-outline-button">
-                                Gestionar reposición
-                                <i class="bi bi-arrow-up-right"></i>
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <div class="control-hero-art" aria-hidden="true">
-
-                        <div class="control-orbit orbit-one"></div>
-                        <div class="control-orbit orbit-two"></div>
-                        <div class="control-orbit orbit-three"></div>
-
-                        <div class="control-art-center">
-                            <i class="bi bi-boxes"></i>
-                            <strong>STOCK</strong>
-                            <span>INKORA STUDIO</span>
-                        </div>
-
-                        <div class="control-art-icon art-sales">
-                            <i class="bi bi-box-seam"></i>
-                        </div>
-
-                        <div class="control-art-icon art-stock">
-                            <i class="bi bi-tags"></i>
-                        </div>
-
-                        <div class="control-art-icon art-users">
-                            <i class="bi bi-check2-square"></i>
-                        </div>
-
-                    </div>
-
-                </section>
-
-                <div class="control-section-title">
+                <div class="studio-heading">
 
                     <div>
-                        <span class="control-kicker">01 / EXISTENCIAS</span>
-                        <h2>El estado de tu inventario.</h2>
-                        <p>Una visión general de los productos registrados.</p>
+
+                        <span class="studio-eyebrow">GESTIÓN DE EXISTENCIAS</span>
+
+                        <h1>Inventario</h1>
+
+                        <p>
+                            Supervisa la disponibilidad, los precios
+                            y las existencias de los productos.
+                        </p>
+
+                    </div>
+
+                    <div class="studio-heading-icon">
+                        <i class="bi bi-boxes"></i>
                     </div>
 
                 </div>
@@ -159,10 +103,22 @@
                     <div class="resumen-card-header">
 
                         <div>
-                            <span class="control-kicker">02 / CATÁLOGO GENERAL</span>
-                            <h2>Inventario general</h2>
-                            <p>Productos registrados por los proveedores.</p>
+
+                            <span class="control-kicker">CATÁLOGO GENERAL</span>
+
+                            <h2>Productos registrados</h2>
+
+                            <p>Consulta los productos de todos los proveedores.</p>
+
                         </div>
+
+                        <a href="Solicitudes.html" class="panel-btn secondary">
+
+                            <i class="bi bi-clipboard-check"></i>
+
+                            Gestionar reposición
+
+                        </a>
 
                     </div>
 
@@ -199,7 +155,6 @@
                         <table class="panel-table">
 
                             <thead>
-
                                 <tr>
                                     <th>Producto</th>
                                     <th>Categoría</th>
@@ -210,7 +165,6 @@
                                     <th>Estado</th>
                                     <th>Acciones</th>
                                 </tr>
-
                             </thead>
 
                             <tbody id="listaInventario"></tbody>
@@ -224,7 +178,7 @@
                 </section>
 
                 <footer class="panel-footer">
-                    <strong>INKORA / STUDIO</strong>
+                    <strong>INKORA</strong>
                     <span>Control de inventario</span>
                     <span>© 2026 INKORA</span>
                 </footer>
@@ -235,7 +189,7 @@
 
     </div>
 
-    <script src="../../Controlador/VistasAdministrador.js?v=4"></script>
+    <script src="../../Controlador/VistasAdministrador.js?v=7"></script>
     <script src="../../Controlador/AdminStudio.js?v=1"></script>
     <script src="../../Controlador/Inventario.js?v=2"></script>
 

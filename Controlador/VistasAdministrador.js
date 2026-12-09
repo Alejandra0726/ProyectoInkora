@@ -4,11 +4,17 @@
 
     const cuerpo = document.body;
 
-    const menu = document.getElementById("menuAdministrador");
+    const menu = document.getElementById(
+        "menuAdministrador"
+    );
 
-    const encabezado = document.querySelector(".panel-topbar");
+    const encabezado = document.querySelector(
+        ".panel-topbar"
+    );
 
-    const contenido = document.querySelector(".panel-content");
+    const contenido = document.querySelector(
+        ".panel-content"
+    );
 
     if (
         !cuerpo.classList.contains("administrador") ||
@@ -16,8 +22,16 @@
         !encabezado ||
         !contenido
     ) {
+
+        return;
+
+    }
+
+    if (cuerpo.dataset.adminInicializado === "true") {
         return;
     }
+
+    cuerpo.dataset.adminInicializado = "true";
 
     const paginaActual = window.location.pathname
         .split("/")
@@ -25,15 +39,18 @@
         .toLowerCase();
 
 
+    /* ==========================================
+       MODULOS ADMINISTRATIVOS
+    ========================================== */
+
     const modulos = [
 
         {
-            grupo: "DIRECCIÓN",
+            grupo: "GENERAL",
             pagina: "Index.html",
             icono: "bi-grid-1x2",
             texto: "Centro de control",
-            descripcion: "Indicadores y rendimiento",
-            numero: "01"
+            descripcion: "Resumen del negocio"
         },
 
         {
@@ -41,24 +58,21 @@
             pagina: "Ventas.html",
             icono: "bi-bar-chart-line",
             texto: "Ventas",
-            descripcion: "Análisis comercial",
-            numero: "02"
+            descripcion: "Operaciones comerciales"
         },
 
         {
             pagina: "Inventario.html",
             icono: "bi-boxes",
             texto: "Inventario",
-            descripcion: "Control de existencias",
-            numero: "03"
+            descripcion: "Control de existencias"
         },
 
         {
             pagina: "Solicitudes.html",
             icono: "bi-clipboard-check",
             texto: "Reposición",
-            descripcion: "Solicitudes de proveedores",
-            numero: "04"
+            descripcion: "Solicitudes de proveedores"
         },
 
         {
@@ -66,47 +80,62 @@
             pagina: "Usuarios.html",
             icono: "bi-people",
             texto: "Usuarios",
-            descripcion: "Administración de cuentas",
-            numero: "05"
+            descripcion: "Clientes registrados"
         },
 
         {
             pagina: "Proveedores.html",
             icono: "bi-buildings",
             texto: "Proveedores",
-            descripcion: "Alianzas empresariales",
-            numero: "06"
+            descripcion: "Alianzas comerciales"
         },
 
         {
             pagina: "Vendedores.html",
             icono: "bi-person-badge",
             texto: "Vendedores",
-            descripcion: "Equipo comercial",
-            numero: "07"
+            descripcion: "Equipo comercial"
         },
 
         {
             grupo: "CONFIGURACIÓN",
             pagina: "Perfil.html",
-            icono: "bi-fingerprint",
-            texto: "Mi identidad",
-            descripcion: "Perfil y seguridad",
-            numero: "08"
+            icono: "bi-person-circle",
+            texto: "Mi perfil",
+            descripcion: "Información y seguridad"
         }
 
     ];
 
 
+    /* ==========================================
+       CARGAR ESTILOS
+    ========================================== */
+
     function cargarEstilo(nombre, ruta) {
 
-        const existente = Array.from(
-            document.querySelectorAll('link[rel="stylesheet"]')
-        ).find(enlace => enlace.href.includes(nombre));
+        const enlaces = Array.from(
+            document.querySelectorAll(
+                'link[rel="stylesheet"]'
+            )
+        );
+
+        const existente = enlaces.find(enlace =>
+
+            enlace.href.includes(nombre)
+
+        );
 
         if (existente) {
 
-            existente.href = ruta;
+            const direccion = new URL(
+                ruta,
+                document.baseURI
+            ).href;
+
+            if (existente.href !== direccion) {
+                existente.href = direccion;
+            }
 
             document.head.appendChild(existente);
 
@@ -134,15 +163,26 @@
 
         cargarEstilo(
             "admin-studio.css",
-            "../../Assets/css/admin-studio.css?v=1"
+            "../../Assets/css/admin-studio.css?v=5"
+        );
+
+        cargarEstilo(
+            "admin-refinado.css",
+            "../../Assets/css/admin-refinado.css?v=2"
         );
 
     }
 
 
+    /* ==========================================
+       PAGINA ACTIVA
+    ========================================== */
+
     function esActivo(pagina) {
 
-        if (pagina.toLowerCase() === paginaActual) {
+        if (
+            pagina.toLowerCase() === paginaActual
+        ) {
 
             return true;
 
@@ -152,12 +192,17 @@
 
             "crearusuario.html",
             "editarusarios.html",
-            "editarusuarios.html"
+            "editarusuarios.html",
+            "editarusuario.html"
 
         ].includes(paginaActual);
 
     }
 
+
+    /* ==========================================
+       MENU LATERAL
+    ========================================== */
 
     function generarMenu() {
 
@@ -169,9 +214,11 @@
 
                 ${modulo.grupo
 
-                    ? `<div class="control-nav-label">
-                           ${modulo.grupo}
-                       </div>`
+                    ? `
+                    <div class="control-nav-label">
+                        ${modulo.grupo}
+                    </div>
+                    `
 
                     : ""
 
@@ -190,10 +237,6 @@
                         <small>${modulo.descripcion}</small>
 
                     </div>
-
-                    <span class="studio-nav-number">
-                        ${modulo.numero}
-                    </span>
 
                 </a>
 
@@ -216,28 +259,13 @@
 
                 <div>
 
-                    <strong>INKORA.</strong>
+                    <strong>INKORA</strong>
 
-                    <small>STUDIO / 01</small>
+                    <small>ADMINISTRACIÓN</small>
 
                 </div>
 
             </a>
-
-
-            <div class="studio-workspace">
-
-                <div>
-
-                    <span>EXECUTIVE WORKSPACE</span>
-
-                    <strong>Dirección general</strong>
-
-                </div>
-
-                <i class="bi bi-command"></i>
-
-            </div>
 
 
             <button type="button"
@@ -263,26 +291,12 @@
 
             <div class="control-sidebar-bottom">
 
-                <div class="studio-sidebar-edition">
-
-                    <i class="bi bi-shield-check"></i>
-
-                    <div>
-
-                        <strong>Executive Edition</strong>
-
-                        <small>INKORA Business</small>
-
-                    </div>
-
-                </div>
-
                 <a href="../Account/Login.html"
                    class="control-exit">
 
                     <i class="bi bi-box-arrow-right"></i>
 
-                    Volver al acceso
+                    <span>Volver al acceso</span>
 
                 </a>
 
@@ -299,13 +313,47 @@
     }
 
 
+    /* ==========================================
+       ENCABEZADO SUPERIOR
+    ========================================== */
+
     function generarEncabezado() {
 
-        const titulo = encabezado.querySelector(":scope > strong");
+        if (
+            encabezado.querySelector(".control-top-left")
+        ) {
+
+            return;
+
+        }
+
+        const modulo = modulos.find(elemento =>
+
+            esActivo(elemento.pagina)
+
+        );
+
+        let titulo = encabezado.querySelector(
+            ":scope > strong"
+        );
 
         const cuenta = Array.from(
             encabezado.children
-        ).find(elemento => elemento.tagName === "SPAN");
+        ).find(elemento =>
+
+            elemento.tagName === "SPAN"
+
+        );
+
+
+        if (!titulo) {
+
+            titulo = document.createElement("strong");
+
+            titulo.textContent =
+                modulo?.texto || "Administración";
+
+        }
 
 
         const izquierda = document.createElement("div");
@@ -331,16 +379,12 @@
             "menuAdministrador"
         );
 
-        boton.innerHTML = '<i class="bi bi-list"></i>';
+        boton.innerHTML = `
+            <i class="bi bi-list"></i>
+        `;
 
 
-        izquierda.appendChild(boton);
-
-        if (titulo) {
-
-            izquierda.appendChild(titulo);
-
-        }
+        izquierda.append(boton, titulo);
 
 
         const derecha = document.createElement("div");
@@ -352,15 +396,18 @@
 
         fecha.className = "control-header-date";
 
-        const textoFecha = new Intl.DateTimeFormat("es-CO", {
+        const textoFecha = new Intl.DateTimeFormat(
+            "es-CO",
+            {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+        ).format(new Date());
 
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-
-        }).format(new Date());
-
-        fecha.innerHTML = '<i class="bi bi-calendar3"></i>';
+        fecha.innerHTML = `
+            <i class="bi bi-calendar3"></i>
+        `;
 
         const fechaTexto = document.createElement("span");
 
@@ -384,14 +431,17 @@
             "Cambiar apariencia"
         );
 
-        tema.innerHTML = '<i class="bi bi-moon-stars"></i>';
+        tema.innerHTML = `
+            <i class="bi bi-moon-stars"></i>
+        `;
 
         derecha.appendChild(tema);
 
 
         const separador = document.createElement("div");
 
-        separador.className = "control-header-separator";
+        separador.className =
+            "control-header-separator";
 
         derecha.appendChild(separador);
 
@@ -407,14 +457,21 @@
 
         avatar.className = "studio-header-avatar";
 
-        avatar.setAttribute("aria-label", "Mi perfil");
+        avatar.setAttribute(
+            "aria-label",
+            "Mi perfil"
+        );
 
-        avatar.innerHTML = '<i class="bi bi-person"></i>';
+        avatar.innerHTML = `
+            <i class="bi bi-person"></i>
+        `;
 
 
         const informacion = document.createElement("div");
 
-        informacion.className = "control-account-info";
+        informacion.className =
+            "control-account-info";
+
 
         if (cuenta) {
 
@@ -435,8 +492,7 @@
 
         const rol = document.createElement("small");
 
-        rol.textContent = "Dirección administrativa";
-
+        rol.textContent = "Administrador";
 
         informacion.appendChild(rol);
 
@@ -451,16 +507,26 @@
     }
 
 
+    /* ==========================================
+       RUTA DE NAVEGACION
+    ========================================== */
+
     function generarRuta() {
 
-        if (contenido.querySelector(".control-breadcrumb")) {
+        if (
+            contenido.querySelector(
+                ".control-breadcrumb"
+            )
+        ) {
 
             return;
 
         }
 
         const modulo = modulos.find(elemento =>
+
             esActivo(elemento.pagina)
+
         );
 
         const ruta = document.createElement("div");
@@ -471,7 +537,7 @@
 
         enlace.href = "Index.html";
 
-        enlace.textContent = "INKORA / Studio";
+        enlace.textContent = "Administración";
 
         const separador = document.createElement("span");
 
@@ -479,14 +545,23 @@
 
         const actual = document.createElement("strong");
 
-        actual.textContent = modulo?.texto || "Administración";
+        actual.textContent =
+            modulo?.texto || "Administración";
 
-        ruta.append(enlace, separador, actual);
+        ruta.append(
+            enlace,
+            separador,
+            actual
+        );
 
         contenido.prepend(ruta);
 
     }
 
+
+    /* ==========================================
+       MENU RETRACTIL
+    ========================================== */
 
     function configurarMenu() {
 
@@ -502,6 +577,7 @@
             "(max-width: 900px)"
         );
 
+
         const overlay = document.createElement("button");
 
         overlay.type = "button";
@@ -510,7 +586,10 @@
 
         overlay.hidden = true;
 
-        overlay.setAttribute("aria-label", "Cerrar menú");
+        overlay.setAttribute(
+            "aria-label",
+            "Cerrar menú"
+        );
 
         cuerpo.appendChild(overlay);
 
@@ -521,7 +600,9 @@
 
                 ? cuerpo.classList.contains("control-open")
 
-                : !cuerpo.classList.contains("control-collapsed");
+                : !cuerpo.classList.contains(
+                    "control-collapsed"
+                );
 
             boton.setAttribute(
                 "aria-expanded",
@@ -530,7 +611,8 @@
 
             menu.inert = !abierto;
 
-            overlay.hidden = !(movil.matches && abierto);
+            overlay.hidden =
+                !(movil.matches && abierto);
 
         }
 
@@ -552,7 +634,9 @@
 
             } else {
 
-                cuerpo.classList.toggle("control-collapsed");
+                cuerpo.classList.toggle(
+                    "control-collapsed"
+                );
 
             }
 
@@ -561,30 +645,65 @@
         });
 
 
-        overlay.addEventListener("click", cerrar);
+        overlay.addEventListener(
+            "click",
+            cerrar
+        );
 
-        movil.addEventListener("change", cerrar);
+
+        movil.addEventListener(
+            "change",
+            cerrar
+        );
 
 
-        document.addEventListener("keydown", function (evento) {
+        document.addEventListener(
+            "keydown",
+            function (evento) {
 
-            if (
-                evento.key === "Escape" &&
-                cuerpo.classList.contains("control-open")
-            ) {
+                if (
+                    evento.key === "Escape" &&
+                    cuerpo.classList.contains(
+                        "control-open"
+                    )
+                ) {
 
-                cerrar();
+                    cerrar();
 
-                boton.focus();
+                    boton.focus();
+
+                }
+
+            }
+        );
+
+
+        const activo = menu.querySelector(".active");
+
+        if (activo) {
+
+            const posicion = activo.offsetTop;
+
+            const limite =
+                menu.scrollTop + menu.clientHeight;
+
+            if (posicion + activo.offsetHeight > limite) {
+
+                menu.scrollTop =
+                    posicion - menu.clientHeight / 2;
 
             }
 
-        });
+        }
 
         actualizar();
 
     }
 
+
+    /* ==========================================
+       BUSCADOR DE MODULOS
+    ========================================== */
 
     function generarBuscador() {
 
@@ -596,7 +715,7 @@
 
         dialogo.setAttribute(
             "aria-label",
-            "Buscar módulos administrativos"
+            "Buscar módulos"
         );
 
         dialogo.innerHTML = `
@@ -607,9 +726,9 @@
 
                 <input type="search"
                        id="studioBuscarModulo"
-                       placeholder="¿Qué quieres gestionar?"
-                       autocomplete="off"
-                       aria-label="Buscar módulo">
+                       placeholder="Buscar módulo..."
+                       aria-label="Buscar módulo"
+                       autocomplete="off">
 
                 <button type="button"
                         id="studioCerrarBuscador"
@@ -621,19 +740,22 @@
 
             </div>
 
+
             <div class="studio-command-label">
 
-                NAVEGACIÓN RÁPIDA
+                NAVEGACIÓN
 
             </div>
+
 
             <div id="studioResultados"
                  class="studio-command-results">
             </div>
 
+
             <div class="studio-command-footer">
 
-                <span>Enter para abrir el primer resultado</span>
+                <span>Enter para abrir el módulo</span>
 
                 <kbd>Esc</kbd>
 
@@ -672,7 +794,8 @@
             const encontrados = modulos.filter(modulo =>
 
                 normalizar(
-                    modulo.texto + " " + modulo.descripcion
+                    modulo.texto + " " +
+                    modulo.descripcion
                 ).includes(consulta)
 
             );
@@ -683,13 +806,15 @@
 
                 const mensaje = document.createElement("p");
 
-                mensaje.textContent = "No encontramos módulos.";
+                mensaje.textContent =
+                    "No se encontraron módulos.";
 
                 resultados.appendChild(mensaje);
 
                 return;
 
             }
+
 
             encontrados.forEach(modulo => {
 
@@ -727,9 +852,7 @@
         function abrir() {
 
             if (dialogo.open) {
-
                 return;
-
             }
 
             buscador.value = "";
@@ -743,16 +866,18 @@
         }
 
 
-        document.getElementById("studioAbrirBuscador")
-            ?.addEventListener("click", abrir);
+        document.getElementById(
+            "studioAbrirBuscador"
+        )?.addEventListener("click", abrir);
 
 
-        dialogo.querySelector("#studioCerrarBuscador")
-            .addEventListener("click", function () {
+        dialogo.querySelector(
+            "#studioCerrarBuscador"
+        ).addEventListener("click", function () {
 
-                dialogo.close();
+            dialogo.close();
 
-            });
+        });
 
 
         buscador.addEventListener(
@@ -761,61 +886,75 @@
         );
 
 
-        buscador.addEventListener("keydown", function (evento) {
+        buscador.addEventListener(
+            "keydown",
+            function (evento) {
 
-            if (evento.key === "Enter") {
+                if (evento.key === "Enter") {
 
-                evento.preventDefault();
+                    evento.preventDefault();
 
-                const enlace = resultados.querySelector("a");
+                    const enlace =
+                        resultados.querySelector("a");
 
-                if (enlace) {
+                    if (enlace) {
 
-                    enlace.click();
+                        enlace.click();
+
+                    }
 
                 }
 
             }
+        );
 
-        });
+
+        document.addEventListener(
+            "keydown",
+            function (evento) {
+
+                if (
+                    (evento.ctrlKey || evento.metaKey) &&
+                    evento.key.toLowerCase() === "k"
+                ) {
+
+                    evento.preventDefault();
+
+                    if (dialogo.open) {
+
+                        dialogo.close();
+
+                    } else {
+
+                        abrir();
+
+                    }
+
+                }
+
+            }
+        );
 
 
-        document.addEventListener("keydown", function (evento) {
+        dialogo.addEventListener(
+            "click",
+            function (evento) {
 
-            if (
-                (evento.ctrlKey || evento.metaKey) &&
-                evento.key.toLowerCase() === "k"
-            ) {
-
-                evento.preventDefault();
-
-                if (dialogo.open) {
+                if (evento.target === dialogo) {
 
                     dialogo.close();
 
-                } else {
-
-                    abrir();
-
                 }
 
             }
-
-        });
-
-
-        dialogo.addEventListener("click", function (evento) {
-
-            if (evento.target === dialogo) {
-
-                dialogo.close();
-
-            }
-
-        });
+        );
 
     }
 
+
+    /* ==========================================
+       MODO CLARO Y OSCURO
+    ========================================== */
 
     function configurarTema() {
 
@@ -833,7 +972,9 @@
 
         } catch (error) {
 
-            console.warn("Preferencia de tema no disponible.");
+            console.warn(
+                "No se pudo recuperar el tema."
+            );
 
         }
 
@@ -846,6 +987,7 @@
                 "studio-dark",
                 oscuro
             );
+
 
             if (boton) {
 
@@ -866,25 +1008,32 @@
 
                         ? "Activar modo claro"
 
-                        : "Activar modo nocturno"
+                        : "Activar modo oscuro"
                 );
 
             }
 
-            document.querySelectorAll("[data-studio-theme]")
-                .forEach(opcion => {
 
-                    const activo = opcion.dataset.studioTheme ===
-                        (oscuro ? "dark" : "light");
+            document.querySelectorAll(
+                "[data-studio-theme]"
+            ).forEach(opcion => {
 
-                    opcion.classList.toggle("selected", activo);
+                const activo = opcion.dataset.studioTheme ===
 
-                    opcion.setAttribute(
-                        "aria-pressed",
-                        String(activo)
-                    );
+                    (oscuro ? "dark" : "light");
 
-                });
+                opcion.classList.toggle(
+                    "selected",
+                    activo
+                );
+
+                opcion.setAttribute(
+                    "aria-pressed",
+                    String(activo)
+                );
+
+            });
+
 
             try {
 
@@ -898,7 +1047,9 @@
 
             } catch (error) {
 
-                console.warn("No se pudo guardar el tema.");
+                console.warn(
+                    "No se pudo guardar el tema."
+                );
 
             }
 
@@ -920,22 +1071,31 @@
         });
 
 
-        document.querySelectorAll("[data-studio-theme]")
-            .forEach(opcion => {
+        document.querySelectorAll(
+            "[data-studio-theme]"
+        ).forEach(opcion => {
 
-                opcion.addEventListener("click", function () {
+            opcion.addEventListener(
+                "click",
+                function () {
 
-                    aplicarTema(opcion.dataset.studioTheme);
+                    aplicarTema(
+                        opcion.dataset.studioTheme
+                    );
 
-                });
+                }
+            );
 
-            });
-
+        });
 
         aplicarTema(tema);
 
     }
 
+
+    /* ==========================================
+       SINCRONIZAR INDICADORES
+    ========================================== */
 
     function sincronizarIndicadores() {
 
@@ -958,26 +1118,29 @@
 
         }
 
-        const observador = new MutationObserver(actualizar);
-
-        observador.observe(origen, {
-
-            childList: true,
-
-            characterData: true,
-
-            subtree: true
-
-        });
+        new MutationObserver(actualizar).observe(
+            origen,
+            {
+                childList: true,
+                characterData: true,
+                subtree: true
+            }
+        );
 
         actualizar();
 
     }
 
 
+    /* ==========================================
+       BOTON DE ACTUALIZACION
+    ========================================== */
+
     function configurarActualizacion() {
 
-        const boton = document.getElementById("btnActualizar");
+        const boton = document.getElementById(
+            "btnActualizar"
+        );
 
         if (!boton) {
             return;
@@ -992,18 +1155,58 @@
 
         }
 
-        new MutationObserver(actualizar).observe(boton, {
-
-            attributes: true,
-
-            attributeFilter: ["disabled"]
-
-        });
+        new MutationObserver(actualizar).observe(
+            boton,
+            {
+                attributes: true,
+                attributeFilter: ["disabled"]
+            }
+        );
 
         actualizar();
 
     }
 
+
+    /* ==========================================
+       SIMPLIFICAR PIE DE PAGINA
+    ========================================== */
+
+    function organizarFooter() {
+
+        const footer = contenido.querySelector(
+            ".panel-footer"
+        );
+
+        if (!footer) {
+            return;
+        }
+
+        const marca = document.createElement("strong");
+
+        marca.textContent = "INKORA";
+
+        const texto = document.createElement("span");
+
+        texto.textContent = "Panel administrativo";
+
+        const derechos = document.createElement("span");
+
+        derechos.textContent =
+            `© ${new Date().getFullYear()} INKORA`;
+
+        footer.replaceChildren(
+            marca,
+            texto,
+            derechos
+        );
+
+    }
+
+
+    /* ==========================================
+       INICIALIZAR PANEL
+    ========================================== */
 
     cuerpo.classList.add("studio-admin");
 
@@ -1024,5 +1227,7 @@
     sincronizarIndicadores();
 
     configurarActualizacion();
+
+    organizarFooter();
 
 })();

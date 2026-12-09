@@ -14,164 +14,273 @@
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet"
-          href="../../Assets/css/compras.css">
+          href="../../Assets/css/cliente-shopping.css?v=4">
 
 </head>
 
-<body>
+<body class="inkora-shop">
 
-    <div class="cliente-layout">
+    <header id="shopHeader"></header>
 
-        <aside class="cliente-sidebar"
-               id="menuCliente">
-        </aside>
+    <main class="contenedor pagina-comercial">
 
-        <main class="cliente-main">
+        <!-- RUTA DE NAVEGACIÓN -->
 
-            <header class="cliente-topbar">
+        <div class="shop-breadcrumb">
 
-                <strong>Mis compras</strong>
+            <a href="Dashboard.html">Inicio</a>
 
-                <span>Mi cuenta</span>
+            <i class="bi bi-chevron-right"></i>
 
-            </header>
+            <strong>Mis compras</strong>
 
-            <div class="cliente-content">
+        </div>
 
-                <div class="cliente-heading">
 
-                    <span>INKORA · HISTORIAL</span>
+        <!-- PORTADA -->
 
-                    <h1>Mis compras</h1>
+        <section class="shop-catalog-banner">
+
+            <div>
+
+                <span class="shop-kicker">
+
+                    TU EXPERIENCIA INKORA
+
+                </span>
+
+                <div class="pagina-titulo">
+
+                    <h1>Mis compras.</h1>
 
                     <p>
-                        Consulta las compras que has realizado.
+
+                        Cada compra es el comienzo de una nueva
+                        idea. Consulta tus pedidos, productos
+                        y comprobantes en un solo lugar.
+
                     </p>
 
                 </div>
 
-                <section class="cliente-card">
+            </div>
 
-                    <div class="compra-header">
+            <img src="../../Assets/img/carrusel/oficina.webp"
+                 alt="Artículos de papelería y oficina">
 
-                        <div>
+        </section>
 
-                            <h2>Compra #001</h2>
 
-                            <p>Fecha: 01/12/2026</p>
+        <!-- HISTORIAL -->
 
-                        </div>
+        <section class="tarjeta-cliente">
 
-                        <span class="compra-estado">
-                            Completada
-                        </span>
+            <div class="barra-cliente">
 
-                    </div>
+                <div>
 
-                    <article class="carrito-producto">
+                    <span class="shop-kicker">
 
-                        <img src="../../Assets/img/crayolas-inkora.png"
-                             alt="Crayolas">
+                        HISTORIAL PERSONAL
 
-                        <div class="carrito-info">
+                    </span>
 
-                            <h3>Crayolas</h3>
+                    <h2>Mis pedidos registrados</h2>
 
-                            <p>Cantidad: 1</p>
+                </div>
 
-                        </div>
+                <button type="button"
+                        id="btnActualizarHistorial"
+                        class="shop-button shop-button-outline">
 
-                        <strong>$12.000</strong>
+                    <i class="bi bi-arrow-clockwise"></i>
 
-                    </article>
+                    Actualizar
 
-                    <article class="carrito-producto">
-
-                        <img src="../../Assets/img/categoria-escolar.webp"
-                             alt="Cuadernos">
-
-                        <div class="carrito-info">
-
-                            <h3>Cuadernos escolares</h3>
-
-                            <p>Cantidad: 2</p>
-
-                        </div>
-
-                        <strong>$17.000</strong>
-
-                    </article>
-
-                    <div class="resumen-total">
-
-                        <span>Total de la compra</span>
-
-                        <strong>$29.000</strong>
-
-                    </div>
-
-                </section>
-
-                <section class="cliente-card">
-
-                    <div class="compra-header">
-
-                        <div>
-
-                            <h2>Compra #002</h2>
-
-                            <p>Fecha: 02/12/2026</p>
-
-                        </div>
-
-                        <span class="compra-estado">
-                            Completada
-                        </span>
-
-                    </div>
-
-                    <article class="carrito-producto">
-
-                        <img src="../../Assets/img/categoria-oficina.webp"
-                             alt="Oficina">
-
-                        <div class="carrito-info">
-
-                            <h3>Artículos de oficina</h3>
-
-                            <p>Cantidad: 1</p>
-
-                        </div>
-
-                        <strong>$15.000</strong>
-
-                    </article>
-
-                    <div class="resumen-total">
-
-                        <span>Total de la compra</span>
-
-                        <strong>$15.000</strong>
-
-                    </div>
-
-                </section>
-
-                <p class="demo-note">
-                    Historial ilustrativo.
-                </p>
-
-                <footer class="cliente-footer">
-                    © 2026 INKORA
-                </footer>
+                </button>
 
             </div>
 
-        </main>
 
-    </div>
+            <div class="barra-cliente">
 
-    <script src="../../Controlador/VistasCliente.js"></script>
+                <input type="search"
+                       id="buscarCompra"
+                       placeholder="Buscar número de venta o comprobante">
+
+                <a href="Catalogo.html?coleccion=todos"
+                   class="shop-text-link">
+
+                    <i class="bi bi-bag"></i>
+
+                    Realizar una nueva compra
+
+                </a>
+
+            </div>
+
+
+            <p id="mensajeCliente"
+               role="status"></p>
+
+
+            <div class="tabla-cliente">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>N.º compra</th>
+                            <th>Fecha</th>
+                            <th>Unidades</th>
+                            <th>Método de pago</th>
+                            <th>Comprobante</th>
+                            <th>Total</th>
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="listaCompras"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- DETALLE DE COMPRA -->
+
+        <section class="tarjeta-cliente"
+                 id="detalleCompra"
+                 hidden>
+
+            <div class="barra-cliente">
+
+                <div>
+
+                    <span class="shop-kicker">
+
+                        INFORMACIÓN DEL PEDIDO
+
+                    </span>
+
+                    <h2>Detalle de compra</h2>
+
+                </div>
+
+                <button type="button"
+                        id="btnCerrarDetalle"
+                        class="shop-button shop-button-outline">
+
+                    <i class="bi bi-x-lg"></i>
+
+                    Cerrar
+
+                </button>
+
+            </div>
+
+            <p id="detalleNumero"></p>
+
+            <p id="detalleFecha"></p>
+
+            <p id="detalleFactura"></p>
+
+
+            <div class="tabla-cliente">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                            <th>Subtotal</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="listaDetalleCompra"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="total-detalle">
+
+                <span>Total de la compra</span>
+
+                <strong id="detalleTotal"></strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTINUAR COMPRANDO -->
+
+        <section class="shop-section">
+
+            <div class="shop-editorial">
+
+                <div class="shop-editorial-content">
+
+                    <span class="shop-kicker">
+
+                        SIEMPRE HAY ALGO POR CREAR
+
+                    </span>
+
+                    <h2>
+
+                        Tu siguiente proyecto te espera.
+
+                    </h2>
+
+                    <p>
+
+                        Descubre nuevos materiales, encuentra
+                        tus próximos favoritos y sigue dando
+                        vida a tus ideas con INKORA.
+
+                    </p>
+
+                    <a href="Catalogo.html?coleccion=todos"
+                       class="shop-button shop-button-light">
+
+                        Volver a la tienda
+
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </a>
+
+                </div>
+
+                <img src="../../Assets/img/carrusel/creatividad.webp"
+                     alt="Materiales de arte y creatividad"
+                     loading="lazy">
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer id="shopFooter"></footer>
+
+    <script src="../../Controlador/VistasCliente.js?v=4"></script>
+
+    <script src="../../Controlador/Cliente.js?v=4"></script>
 
 </body>
 
