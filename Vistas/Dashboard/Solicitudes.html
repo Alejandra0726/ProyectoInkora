@@ -2,102 +2,30 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Solicitudes | INKORA</title>
+    <title>Reposición | INKORA Studio</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <link rel="stylesheet"
-          href="../../Assets/css/administrador.css">
-
+    <link rel="stylesheet" href="../../Assets/css/administrador.css">
+    <link rel="stylesheet" href="../../Assets/css/admin-control.css?v=4">
+    <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=1">
 </head>
 
 <body class="administrador">
 
     <div class="panel-layout">
 
-        <aside class="panel-sidebar" id="menuAdministrador">
-
-            <a href="Index.html" class="admin-marca">
-
-                <img src="../../Assets/img/logo-inkora.png"
-                     alt="INKORA"
-                     width="45"
-                     height="45">
-
-                <strong>INKORA</strong>
-
-            </a>
-
-            <nav class="admin-menu">
-
-                <a href="Index.html">
-                    <i class="bi bi-grid"></i>
-                    Resumen
-                </a>
-
-                <a href="Usuarios.html">
-                    <i class="bi bi-people"></i>
-                    Usuarios
-                </a>
-
-                <a href="Inventario.html">
-                    <i class="bi bi-boxes"></i>
-                    Inventario
-                </a>
-
-                <a href="Ventas.html">
-                    <i class="bi bi-bar-chart"></i>
-                    Ventas
-                </a>
-
-                <a href="Proveedores.html">
-                    <i class="bi bi-truck"></i>
-                    Proveedores
-                </a>
-
-                <a href="Vendedores.html">
-                    <i class="bi bi-person-badge"></i>
-                    Vendedores
-                </a>
-
-                <a href="Solicitudes.html" class="active">
-                    <i class="bi bi-clipboard-check"></i>
-                    Solicitudes
-                </a>
-
-                <a href="Perfil.html">
-                    <i class="bi bi-person-circle"></i>
-                    Mi perfil
-                </a>
-
-            </nav>
-
-            <div class="admin-menu-footer">
-
-                <p>Administrador</p>
-
-                <a href="../Account/Login.html">
-                    <i class="bi bi-box-arrow-right"></i>
-                    Volver al login
-                </a>
-
-            </div>
-
-        </aside>
-
+        <aside class="panel-sidebar" id="menuAdministrador"></aside>
 
         <main class="panel-main">
 
             <header class="panel-topbar">
 
-                <strong>Gestión de solicitudes</strong>
+                <strong>Centro de reposición</strong>
 
                 <span>
                     <i class="bi bi-person-circle"></i>
@@ -106,176 +34,193 @@
 
             </header>
 
-
             <div class="panel-content">
 
-                <div class="panel-heading">
+                <section class="control-hero">
 
-                    <span>GESTIÓN INKORA</span>
+                    <div class="control-hero-content">
 
-                    <h1>Solicitudes de reposición</h1>
+                        <span class="control-hero-label">
+                            <span></span>
+                            STUDIO / 04 — CENTRO DE DECISIONES
+                        </span>
 
-                    <p>
-                        Consulta y responde las solicitudes
-                        enviadas por los proveedores.
-                    </p>
+                        <h1>Anticipar.<br>Decidir. Avanzar.</h1>
 
-                </div>
+                        <p>
+                            Gestiona las solicitudes de tus proveedores
+                            y mantén la continuidad comercial de INKORA.
+                        </p>
 
+                        <div class="control-hero-actions">
 
-                <!-- INDICADORES -->
+                            <a href="#solicitudesRecibidas"
+                               class="control-white-button">
+                                Revisar solicitudes
+                                <i class="bi bi-arrow-down"></i>
+                            </a>
 
-                <div class="panel-grid solicitudes-indicadores">
-
-                    <article class="indicador">
-
-                        <i class="bi bi-clock-history"></i>
-
-                        <div>
-
-                            <p>Solicitudes pendientes</p>
-
-                            <strong id="totalPendientes">—</strong>
+                            <a href="Inventario.html"
+                               class="control-outline-button">
+                                Consultar inventario
+                                <i class="bi bi-arrow-up-right"></i>
+                            </a>
 
                         </div>
 
-                    </article>
+                    </div>
 
+                    <div class="control-hero-art" aria-hidden="true">
+
+                        <div class="control-orbit orbit-one"></div>
+                        <div class="control-orbit orbit-two"></div>
+                        <div class="control-orbit orbit-three"></div>
+
+                        <div class="control-art-center">
+                            <i class="bi bi-clipboard-check"></i>
+                            <strong>GESTIÓN</strong>
+                            <span>INKORA STUDIO</span>
+                        </div>
+
+                        <div class="control-art-icon art-sales">
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+
+                        <div class="control-art-icon art-stock">
+                            <i class="bi bi-check2-circle"></i>
+                        </div>
+
+                        <div class="control-art-icon art-users">
+                            <i class="bi bi-arrow-repeat"></i>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <div class="control-section-title">
+
+                    <div>
+                        <span class="control-kicker">01 / SEGUIMIENTO</span>
+                        <h2>Decisiones en movimiento.</h2>
+                        <p>Consulta el estado de las solicitudes recibidas.</p>
+                    </div>
+
+                </div>
+
+                <div class="panel-grid">
+
+                    <article class="indicador">
+
+                        <i class="bi bi-hourglass-split"></i>
+
+                        <div>
+                            <p>Solicitudes pendientes</p>
+                            <strong id="totalPendientes">—</strong>
+                        </div>
+
+                    </article>
 
                     <article class="indicador">
 
                         <i class="bi bi-check-circle"></i>
 
                         <div>
-
                             <p>Solicitudes aprobadas</p>
-
                             <strong id="totalAprobadas">—</strong>
-
                         </div>
 
                     </article>
-
 
                     <article class="indicador">
 
                         <i class="bi bi-x-circle"></i>
 
                         <div>
-
                             <p>Solicitudes rechazadas</p>
-
                             <strong id="totalRechazadas">—</strong>
-
                         </div>
 
                     </article>
 
                 </div>
 
+                <section class="panel-card" id="solicitudesRecibidas">
 
-                <!-- LISTADO DE SOLICITUDES -->
+                    <div class="resumen-card-header">
 
-                <section class="panel-card">
+                        <div>
+                            <span class="control-kicker">02 / REPOSICIÓN</span>
+                            <h2>Solicitudes recibidas</h2>
 
-                    <h2>Solicitudes recibidas</h2>
+                            <p>
+                                Gestiona las solicitudes de reposición
+                                enviadas por los proveedores.
+                            </p>
 
-                    <p>
-                        Gestiona las solicitudes de reposición
-                        de los proveedores de INKORA.
-                    </p>
+                        </div>
 
+                    </div>
 
-                    <div class="toolbar solicitudes-toolbar">
+                    <div class="toolbar">
 
                         <input type="search"
                                id="buscarSolicitud"
                                placeholder="Buscar producto o proveedor...">
 
+                        <select id="filtroEstado" aria-label="Estado de la solicitud">
 
-                        <select id="filtroEstado">
-
-                            <option value="todos">
-                                Todos los estados
-                            </option>
-
-                            <option value="pendiente">
-                                Pendientes
-                            </option>
-
-                            <option value="aprobado">
-                                Aprobadas
-                            </option>
-
-                            <option value="rechazado">
-                                Rechazadas
-                            </option>
+                            <option value="todos">Todos los estados</option>
+                            <option value="pendiente">Pendientes</option>
+                            <option value="aprobado">Aprobadas</option>
+                            <option value="rechazado">Rechazadas</option>
 
                         </select>
-
 
                         <button type="button"
                                 class="panel-btn"
                                 id="btnActualizar">
 
                             <i class="bi bi-arrow-clockwise"></i>
-
                             Actualizar
 
                         </button>
 
                     </div>
 
-
                     <p id="mensajeSolicitudes" role="status"></p>
-
 
                     <div class="table-container">
 
                         <table class="panel-table">
 
                             <thead>
-
                                 <tr>
-
                                     <th>ID</th>
-
                                     <th>Proveedor</th>
-
                                     <th>Producto</th>
-
                                     <th>Cantidad</th>
-
                                     <th>Fecha</th>
-
                                     <th>Observación</th>
-
                                     <th>Estado</th>
-
                                     <th>Acciones</th>
-
                                 </tr>
-
                             </thead>
 
-                            <tbody id="listaSolicitudes">
-
-                            </tbody>
+                            <tbody id="listaSolicitudes"></tbody>
 
                         </table>
 
                     </div>
 
-
                     <p id="cantidadResultados"></p>
 
                 </section>
 
-
                 <footer class="panel-footer">
-
-                    © 2026 INKORA
-
+                    <strong>INKORA / STUDIO</strong>
+                    <span>Centro de decisiones</span>
+                    <span>© 2026 INKORA</span>
                 </footer>
 
             </div>
@@ -284,8 +229,9 @@
 
     </div>
 
+    <script src="../../Controlador/VistasAdministrador.js?v=4"></script>
+    <script src="../../Controlador/AdminStudio.js?v=1"></script>
     <script src="../../Controlador/SolicitudesAdmin.js?v=2"></script>
 
 </body>
-
 </html>
