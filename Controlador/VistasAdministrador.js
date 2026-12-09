@@ -277,14 +277,14 @@
 
                 </div>
 
-                <a href="../Account/Login.html"
-                   class="control-exit">
+                 <a href="#"
+                 class="control-exit cerrar-sesion">
 
-                    <i class="bi bi-box-arrow-right"></i>
+                 <i class="bi bi-box-arrow-right"></i>
 
-                    Volver al acceso
+                 Cerrar sesión
 
-                </a>
+                 </a>
 
                 <small class="control-copyright">
 

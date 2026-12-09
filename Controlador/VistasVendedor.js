@@ -1,6 +1,6 @@
 const menuVendedor = document.getElementById("menuVendedor");
 
-if(menuVendedor){
+if (menuVendedor) {
 
     menuVendedor.innerHTML = `
 
@@ -45,10 +45,13 @@ if(menuVendedor){
                 Reportes
             </a>
 
-            <a href="../Account/Login.html">
-                <i class="bi bi-box-arrow-right"></i>
-                Volver al login
-            </a>
+            <a href="#" class="cerrar-sesion">
+
+    <i class="bi bi-box-arrow-right"></i>
+
+    Cerrar sesión
+
+</a>
 
         </nav>
 
@@ -63,7 +66,7 @@ if(menuVendedor){
 
     menuVendedor.querySelectorAll("a").forEach(enlace => {
 
-        if(enlace.href === window.location.href){
+        if (enlace.href === window.location.href) {
 
             enlace.classList.add("active");
         }
