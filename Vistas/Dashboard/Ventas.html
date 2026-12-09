@@ -68,7 +68,9 @@
                             <span>COP · Pesos colombianos</span>
                         </div>
 
-                    </article>
+                        <div class="control-art-icon art-users">
+                            <i class="bi bi-bag-check"></i>
+                        </div>
 
                     <article class="control-metric">
 
@@ -86,7 +88,8 @@
 
                         <p>Operaciones comerciales registradas.</p>
 
-                    </article>
+                        <div class="control-metric-top">
+                            <span>TOTAL EN VENTAS</span>
 
                     <article class="control-metric">
 
@@ -104,9 +107,13 @@
 
                         <p>Documentos comerciales generados.</p>
 
+                        <strong id="totalVentas">—</strong>
+
+                        <p>Operaciones comerciales registradas.</p>
+
                     </article>
 
-                </div>
+                    <article class="control-metric">
 
                 <section class="panel-card" id="historialVentas">
 
@@ -122,13 +129,15 @@
 
                         </div>
 
-                        <button type="button"
-                                class="panel-btn"
-                                id="btnActualizar">
+                        <div>
+                            <span class="control-kicker">02 / TRANSACCIONES</span>
+                            <h2>Historial de ventas</h2>
+                            <p>Consulta y filtra las ventas registradas.</p>
+                        </div>
 
+                        <button type="button" class="panel-btn" id="btnActualizar">
                             <i class="bi bi-arrow-clockwise"></i>
                             Actualizar
-
                         </button>
 
                     </div>
@@ -164,11 +173,7 @@
                             <label for="filtroMetodo">Método de pago</label>
 
                             <select id="filtroMetodo">
-
-                                <option value="todos">
-                                    Todos los métodos
-                                </option>
-
+                                <option value="todos">Todos los métodos</option>
                             </select>
 
                         </div>
@@ -177,21 +182,15 @@
 
                     <div class="form-actions">
 
-                        <button type="button"
-                                class="panel-btn"
-                                id="btnFiltrar">
-
+                        <button type="button" class="panel-btn" id="btnFiltrar">
                             <i class="bi bi-funnel"></i>
                             Filtrar ventas
-
                         </button>
 
                         <button type="button"
                                 class="panel-btn secondary"
                                 id="btnLimpiar">
-
                             Limpiar filtros
-
                         </button>
 
                     </div>
@@ -236,10 +235,8 @@
                         <button type="button"
                                 id="btnCerrarDetalle"
                                 class="panel-btn secondary">
-
                             <i class="bi bi-x-lg"></i>
                             Cerrar
-
                         </button>
 
                     </div>
@@ -312,11 +309,8 @@
                     </div>
 
                     <div class="venta-total">
-
                         <span>Total de la venta</span>
-
                         <strong id="detalleTotal">—</strong>
-
                     </div>
 
                 </section>

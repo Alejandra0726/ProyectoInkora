@@ -1,22 +1,5 @@
 /* ================================================
    INKORA | SISTEMA ADMINISTRATIVO
-================================================ */
-
-body.administrador.studio-admin {
-    --studio-bg: #edf1f5;
-    --studio-surface: #ffffff;
-    --studio-soft: #f5f7fa;
-    --studio-border: #dce3ec;
-    --studio-text: #142137;
-    --studio-muted: #64748b;
-    --studio-accent: #315d98;
-    --studio-input: #f5f7fa;
-    --studio-hover: #edf2f8;
-    --studio-radius: 16px;
-    --control-sidebar: 248px;
-
-    margin: 0;
-    padding: 0;
     min-height: 100vh;
 
     background: var(--studio-bg);
