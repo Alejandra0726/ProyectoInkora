@@ -118,6 +118,7 @@ async function cargarSolicitudes(){
 
         filtrarSolicitudes();
 
+
     }catch(error){
 
         mensajeSolicitudes.textContent = error.message;
@@ -141,6 +142,8 @@ function mostrarIndicadores(){
 
     let rechazadas = 0;
 
+    let parciales = 0;
+
 
     solicitudes.forEach(solicitud => {
 
@@ -156,24 +159,35 @@ function mostrarIndicadores(){
 
             rechazadas++;
 
+        }else if(solicitud.estado === "parcial"){
+
+            parciales++;
+
         }
 
     });
 
 
     document.getElementById("totalPendientes").textContent =
-
         pendientes;
 
 
     document.getElementById("totalAprobadas").textContent =
-
         aprobadas;
 
 
     document.getElementById("totalRechazadas").textContent =
-
         rechazadas;
+
+
+    const totalParciales =
+        document.getElementById("totalParciales");
+
+    if(totalParciales){
+
+        totalParciales.textContent = parciales;
+
+    }
 
 }
 
@@ -194,33 +208,6 @@ function formatoFecha(fecha){
            fecha.substring(5, 7) + "/" +
 
            fecha.substring(0, 4);
-
-}
-
-
-// MOSTRAR NOMBRE DEL PRODUCTO
-
-function obtenerNombreProducto(solicitud){
-
-    const producto = solicitud.producto || "Sin producto";
-
-    const cantidad = Number(solicitud.cantidad);
-
-    const textoCantidad = " (" + cantidad + ")";
-
-
-    if(producto.endsWith(textoCantidad) &&
-       !/\(\d+\),\s/.test(producto)){
-
-        return producto.slice(
-            0,
-            -textoCantidad.length
-        );
-
-    }
-
-
-    return producto;
 
 }
 
@@ -263,7 +250,7 @@ function mostrarSolicitudes(solicitudesFiltradas){
         const fila = document.createElement("tr");
 
 
-        // ID
+        // IDENTIFICADOR
 
         const id = document.createElement("td");
 
@@ -277,16 +264,139 @@ function mostrarSolicitudes(solicitudesFiltradas){
         proveedor.textContent = solicitud.proveedor;
 
 
-        // PRODUCTO
+        // PRODUCTOS
 
         const producto = document.createElement("td");
 
-        producto.textContent =
-
-            obtenerNombreProducto(solicitud);
+        const decisiones = [];
 
 
-        // CANTIDAD
+        solicitud.detalles.forEach(detalle => {
+
+            const bloque = document.createElement("div");
+
+            bloque.style.cssText = `
+                display: grid;
+                gap: 6px;
+                min-width: 210px;
+                padding: 10px 0;
+                border-bottom: 1px solid #dce4ee;
+            `;
+
+
+            const nombre = document.createElement("strong");
+
+            nombre.textContent =
+
+                detalle.nombre +
+
+                " (" + detalle.cantidad + " unidades)";
+
+
+            bloque.appendChild(nombre);
+
+
+            // PERMITIR RESPONDER PRODUCTOS PENDIENTES
+
+            if(solicitud.estado === "pendiente" &&
+               detalle.estado === "pendiente"){
+
+
+                const elegir = document.createElement("select");
+
+
+                elegir.setAttribute(
+
+                    "aria-label",
+
+                    "Decisión para " + detalle.nombre
+
+                );
+
+
+                elegir.add(
+
+                    new Option("Seleccionar decisión", "")
+
+                );
+
+
+                elegir.add(
+
+                    new Option("Aprobar", "aprobado")
+
+                );
+
+
+                elegir.add(
+
+                    new Option("Rechazar", "rechazado")
+
+                );
+
+
+                elegir.style.cssText = `
+                    width: 100%;
+                    padding: 9px;
+                    border: 1px solid #cbd5e1;
+                    border-radius: 8px;
+                    background: #ffffff;
+                    color: #16324f;
+                `;
+
+
+                decisiones.push({
+
+                    id: detalle.id_detalle_solicitud,
+
+                    elegir: elegir
+
+                });
+
+
+                bloque.appendChild(elegir);
+
+
+            }else{
+
+
+                // MOSTRAR ESTADO INDIVIDUAL DEL PRODUCTO
+
+                const etiqueta = document.createElement("span");
+
+
+                if(detalle.estado === "aprobado"){
+
+                    etiqueta.className = "estado verde";
+
+                    etiqueta.textContent = "Aprobado";
+
+                }else if(detalle.estado === "rechazado"){
+
+                    etiqueta.className = "estado rojo";
+
+                    etiqueta.textContent = "Rechazado";
+
+                }else{
+
+                    etiqueta.className = "estado amarillo";
+
+                    etiqueta.textContent = "Pendiente";
+
+                }
+
+
+                bloque.appendChild(etiqueta);
+
+            }
+
+
+            producto.appendChild(bloque);
+
+        });
+
+
+        // CANTIDAD TOTAL
 
         const cantidad = document.createElement("td");
 
@@ -309,7 +419,7 @@ function mostrarSolicitudes(solicitudesFiltradas){
             solicitud.observacion || "Sin observación";
 
 
-        // ESTADO
+        // ESTADO GENERAL
 
         const estadoCelda = document.createElement("td");
 
@@ -337,6 +447,13 @@ function mostrarSolicitudes(solicitudesFiltradas){
             estado.textContent = "Rechazada";
 
 
+        }else if(solicitud.estado === "parcial"){
+
+            estado.className = "estado amarillo";
+
+            estado.textContent = "Aprobada parcialmente";
+
+
         }else{
 
             estado.textContent = solicitud.estado;
@@ -359,106 +476,98 @@ function mostrarSolicitudes(solicitudesFiltradas){
         if(solicitud.estado === "pendiente"){
 
 
-            // BOTON APROBAR
+            // BOTON PARA GUARDAR TODAS LAS DECISIONES
 
-            const botonAprobar = document.createElement("button");
+            const guardar = document.createElement("button");
 
-            botonAprobar.type = "button";
+            guardar.type = "button";
 
-            botonAprobar.className = "panel-btn aprobar";
+            guardar.className = "panel-btn aprobar";
 
-            botonAprobar.innerHTML =
-                '<i class="bi bi-check-lg"></i>';
-
-            botonAprobar.title = "Aprobar solicitud";
-
-            botonAprobar.setAttribute(
-                "aria-label",
-                "Aprobar solicitud"
-            );
+            guardar.textContent = "Guardar decisiones";
 
 
-            // BOTON RECHAZAR
+            guardar.addEventListener("click", async () => {
 
-            const botonRechazar = document.createElement("button");
+                if(respondiendo){
 
-            botonRechazar.type = "button";
+                    return;
 
-            botonRechazar.className = "panel-btn danger";
-
-            botonRechazar.innerHTML =
-                '<i class="bi bi-x-lg"></i>';
-
-            botonRechazar.title = "Rechazar solicitud";
-
-            botonRechazar.setAttribute(
-                "aria-label",
-                "Rechazar solicitud"
-            );
+                }
 
 
-            // EVENTO APROBAR
+                const detalles = decisiones.map(decision => ({
 
-            botonAprobar.addEventListener("click", async function(){
+                    id_detalle_solicitud: Number(decision.id),
 
-                botonAprobar.disabled = true;
+                    estado: decision.elegir.value
 
-                botonRechazar.disabled = true;
-
-
-                await responderSolicitud(
-
-                    solicitud.id_solicitud,
-
-                    "aprobado"
-
-                );
+                }));
 
 
-                botonAprobar.disabled = false;
+                // VERIFICAR QUE TODOS LOS PRODUCTOS
+                // TENGAN UNA DECISION
 
-                botonRechazar.disabled = false;
+                if(detalles.length !== solicitud.detalles.length ||
+                   detalles.some(detalle => !detalle.estado)){
 
-            });
+                    alert(
+                        "Debes aprobar o rechazar cada producto."
+                    );
 
+                    return;
 
-            // EVENTO RECHAZAR
-
-            botonRechazar.addEventListener("click", async function(){
-
-                botonAprobar.disabled = true;
-
-                botonRechazar.disabled = true;
-
-
-                await responderSolicitud(
-
-                    solicitud.id_solicitud,
-
-                    "rechazado"
-
-                );
+                }
 
 
-                botonAprobar.disabled = false;
+                guardar.disabled = true;
 
-                botonRechazar.disabled = false;
+
+                decisiones.forEach(decision => {
+
+                    decision.elegir.disabled = true;
+
+                });
+
+
+                try{
+
+                    await responderSolicitud(
+
+                        solicitud.id_solicitud,
+
+                        detalles
+
+                    );
+
+                }finally{
+
+                    guardar.disabled = false;
+
+
+                    decisiones.forEach(decision => {
+
+                        decision.elegir.disabled = false;
+
+                    });
+
+                }
 
             });
 
 
-            acciones.appendChild(botonAprobar);
-
-            acciones.appendChild(botonRechazar);
+            acciones.appendChild(guardar);
 
 
         }else{
+
 
             const respondida = document.createElement("span");
 
             respondida.className = "solicitud-respondida";
 
             respondida.textContent = "Respondida";
+
 
             acciones.appendChild(respondida);
 
@@ -537,9 +646,9 @@ function filtrarSolicitudes(){
 }
 
 
-// APROBAR O RECHAZAR SOLICITUD
+// GUARDAR DECISIONES DE LOS PRODUCTOS
 
-async function responderSolicitud(idSolicitud, estado){
+async function responderSolicitud(idSolicitud, detalles){
 
     if(respondiendo){
 
@@ -548,21 +657,9 @@ async function responderSolicitud(idSolicitud, estado){
     }
 
 
-    let mensaje;
-
-
-    if(estado === "aprobado"){
-
-        mensaje = "¿Deseas aprobar esta solicitud de reposición?";
-
-    }else{
-
-        mensaje = "¿Deseas rechazar esta solicitud de reposición?";
-
-    }
-
-
-    if(!confirm(mensaje)){
+    if(!confirm(
+        "¿Deseas registrar las decisiones de todos los productos?"
+    )){
 
         return;
 
@@ -574,22 +671,13 @@ async function responderSolicitud(idSolicitud, estado){
 
     try{
 
-        const datos = {
+        const resultado = await solicitarApi("PUT", {
 
-            id_solicitud: idSolicitud,
+            id_solicitud: Number(idSolicitud),
 
-            estado: estado
+            detalles: detalles
 
-        };
-
-
-        const resultado = await solicitarApi(
-
-            "PUT",
-
-            datos
-
-        );
+        });
 
 
         alert(resultado.mensaje);
@@ -600,7 +688,10 @@ async function responderSolicitud(idSolicitud, estado){
 
     }catch(error){
 
+        mensajeSolicitudes.textContent = error.message;
+
         alert(error.message);
+
 
     }finally{
 

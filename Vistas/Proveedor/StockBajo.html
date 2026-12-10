@@ -2,8 +2,11 @@
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Control de stock | INKORA</title>
 
@@ -15,6 +18,7 @@
 
     <link rel="stylesheet"
           href="../../Assets/css/proveedor-premium.css?v=7">
+
 </head>
 
 <body class="ip-body">
@@ -58,7 +62,7 @@
                 </section>
 
 
-                <!-- INDICADORES REALES -->
+                <!-- INDICADORES -->
 
                 <section class="ip-indicators">
 
@@ -137,13 +141,13 @@
 
                         </div>
 
-                    <article class="proveedor-indicador">
+                        <p>Agotados</p>
 
                         <strong id="totalAgotados">—</strong>
 
                         <small>Sin unidades disponibles</small>
 
-                        <div>
+                    </article>
 
                 </section>
 
@@ -169,7 +173,8 @@
 
                     </div>
 
-                    <a href="Solicitudes.html" class="ip-text-link">
+                    <a href="Solicitudes.html"
+                       class="ip-text-link">
 
                         Ver solicitudes
 
@@ -191,7 +196,8 @@
                             <h2>Disponibilidad de productos</h2>
 
                             <p>
-                                Consulta y filtra el estado de tus existencias.
+                                Consulta y filtra el estado
+                                de tus existencias.
                             </p>
 
                         </div>
@@ -206,9 +212,13 @@
 
                     </div>
 
+
+                    <!-- MENSAJES -->
+
                     <p id="mensajeStock"
                        class="ip-feedback"
-                       role="status"></p>
+                       role="status">
+                    </p>
 
 
                     <!-- FILTROS -->
@@ -268,7 +278,7 @@
                     </div>
 
 
-                    <!-- TABLA -->
+                    <!-- TABLA DE PRODUCTOS -->
 
                     <div class="table-container ip-table-container">
 
@@ -290,7 +300,7 @@
 
                                     <th>Acciones</th>
 
-                            <i class="bi bi-arrow-clockwise"></i>
+                                </tr>
 
                             </thead>
 
@@ -298,9 +308,10 @@
 
                             </tbody>
 
-                        </button>
+                        </table>
 
                     </div>
+
 
                     <div class="ip-table-bottom">
 
@@ -313,11 +324,12 @@
                 </section>
 
 
-                <!-- ACCESOS -->
+                <!-- ACCESOS RAPIDOS -->
 
                 <section class="ip-catalog-shortcuts">
 
-                    <a href="Productos.html" class="ip-shortcut">
+                    <a href="Productos.html"
+                       class="ip-shortcut">
 
                         <span class="ip-shortcut-icon">
 
@@ -329,7 +341,9 @@
 
                             <strong>Mi catálogo</strong>
 
-                            <p>Administra todos tus productos.</p>
+                            <p>
+                                Administra todos tus productos.
+                            </p>
 
                         </div>
 
@@ -337,7 +351,9 @@
 
                     </a>
 
-                    <a href="NuevaSolicitud.html" class="ip-shortcut">
+
+                    <a href="NuevaSolicitud.html"
+                       class="ip-shortcut">
 
                         <span class="ip-shortcut-icon">
 
@@ -349,15 +365,20 @@
 
                             <strong>Nueva reposición</strong>
 
-                            <p>Gestiona las necesidades de inventario.</p>
+                            <p>
+                                Gestiona las necesidades de inventario.
+                            </p>
 
-                    </div>
+                        </div>
 
                         <i class="bi bi-arrow-right"></i>
 
                     </a>
 
                 </section>
+
+
+                <!-- PIE DE PAGINA -->
 
                 <footer class="ip-footer">
 
@@ -373,11 +394,12 @@
 
     </div>
 
+
+    <!-- JAVASCRIPT -->
+
     <script src="../../Controlador/VistasProveedor.js?v=7"></script>
 
-    <script src="../../Controlador/StockBajo.js"></script>
-
-    <script src="../../Controlador/StockBajo.js"></script>
+    <script src="../../Controlador/StockBajo.js?v=30"></script>
 
 </body>
 

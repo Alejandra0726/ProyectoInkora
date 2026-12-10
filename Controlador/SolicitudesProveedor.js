@@ -23,7 +23,9 @@ async function solicitarApi(metodo){
 
         headers: {
             "Content-Type": "application/json"
-        }
+        },
+
+        cache: "no-store"
 
     };
 
@@ -112,6 +114,8 @@ function mostrarIndicadores(){
 
     let rechazadas = 0;
 
+    let parciales = 0;
+
 
     solicitudes.forEach(solicitud => {
 
@@ -126,6 +130,10 @@ function mostrarIndicadores(){
         }else if(solicitud.estado === "rechazado"){
 
             rechazadas++;
+
+        }else if(solicitud.estado === "parcial"){
+
+            parciales++;
 
         }
 
@@ -143,6 +151,16 @@ function mostrarIndicadores(){
 
     document.getElementById("totalRechazadas").textContent =
         rechazadas;
+
+
+    const totalParciales =
+        document.getElementById("totalParciales");
+
+    if(totalParciales){
+
+        totalParciales.textContent = parciales;
+
+    }
 
 }
 
@@ -195,25 +213,86 @@ function mostrarSolicitudes(solicitudesFiltradas){
         const fila = document.createElement("tr");
 
 
+        // IDENTIFICADOR
+
         const id = document.createElement("td");
 
         id.textContent = solicitud.id_solicitud;
 
+
+        // FECHA DE SOLICITUD
 
         const fecha = document.createElement("td");
 
         fecha.textContent = formatoFecha(solicitud.fecha);
 
 
+        // MOSTRAR PRODUCTOS Y ESTADOS INDIVIDUALES
+
         const producto = document.createElement("td");
 
-        producto.textContent = solicitud.producto;
 
+        for(const detalle of solicitud.detalles){
+
+            const bloque = document.createElement("div");
+
+            bloque.style.cssText = `
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px;
+                padding: 6px 0;
+            `;
+
+
+            const nombre = document.createElement("span");
+
+            nombre.textContent = detalle.nombre +
+
+                " (" + detalle.cantidad + " unidades)";
+
+
+            const etiqueta = document.createElement("span");
+
+
+            if(detalle.estado === "aprobado"){
+
+                etiqueta.className = "estado verde";
+
+                etiqueta.textContent = "Aprobado";
+
+            }else if(detalle.estado === "rechazado"){
+
+                etiqueta.className = "estado rojo";
+
+                etiqueta.textContent = "Rechazado";
+
+            }else{
+
+                etiqueta.className = "estado amarillo";
+
+                etiqueta.textContent = "Pendiente";
+
+            }
+
+
+            bloque.appendChild(nombre);
+
+            bloque.appendChild(etiqueta);
+
+            producto.appendChild(bloque);
+
+        }
+
+
+        // CANTIDAD TOTAL
 
         const cantidad = document.createElement("td");
 
         cantidad.textContent = solicitud.cantidad;
 
+
+        // OBSERVACION
 
         const observacion = document.createElement("td");
 
@@ -221,10 +300,14 @@ function mostrarSolicitudes(solicitudesFiltradas){
             solicitud.observacion || "Sin observación";
 
 
+        // ESTADO GENERAL
+
         const estadoCelda = document.createElement("td");
 
         const estado = document.createElement("span");
 
+
+        // RESPUESTA DEL ADMINISTRADOR
 
         const respuesta = document.createElement("td");
 
@@ -237,6 +320,7 @@ function mostrarSolicitudes(solicitudesFiltradas){
 
             respuesta.textContent = "Sin respuesta";
 
+
         }else if(solicitud.estado === "aprobado"){
 
             estado.className = "estado verde";
@@ -247,6 +331,7 @@ function mostrarSolicitudes(solicitudesFiltradas){
                 "Aprobada el " +
                 formatoFecha(solicitud.fecha_aprobacion);
 
+
         }else if(solicitud.estado === "rechazado"){
 
             estado.className = "estado rojo";
@@ -256,6 +341,18 @@ function mostrarSolicitudes(solicitudesFiltradas){
             respuesta.textContent =
                 "Rechazada el " +
                 formatoFecha(solicitud.fecha_aprobacion);
+
+
+        }else if(solicitud.estado === "parcial"){
+
+            estado.className = "estado amarillo";
+
+            estado.textContent = "Aprobada parcialmente";
+
+            respuesta.textContent =
+                "Respondida el " +
+                formatoFecha(solicitud.fecha_aprobacion);
+
 
         }else{
 
@@ -269,12 +366,20 @@ function mostrarSolicitudes(solicitudesFiltradas){
         estadoCelda.appendChild(estado);
 
 
+        // AGREGAR COLUMNAS
+
         fila.appendChild(id);
+
         fila.appendChild(fecha);
+
         fila.appendChild(producto);
+
         fila.appendChild(cantidad);
+
         fila.appendChild(observacion);
+
         fila.appendChild(estadoCelda);
+
         fila.appendChild(respuesta);
 
 
@@ -297,18 +402,24 @@ function filtrarSolicitudes(){
 
     const filtradas = solicitudes.filter(solicitud => {
 
+        const producto = solicitud.producto || "";
+
         const coincideBusqueda =
 
-            solicitud.producto.toLowerCase().includes(busqueda);
+            producto.toLowerCase().includes(busqueda);
+
 
         const coincideEstado =
 
             estado === "todos" ||
+
             solicitud.estado === estado;
+
 
         return coincideBusqueda && coincideEstado;
 
     });
+
 
     mostrarSolicitudes(filtradas);
 
@@ -318,13 +429,21 @@ function filtrarSolicitudes(){
 // EVENTOS
 
 buscarSolicitud.addEventListener(
+
     "input",
+
     filtrarSolicitudes
+
 );
 
+
 filtroEstado.addEventListener(
+
     "change",
+
     filtrarSolicitudes
+
 );
+
 
 cargarSolicitudes();

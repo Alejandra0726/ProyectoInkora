@@ -41,10 +41,11 @@ class Compra {
 
                     FROM Carrito ca
 
-                    INNER JOIN Clientes c
-                        ON ca.id_cliente = c.id_cliente
+                    INNER JOIN usuarios c
+                        ON ca.id_cliente = c.id_usuario
 
                     WHERE c.id_usuario = :id_usuario
+                    AND c.id_rol = 4
                     AND ca.id_carrito = :id_carrito
                     AND ca.id_vendedor IS NULL
                     AND ca.estado = 'activo'

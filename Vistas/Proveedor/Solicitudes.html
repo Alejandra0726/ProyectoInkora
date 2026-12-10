@@ -2,8 +2,11 @@
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Mis solicitudes | INKORA</title>
 
@@ -15,6 +18,7 @@
 
     <link rel="stylesheet"
           href="../../Assets/css/proveedor-premium.css?v=7">
+
 </head>
 
 <body class="ip-body">
@@ -95,7 +99,7 @@
 
                         </div>
 
-                        <i class="bi bi-clipboard"></i>
+                        <p>Pendientes</p>
 
                         <strong id="totalPendientes">—</strong>
 
@@ -116,10 +120,7 @@
 
                         </div>
 
-                        <div>
-                            <p>Pendientes</p>
-                            <strong id="totalPendientes">—</strong>
-                        </div>
+                        <p>Aprobadas</p>
 
                         <strong id="totalAprobadas">—</strong>
 
@@ -145,6 +146,27 @@
                         <strong id="totalRechazadas">—</strong>
 
                         <small>Solicitudes no aprobadas</small>
+
+                    </article>
+
+
+                    <article class="ip-indicator">
+
+                        <div class="ip-indicator-top">
+
+                            <span class="ip-indicator-icon orange">
+
+                                <i class="bi bi-clipboard-check"></i>
+
+                            </span>
+
+                        </div>
+
+                        <p>Aprobadas parcialmente</p>
+
+                        <strong id="totalParciales">—</strong>
+
+                        <small>Productos aceptados y rechazados</small>
 
                     </article>
 
@@ -213,6 +235,10 @@
 
                                 <option value="rechazado">
                                     Rechazadas
+                                </option>
+
+                                <option value="parcial">
+                                    Aprobadas parcialmente
                                 </option>
 
                             </select>
@@ -292,11 +318,12 @@
                             <h3>Envía tu solicitud.</h3>
 
                             <p>
-                                Selecciona el producto e indica
-                                la cantidad necesaria.
+                                Selecciona hasta tres productos e indica
+                                la cantidad necesaria de cada uno.
                             </p>
 
                         </article>
+
 
                         <article class="ip-process-step">
 
@@ -305,11 +332,12 @@
                             <h3>Revisión administrativa.</h3>
 
                             <p>
-                                El administrador consulta
-                                la información enviada.
+                                El administrador revisa y decide
+                                cuáles productos aprueba o rechaza.
                             </p>
 
                         </article>
+
 
                         <article class="ip-process-step">
 
@@ -318,17 +346,18 @@
                             <h3>Consulta la respuesta.</h3>
 
                             <p>
-                                Revisa el estado y la respuesta
-                                desde tu historial.
+                                Revisa el estado de cada producto
+                                desde tu historial de solicitudes.
                             </p>
 
                         </article>
 
                     </div>
 
-                    <p id="mensajeSolicitudes"></p>
-
                 </section>
+
+
+                <!-- PIE DE PAGINA -->
 
                 <footer class="ip-footer">
 
@@ -344,11 +373,12 @@
 
     </div>
 
+
+    <!-- JAVASCRIPT -->
+
     <script src="../../Controlador/VistasProveedor.js?v=7"></script>
 
-    <script src="../../Controlador/SolicitudesProveedor.js"></script>
-
-    <script src="../../Controlador/SolicitudesProveedor.js"></script>
+    <script src="../../Controlador/SolicitudesProveedor.js?v=30"></script>
 
 </body>
 

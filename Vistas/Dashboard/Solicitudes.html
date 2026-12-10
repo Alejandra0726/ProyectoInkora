@@ -2,28 +2,44 @@
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Solicitudes | INKORA Studio</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../../Assets/css/administrador.css">
-    <link rel="stylesheet" href="../../Assets/css/admin-control.css?v=4">
-    <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=5">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/administrador.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/admin-control.css?v=4">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/admin-studio.css?v=5">
+
 </head>
 
 <body class="administrador">
 
     <div class="panel-layout">
 
-        <aside class="panel-sidebar" id="menuAdministrador"></aside>
+        <aside class="panel-sidebar"
+               id="menuAdministrador">
+        </aside>
 
         <main class="panel-main">
 
             <header class="panel-topbar">
+
                 <strong>Gestión de reposición</strong>
+
                 <span>Administrador</span>
+
             </header>
 
             <div class="panel-content">
@@ -32,7 +48,9 @@
 
                     <div>
 
-                        <span class="studio-eyebrow">GESTIÓN DE ABASTECIMIENTO</span>
+                        <span class="studio-eyebrow">
+                            GESTIÓN DE ABASTECIMIENTO
+                        </span>
 
                         <h1>Solicitudes de reposición</h1>
 
@@ -44,10 +62,15 @@
                     </div>
 
                     <div class="studio-heading-icon">
+
                         <i class="bi bi-clipboard-check"></i>
+
                     </div>
 
                 </div>
+
+
+                <!-- INDICADORES -->
 
                 <div class="panel-grid">
 
@@ -56,54 +79,88 @@
                         <i class="bi bi-hourglass-split"></i>
 
                         <div>
+
                             <p>Solicitudes pendientes</p>
+
                             <strong id="totalPendientes">—</strong>
+
                         </div>
 
                     </article>
+
 
                     <article class="indicador">
 
                         <i class="bi bi-check-circle"></i>
 
                         <div>
+
                             <p>Solicitudes aprobadas</p>
+
                             <strong id="totalAprobadas">—</strong>
+
                         </div>
 
                     </article>
+
 
                     <article class="indicador">
 
                         <i class="bi bi-x-circle"></i>
 
                         <div>
+
                             <p>Solicitudes rechazadas</p>
+
                             <strong id="totalRechazadas">—</strong>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="indicador">
+
+                        <i class="bi bi-clipboard-check"></i>
+
+                        <div>
+
+                            <p>Solicitudes parciales</p>
+
+                            <strong id="totalParciales">—</strong>
+
                         </div>
 
                     </article>
 
                 </div>
 
-                <section class="panel-card" id="solicitudesRecibidas">
+
+                <!-- SOLICITUDES RECIBIDAS -->
+
+                <section class="panel-card"
+                         id="solicitudesRecibidas">
 
                     <div class="resumen-card-header">
 
                         <div>
 
-                            <span class="control-kicker">SEGUIMIENTO DE SOLICITUDES</span>
+                            <span class="control-kicker">
+                                SEGUIMIENTO DE SOLICITUDES
+                            </span>
 
                             <h2>Solicitudes recibidas</h2>
 
                             <p>
-                                Revisa la información antes de aprobar
-                                o rechazar una solicitud.
+                                Revisa cada producto solicitado y
+                                selecciona si deseas aprobarlo o
+                                rechazarlo.
                             </p>
 
                         </div>
 
-                        <a href="Inventario.html" class="panel-btn secondary">
+                        <a href="Inventario.html"
+                           class="panel-btn secondary">
 
                             <i class="bi bi-boxes"></i>
 
@@ -113,18 +170,37 @@
 
                     </div>
 
+
+                    <!-- BUSQUEDA Y FILTROS -->
+
                     <div class="toolbar">
 
                         <input type="search"
                                id="buscarSolicitud"
                                placeholder="Buscar producto o proveedor">
 
-                        <select id="filtroEstado" aria-label="Estado de la solicitud">
+                        <select id="filtroEstado"
+                                aria-label="Estado de la solicitud">
 
-                            <option value="todos">Todos los estados</option>
-                            <option value="pendiente">Pendientes</option>
-                            <option value="aprobado">Aprobadas</option>
-                            <option value="rechazado">Rechazadas</option>
+                            <option value="todos">
+                                Todos los estados
+                            </option>
+
+                            <option value="pendiente">
+                                Pendientes
+                            </option>
+
+                            <option value="aprobado">
+                                Aprobadas
+                            </option>
+
+                            <option value="rechazado">
+                                Rechazadas
+                            </option>
+
+                            <option value="parcial">
+                                Aprobadas parcialmente
+                            </option>
 
                         </select>
 
@@ -133,13 +209,22 @@
                                 id="btnActualizar">
 
                             <i class="bi bi-arrow-clockwise"></i>
+
                             Actualizar
 
                         </button>
 
                     </div>
 
-                    <p id="mensajeSolicitudes" role="status"></p>
+
+                    <!-- MENSAJES -->
+
+                    <p id="mensajeSolicitudes"
+                       role="status">
+                    </p>
+
+
+                    <!-- TABLA DE SOLICITUDES -->
 
                     <div class="table-container">
 
@@ -148,19 +233,30 @@
                             <thead>
 
                                 <tr>
+
                                     <th>ID</th>
+
                                     <th>Proveedor</th>
-                                    <th>Producto</th>
+
+                                    <th>Productos y decisiones</th>
+
                                     <th>Cantidad</th>
+
                                     <th>Fecha</th>
+
                                     <th>Observación</th>
+
                                     <th>Estado</th>
+
                                     <th>Acciones</th>
+
                                 </tr>
 
                             </thead>
 
-                            <tbody id="listaSolicitudes"></tbody>
+                            <tbody id="listaSolicitudes">
+
+                            </tbody>
 
                         </table>
 
@@ -170,10 +266,17 @@
 
                 </section>
 
+
+                <!-- PIE DE PAGINA -->
+
                 <footer class="panel-footer">
+
                     <strong>INKORA</strong>
+
                     <span>Gestión de reposición</span>
+
                     <span>© 2026 INKORA</span>
+
                 </footer>
 
             </div>
@@ -182,9 +285,15 @@
 
     </div>
 
+
+    <!-- JAVASCRIPT -->
+
     <script src="../../Controlador/VistasAdministrador.js?v=7"></script>
+
     <script src="../../Controlador/AdminStudio.js?v=1"></script>
-    <script src="../../Controlador/SolicitudesAdmin.js?v=2"></script>
+
+    <script src="../../Controlador/SolicitudesAdmin.js?v=30"></script>
 
 </body>
+
 </html>

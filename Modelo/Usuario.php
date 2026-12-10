@@ -6,11 +6,9 @@ class Usuario {
 
     private $conexion;
 
-
     public function __construct(){
 
         $conexion = new Conexion();
-
         $this->conexion = $conexion->conectar();
 
     }
@@ -28,9 +26,9 @@ class Usuario {
                     u.id_rol,
                     r.nombre_rol
 
-                FROM Usuarios u
+                FROM usuarios u
 
-                INNER JOIN Roles r
+                INNER JOIN roles r
                     ON u.id_rol = r.id_rol
 
                 WHERE u.correo = :correo";
@@ -38,9 +36,7 @@ class Usuario {
         $consulta = $this->conexion->prepare($sql);
 
         $consulta->execute([
-
             ":correo" => $correo
-
         ]);
 
         return $consulta->fetch();
@@ -52,117 +48,62 @@ class Usuario {
 
     public function guardar($datos){
 
-        try{
+        $contrasena = password_hash(
+            $datos["contrasena"],
+            PASSWORD_DEFAULT
+        );
 
-            $this->conexion->beginTransaction();
+        $sql = "INSERT INTO usuarios (
 
-            $contrasena = password_hash(
+                    nombre,
+                    apellido,
+                    correo,
+                    contrasena_hash,
+                    id_rol,
+                    documento,
+                    tipo_documento,
+                    telefono,
+                    direccion,
+                    fecha_nacimiento
 
-                $datos["contrasena"],
+                ) VALUES (
 
-                PASSWORD_DEFAULT
+                    :nombre,
+                    :apellido,
+                    :correo,
+                    :contrasena,
+                    4,
+                    :documento,
+                    :tipo_documento,
+                    :telefono,
+                    :direccion,
+                    :fecha_nacimiento
 
-            );
+                )";
 
-            $sql = "INSERT INTO Usuarios (
+        $consulta = $this->conexion->prepare($sql);
 
-                        nombre,
-                        correo,
-                        contrasena_hash,
-                        id_rol
+        return $consulta->execute([
 
-                    )
+            ":nombre" => $datos["nombre"],
 
-                    VALUES (
+            ":apellido" => $datos["apellido"],
 
-                        :nombre,
-                        :correo,
-                        :contrasena,
-                        4
+            ":correo" => $datos["correo"],
 
-                    )";
+            ":contrasena" => $contrasena,
 
-            $consulta = $this->conexion->prepare($sql);
+            ":documento" => $datos["documento"],
 
-            $consulta->execute([
+            ":tipo_documento" => $datos["tipo_documento"],
 
-                ":nombre" => $datos["nombre"],
+            ":telefono" => $datos["telefono"],
 
-                ":correo" => $datos["correo"],
+            ":direccion" => $datos["direccion"],
 
-                ":contrasena" => $contrasena
+            ":fecha_nacimiento" => $datos["fecha_nacimiento"]
 
-            ]);
-
-            $idUsuario = $this->conexion->lastInsertId();
-
-            $sql = "INSERT INTO Clientes (
-
-                        id_usuario,
-                        nombre,
-                        apellido,
-                        documento,
-                        tipo_documento,
-                        telefono,
-                        correo,
-                        direccion,
-                        fecha_nacimiento
-
-                    )
-
-                    VALUES (
-
-                        :id_usuario,
-                        :nombre,
-                        :apellido,
-                        :documento,
-                        :tipo_documento,
-                        :telefono,
-                        :correo,
-                        :direccion,
-                        :fecha_nacimiento
-
-                    )";
-
-            $consulta = $this->conexion->prepare($sql);
-
-            $consulta->execute([
-
-                ":id_usuario" => $idUsuario,
-
-                ":nombre" => $datos["nombre"],
-
-                ":apellido" => $datos["apellido"],
-
-                ":documento" => $datos["documento"],
-
-                ":tipo_documento" => $datos["tipo_documento"],
-
-                ":telefono" => $datos["telefono"],
-
-                ":correo" => $datos["correo"],
-
-                ":direccion" => $datos["direccion"],
-
-                ":fecha_nacimiento" => $datos["fecha_nacimiento"]
-
-            ]);
-
-            $this->conexion->commit();
-
-            return true;
-
-        }catch(Exception $error){
-
-            if($this->conexion->inTransaction()){
-
-                $this->conexion->rollBack();
-
-            }
-
-            throw $error;
-
-        }
+        ]);
 
     }
 
@@ -171,9 +112,11 @@ class Usuario {
 
     public function obtenerRoles(){
 
-        $sql = "SELECT id_rol, nombre_rol
+        $sql = "SELECT
+                    id_rol,
+                    nombre_rol
 
-                FROM Roles";
+                FROM roles";
 
         $consulta = $this->conexion->prepare($sql);
 
@@ -191,28 +134,25 @@ class Usuario {
         $sql = "SELECT
 
                     u.id_usuario,
-                    c.id_cliente,
-                    c.nombre,
-                    c.apellido,
-                    c.tipo_documento,
-                    c.documento,
+                    u.id_usuario AS id_cliente,
+                    u.nombre,
+                    u.apellido,
+                    u.tipo_documento,
+                    u.documento,
                     u.correo,
-                    c.telefono,
-                    c.direccion,
-                    c.fecha_nacimiento,
+                    u.telefono,
+                    u.direccion,
+                    u.fecha_nacimiento,
                     r.nombre_rol
 
-                FROM Usuarios u
+                FROM usuarios u
 
-                INNER JOIN Clientes c
-                    ON u.id_usuario = c.id_usuario
-
-                INNER JOIN Roles r
+                INNER JOIN roles r
                     ON u.id_rol = r.id_rol
 
                 WHERE u.id_rol = 4
 
-                ORDER BY c.nombre, c.apellido";
+                ORDER BY u.nombre, u.apellido";
 
         $consulta = $this->conexion->prepare($sql);
 
@@ -223,38 +163,33 @@ class Usuario {
     }
 
 
-    // CONSULTAR UN CLIENTE POR ID
+    // CONSULTAR CLIENTE POR ID
 
     public function obtenerClientePorId($idUsuario){
 
         $sql = "SELECT
 
-                    c.id_cliente,
-                    u.id_usuario,
-                    c.nombre,
-                    c.apellido,
-                    c.documento,
-                    c.tipo_documento,
-                    c.telefono,
-                    u.correo,
-                    c.direccion,
-                    c.fecha_nacimiento
+                    id_usuario AS id_cliente,
+                    id_usuario,
+                    nombre,
+                    apellido,
+                    documento,
+                    tipo_documento,
+                    telefono,
+                    correo,
+                    direccion,
+                    fecha_nacimiento
 
-                FROM Usuarios u
+                FROM usuarios
 
-                INNER JOIN Clientes c
-                    ON u.id_usuario = c.id_usuario
+                WHERE id_usuario = :id_usuario
 
-                WHERE u.id_usuario = :id_usuario
-
-                AND u.id_rol = 4";
+                AND id_rol = 4";
 
         $consulta = $this->conexion->prepare($sql);
 
         $consulta->execute([
-
             ":id_usuario" => $idUsuario
-
         ]);
 
         return $consulta->fetch();
@@ -271,31 +206,25 @@ class Usuario {
             $this->conexion->beginTransaction();
 
 
-            // VERIFICAR Y BLOQUEAR LA CUENTA DURANTE LA OPERACION
+            // VERIFICAR QUE EXISTA EL CLIENTE
 
             $sql = "SELECT
 
-                        c.id_cliente,
-                        u.id_usuario,
-                        u.correo
+                        id_usuario,
+                        correo
 
-                    FROM Usuarios u
+                    FROM usuarios
 
-                    INNER JOIN Clientes c
-                        ON u.id_usuario = c.id_usuario
+                    WHERE id_usuario = :id_usuario
 
-                    WHERE u.id_usuario = :id_usuario
-
-                    AND u.id_rol = 4
+                    AND id_rol = 4
 
                     FOR UPDATE";
 
             $consulta = $this->conexion->prepare($sql);
 
             $consulta->execute([
-
                 ":id_usuario" => $datos["id_usuario"]
-
             ]);
 
             $cliente = $consulta->fetch();
@@ -311,13 +240,13 @@ class Usuario {
 
             // VERIFICAR DOCUMENTO DUPLICADO
 
-            $sql = "SELECT id_cliente
+            $sql = "SELECT id_usuario
 
-                    FROM Clientes
+                    FROM usuarios
 
                     WHERE documento = :documento
 
-                    AND id_cliente <> :id_cliente
+                    AND id_usuario <> :id_usuario
 
                     LIMIT 1";
 
@@ -327,73 +256,37 @@ class Usuario {
 
                 ":documento" => $datos["documento"],
 
-                ":id_cliente" => $cliente["id_cliente"]
+                ":id_usuario" => $datos["id_usuario"]
 
             ]);
 
             if($consulta->fetch()){
 
                 throw new DomainException(
-
-                    "El documento ya pertenece a otro cliente"
-
+                    "El documento ya pertenece a otro usuario"
                 );
 
             }
 
 
-            // ACTUALIZAR LA CUENTA DE ACCESO
+            // ACTUALIZAR INFORMACION DEL CLIENTE
 
-            $sql = "UPDATE Usuarios
+            $sql = "UPDATE usuarios
 
                     SET
 
                         nombre = :nombre,
-
-                        correo = :correo
+                        apellido = :apellido,
+                        documento = :documento,
+                        tipo_documento = :tipo_documento,
+                        telefono = :telefono,
+                        correo = :correo,
+                        direccion = :direccion,
+                        fecha_nacimiento = :fecha_nacimiento
 
                     WHERE id_usuario = :id_usuario
 
                     AND id_rol = 4";
-
-            $consulta = $this->conexion->prepare($sql);
-
-            $consulta->execute([
-
-                ":nombre" => $datos["nombre"],
-
-                ":correo" => $datos["correo"],
-
-                ":id_usuario" => $datos["id_usuario"]
-
-            ]);
-
-
-            // ACTUALIZAR INFORMACION PERSONAL
-
-            $sql = "UPDATE Clientes
-
-                    SET
-
-                        nombre = :nombre,
-
-                        apellido = :apellido,
-
-                        documento = :documento,
-
-                        tipo_documento = :tipo_documento,
-
-                        telefono = :telefono,
-
-                        correo = :correo,
-
-                        direccion = :direccion,
-
-                        fecha_nacimiento = :fecha_nacimiento
-
-                    WHERE id_cliente = :id_cliente
-
-                    AND id_usuario = :id_usuario";
 
             $consulta = $this->conexion->prepare($sql);
 
@@ -415,19 +308,16 @@ class Usuario {
 
                 ":fecha_nacimiento" => $datos["fecha_nacimiento"],
 
-                ":id_cliente" => $cliente["id_cliente"],
-
                 ":id_usuario" => $datos["id_usuario"]
 
             ]);
 
 
-            // INVALIDAR SOLICITUDES DE RECUPERACION
-            // SI CAMBIO EL CORREO
+            // INVALIDAR TOKENS SI CAMBIA EL CORREO
 
             if($cliente["correo"] !== $datos["correo"]){
 
-                $sql = "DELETE FROM PasswordResetTokens
+                $sql = "DELETE FROM passwordresettokens
 
                         WHERE id_usuario = :id_usuario";
 
@@ -445,7 +335,7 @@ class Usuario {
 
             return true;
 
-        }catch(Exception $error){
+        }catch(Throwable $error){
 
             if($this->conexion->inTransaction()){
 
@@ -469,21 +359,15 @@ class Usuario {
             $this->conexion->beginTransaction();
 
 
-            // COMPROBAR QUE LA CUENTA SEA DE UN CLIENTE
+            // VERIFICAR QUE SEA UN CLIENTE
 
-            $sql = "SELECT
+            $sql = "SELECT id_usuario
 
-                        c.id_cliente,
-                        u.id_usuario
+                    FROM usuarios
 
-                    FROM Usuarios u
+                    WHERE id_usuario = :id_usuario
 
-                    INNER JOIN Clientes c
-                        ON u.id_usuario = c.id_usuario
-
-                    WHERE u.id_usuario = :id_usuario
-
-                    AND u.id_rol = 4
+                    AND id_rol = 4
 
                     FOR UPDATE";
 
@@ -505,16 +389,15 @@ class Usuario {
 
             }
 
-            $idCliente = $cliente["id_cliente"];
 
-
-            // VERIFICAR SI TIENE VENTAS REGISTRADAS
+            // VERIFICAR VENTAS REGISTRADAS
 
             $sql = "SELECT id_venta
 
-                    FROM Ventas
+                    FROM ventas
 
                     WHERE id_cliente = :id_cliente
+                    OR id_usuario = :id_usuario
 
                     LIMIT 1
 
@@ -524,7 +407,9 @@ class Usuario {
 
             $consulta->execute([
 
-                ":id_cliente" => $idCliente
+                ":id_cliente" => $idUsuario,
+
+                ":id_usuario" => $idUsuario
 
             ]);
 
@@ -533,10 +418,8 @@ class Usuario {
                 throw new DomainException(
 
                     "No se puede eliminar este cliente porque " .
-
-                    "tiene compras registradas. Se debe conservar " .
-
-                    "su historial comercial."
+                    "tiene ventas o compras registradas. " .
+                    "Se debe conservar su historial comercial."
 
                 );
 
@@ -547,7 +430,7 @@ class Usuario {
 
             $sql = "SELECT id_movimiento
 
-                    FROM Movimientos_Dinero
+                    FROM movimientos_dinero
 
                     WHERE id_usuario = :id_usuario
 
@@ -568,7 +451,6 @@ class Usuario {
                 throw new DomainException(
 
                     "No se puede eliminar este usuario porque " .
-
                     "tiene movimientos de dinero asociados."
 
                 );
@@ -576,13 +458,13 @@ class Usuario {
             }
 
 
-            // ELIMINAR LOS DETALLES DE SUS CARRITOS
+            // ELIMINAR DETALLES DE CARRITOS
 
             $sql = "DELETE dc
 
-                    FROM Detalle_Carrito dc
+                    FROM detalle_carrito dc
 
-                    INNER JOIN Carrito c
+                    INNER JOIN carrito c
                         ON dc.id_carrito = c.id_carrito
 
                     WHERE c.id_cliente = :id_cliente";
@@ -591,14 +473,14 @@ class Usuario {
 
             $consulta->execute([
 
-                ":id_cliente" => $idCliente
+                ":id_cliente" => $idUsuario
 
             ]);
 
 
             // ELIMINAR CARRITOS DEL CLIENTE
 
-            $sql = "DELETE FROM Carrito
+            $sql = "DELETE FROM carrito
 
                     WHERE id_cliente = :id_cliente";
 
@@ -606,14 +488,14 @@ class Usuario {
 
             $consulta->execute([
 
-                ":id_cliente" => $idCliente
+                ":id_cliente" => $idUsuario
 
             ]);
 
 
             // ELIMINAR TOKENS DE RECUPERACION
 
-            $sql = "DELETE FROM PasswordResetTokens
+            $sql = "DELETE FROM passwordresettokens
 
                     WHERE id_usuario = :id_usuario";
 
@@ -626,28 +508,9 @@ class Usuario {
             ]);
 
 
-            // ELIMINAR REGISTRO PERSONAL
+            // ELIMINAR CUENTA DEL CLIENTE
 
-            $sql = "DELETE FROM Clientes
-
-                    WHERE id_cliente = :id_cliente
-
-                    AND id_usuario = :id_usuario";
-
-            $consulta = $this->conexion->prepare($sql);
-
-            $consulta->execute([
-
-                ":id_cliente" => $idCliente,
-
-                ":id_usuario" => $idUsuario
-
-            ]);
-
-
-            // ELIMINAR CUENTA DE ACCESO
-
-            $sql = "DELETE FROM Usuarios
+            $sql = "DELETE FROM usuarios
 
                     WHERE id_usuario = :id_usuario
 
@@ -675,7 +538,7 @@ class Usuario {
 
             return true;
 
-        }catch(Exception $error){
+        }catch(Throwable $error){
 
             if($this->conexion->inTransaction()){
 
@@ -723,27 +586,18 @@ class Usuario {
         }
 
         $prf = unpack(
-
             "N",
-
             substr($datos, 1, 4)
-
         )[1];
 
         $iteraciones = unpack(
-
             "N",
-
             substr($datos, 5, 4)
-
         )[1];
 
         $longitudSalt = unpack(
-
             "N",
-
             substr($datos, 9, 4)
-
         )[1];
 
         if($iteraciones < 1 ||
@@ -775,21 +629,14 @@ class Usuario {
         }
 
         $salt = substr(
-
             $datos,
-
             13,
-
             $longitudSalt
-
         );
 
         $claveOriginal = substr(
-
             $datos,
-
             13 + $longitudSalt
-
         );
 
         $claveCalculada = hash_pbkdf2(
@@ -839,7 +686,7 @@ class Usuario {
 
         );
 
-        $sql = "UPDATE Usuarios
+        $sql = "UPDATE usuarios
 
                 SET contrasena_hash = :nuevoHash
 

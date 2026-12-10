@@ -19,12 +19,17 @@ class Venta {
     public function obtenerVentas(){
 
         $sql = "SELECT
+
                     v.id_venta,
                     v.fecha,
                     v.total,
+
                     CONCAT_WS(' ', c.nombre, c.apellido) AS cliente,
+
                     u.nombre AS vendedor,
+
                     r.nombre_rol AS rol,
+
                     m.nombre_metodo AS metodo_pago,
 
                     (SELECT COUNT(*)
@@ -34,8 +39,8 @@ class Venta {
 
                 FROM Ventas v
 
-                INNER JOIN Clientes c
-                    ON v.id_cliente = c.id_cliente
+                INNER JOIN usuarios c
+                    ON v.id_cliente = c.id_usuario
 
                 INNER JOIN Usuarios u
                     ON v.id_usuario = u.id_usuario
@@ -62,18 +67,23 @@ class Venta {
     public function obtenerVenta($idVenta){
 
         $sql = "SELECT
+
                     v.id_venta,
                     v.fecha,
                     v.total,
+
                     CONCAT_WS(' ', c.nombre, c.apellido) AS cliente,
+
                     u.nombre AS vendedor,
+
                     r.nombre_rol AS rol,
+
                     m.nombre_metodo AS metodo_pago
 
                 FROM Ventas v
 
-                INNER JOIN Clientes c
-                    ON v.id_cliente = c.id_cliente
+                INNER JOIN usuarios c
+                    ON v.id_cliente = c.id_usuario
 
                 INNER JOIN Usuarios u
                     ON v.id_usuario = u.id_usuario
@@ -104,6 +114,7 @@ class Venta {
     public function obtenerDetalle($idVenta){
 
         $sql = "SELECT
+
                     d.id_detalle_venta,
                     d.id_producto,
                     p.nombre AS producto,
@@ -139,6 +150,7 @@ class Venta {
     public function obtenerFacturas($idVenta){
 
         $sql = "SELECT
+
                     id_factura,
                     numero_factura,
                     fecha_emision,

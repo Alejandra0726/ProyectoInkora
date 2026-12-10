@@ -3766,3 +3766,204 @@ body.ip-body .ip-header .ip-avatar img {
 }
 
 }
+
+/* ==========================================
+   NUEVA SOLICITUD - PRODUCTOS SELECCIONADOS
+========================================== */
+
+.ip-body #FormSolicitud .solicitud-contador {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px 0 12px;
+    color: #245b9e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ip-body #FormSolicitud .solicitud-progreso {
+    display: block;
+    width: 100%;
+    height: 8px;
+    margin-bottom: 24px;
+    border-radius: 20px;
+    background: #e8eef6;
+    overflow: hidden;
+}
+
+.ip-body #FormSolicitud #progresoSolicitud {
+    width: 0;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #79afe5, #245b9e);
+    transition: width .25s ease;
+}
+
+.ip-body #FormSolicitud table:has(#productosSeleccionados) {
+    width: 100%;
+    min-width: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    table-layout: auto;
+}
+
+.ip-body #FormSolicitud table:has(#productosSeleccionados) th {
+    padding: 14px 12px;
+    background: #f0f4f9;
+    color: #536781;
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid #e0e8f1;
+}
+
+.ip-body #FormSolicitud #productosSeleccionados td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #e7edf4;
+    color: #172e49;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.ip-body #FormSolicitud #productosSeleccionados td:first-child {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.ip-body #FormSolicitud #productosSeleccionados td:nth-child(2),
+.ip-body #FormSolicitud #productosSeleccionados td:last-child,
+.ip-body #FormSolicitud table:has(#productosSeleccionados) th:nth-child(2),
+.ip-body #FormSolicitud table:has(#productosSeleccionados) th:last-child {
+    text-align: center;
+}
+
+.ip-body #FormSolicitud #productosSeleccionados tr:hover {
+    background: #f8fafd;
+}
+
+.ip-body #FormSolicitud #productosSeleccionados td[colspan] {
+    padding: 28px 12px;
+    color: #718096;
+    font-weight: 400;
+    text-align: center;
+}
+
+.ip-body #FormSolicitud #productosSeleccionados .cantidad-solicitud {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: auto !important;
+    min-width: 64px;
+    max-width: 100%;
+    padding: 9px 14px;
+    border: 1px solid #d4e3f3 !important;
+    border-radius: 10px;
+    background: #edf4fc !important;
+    color: #245b9e !important;
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    box-shadow: none !important;
+    text-align: center;
+}
+
+.ip-body #FormSolicitud #productosSeleccionados .cantidad-solicitud:focus {
+    background: #edf4fc !important;
+    color: #245b9e !important;
+    border-color: #d4e3f3 !important;
+    box-shadow: none !important;
+}
+
+.ip-body #FormSolicitud .boton-quitar-solicitud {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #f2d4d9;
+    border-radius: 10px;
+    background: #fff4f5;
+    color: #ba3e50;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.ip-body #FormSolicitud .boton-quitar-solicitud:hover {
+    background: #fde7eb;
+    border-color: #e8b8c1;
+}
+
+.ip-body #FormSolicitud .solicitud-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 20px;
+    margin-top: 20px;
+    border: 1px solid #dce7f3;
+    border-radius: 14px;
+    background: #f1f6fc;
+    color: #183451;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.ip-body #FormSolicitud .solicitud-total strong {
+    color: #245b9e;
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.ip-body #FormSolicitud #mensajeLimite {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f0f5fb;
+    color: #245b9e;
+    font-size: 13px;
+}
+
+.ip-body #FormSolicitud #mensajeLimite:empty {
+    display: none;
+}
+
+.ip-body #FormSolicitud button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .ip-body #FormSolicitud table:has(#productosSeleccionados) th,
+    .ip-body #FormSolicitud #productosSeleccionados td {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .ip-body #FormSolicitud #productosSeleccionados .cantidad-solicitud {
+        min-width: 42px;
+        padding: 7px 9px;
+        font-size: 13px;
+    }
+
+    .ip-body #FormSolicitud .boton-quitar-solicitud {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .ip-body #FormSolicitud .solicitud-total {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ip-body #FormSolicitud #progresoSolicitud {
+        transition: none;
+    }
+}
