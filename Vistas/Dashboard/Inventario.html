@@ -3,37 +3,55 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Inventario | INKORA Studio</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../../Assets/css/administrador.css">
-    <link rel="stylesheet" href="../../Assets/css/admin-control.css?v=4">
-    <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=5">
-    <link rel="stylesheet" href="../../Assets/css/admin-refinado.css?v=2">
+    <title>Inventario | INKORA</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/administrador.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/admin-control.css?v=4">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/admin-studio.css?v=5">
+
 </head>
 
 <body class="administrador">
 
     <div class="panel-layout">
 
-        <aside class="panel-sidebar" id="menuAdministrador"></aside>
+        <aside class="panel-sidebar"
+               id="menuAdministrador">
+        </aside>
 
-                    <div class="control-hero-art" aria-hidden="true">
+        <main class="panel-main">
 
             <header class="panel-topbar">
+
                 <strong>Control de inventario</strong>
+
                 <span>Administrador</span>
+
             </header>
 
             <div class="panel-content">
+
+                <!-- ENCABEZADO -->
 
                 <div class="studio-heading">
 
                     <div>
 
-                        <span class="studio-eyebrow">GESTIÓN DE EXISTENCIAS</span>
+                        <span class="studio-eyebrow">
+                            GESTIÓN DE EXISTENCIAS
+                        </span>
 
                         <h1>Inventario</h1>
 
@@ -45,10 +63,15 @@
                     </div>
 
                     <div class="studio-heading-icon">
+
                         <i class="bi bi-boxes"></i>
+
                     </div>
 
                 </div>
+
+
+                <!-- INDICADORES -->
 
                 <div class="panel-grid">
 
@@ -57,62 +80,87 @@
                         <i class="bi bi-box-seam"></i>
 
                         <div>
+
                             <p>Productos registrados</p>
+
                             <strong id="totalProductos">—</strong>
+
                         </div>
 
                     </article>
+
 
                     <article class="indicador">
 
                         <i class="bi bi-boxes"></i>
 
                         <div>
+
                             <p>Unidades disponibles</p>
+
                             <strong id="totalUnidades">—</strong>
+
                         </div>
 
                     </article>
+
 
                     <article class="indicador">
 
                         <i class="bi bi-exclamation-triangle"></i>
 
                         <div>
+
                             <p>Productos con stock bajo</p>
+
                             <strong id="totalStockBajo">—</strong>
+
                         </div>
 
                     </article>
+
 
                     <article class="indicador">
 
                         <i class="bi bi-x-circle"></i>
 
                         <div>
+
                             <p>Productos agotados</p>
+
                             <strong id="totalAgotados">—</strong>
+
                         </div>
 
                     </article>
 
                 </div>
 
-                <section class="panel-card" id="inventarioGeneral">
+
+                <!-- LISTADO DE PRODUCTOS -->
+
+                <section class="panel-card"
+                         id="inventarioGeneral">
 
                     <div class="resumen-card-header">
 
                         <div>
 
-                            <span class="control-kicker">CATÁLOGO GENERAL</span>
+                            <span class="control-kicker">
+                                CATÁLOGO GENERAL
+                            </span>
 
                             <h2>Productos registrados</h2>
 
-                            <p>Consulta los productos de todos los proveedores.</p>
+                            <p>
+                                Consulta los productos de todos
+                                los proveedores.
+                            </p>
 
                         </div>
 
-                        <a href="Solicitudes.html" class="panel-btn secondary">
+                        <a href="Solicitudes.html"
+                           class="panel-btn secondary">
 
                             <i class="bi bi-clipboard-check"></i>
 
@@ -122,65 +170,113 @@
 
                     </div>
 
+
+                    <!-- BUSCADOR Y FILTROS -->
+
                     <div class="toolbar">
 
                         <input type="search"
                                id="buscarProducto"
                                placeholder="Buscar producto, categoría o proveedor">
 
-                        <select id="filtroEstado" aria-label="Estado del producto">
 
-                            <option value="todos">Todos los estados</option>
-                            <option value="disponible">Disponibles</option>
-                            <option value="bajo">Stock bajo</option>
-                            <option value="agotado">Agotados</option>
+                        <select id="filtroEstado"
+                                aria-label="Estado del producto">
+
+                            <option value="todos">
+                                Todos los estados
+                            </option>
+
+                            <option value="disponible">
+                                Disponibles
+                            </option>
+
+                            <option value="bajo">
+                                Stock bajo
+                            </option>
+
+                            <option value="agotado">
+                                Agotados
+                            </option>
 
                         </select>
+
 
                         <button type="button"
                                 class="panel-btn"
                                 id="btnActualizar">
 
                             <i class="bi bi-arrow-clockwise"></i>
+
                             Actualizar
 
                         </button>
 
                     </div>
 
-                    <p id="mensajeInventario" role="status"></p>
+
+                    <!-- MENSAJES -->
+
+                    <p id="mensajeInventario"
+                       role="status">
+                    </p>
+
+
+                    <!-- TABLA DE INVENTARIO -->
 
                     <div class="table-container">
 
                         <table class="panel-table">
 
                             <thead>
+
                                 <tr>
+
                                     <th>Producto</th>
+
                                     <th>Categoría</th>
+
                                     <th>Proveedor / Marca</th>
+
                                     <th>Precio de venta</th>
+
                                     <th>Stock actual</th>
+
                                     <th>Stock mínimo</th>
+
                                     <th>Estado</th>
+
                                     <th>Acciones</th>
+
                                 </tr>
+
                             </thead>
 
-                            <tbody id="listaInventario"></tbody>
+
+                            <tbody id="listaInventario">
+
+                            </tbody>
 
                         </table>
 
                     </div>
 
+
                     <p id="cantidadResultados"></p>
 
                 </section>
 
+
+                <!-- PIE DE PAGINA -->
+
                 <footer class="panel-footer">
+
                     <strong>INKORA</strong>
+
                     <span>Control de inventario</span>
+
                     <span>© 2026 INKORA</span>
+
                 </footer>
 
             </div>
@@ -189,9 +285,13 @@
 
     </div>
 
+
     <script src="../../Controlador/VistasAdministrador.js?v=7"></script>
+
     <script src="../../Controlador/AdminStudio.js?v=1"></script>
+
     <script src="../../Controlador/Inventario.js?v=2"></script>
 
 </body>
+
 </html>
