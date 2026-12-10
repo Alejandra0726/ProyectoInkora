@@ -11,7 +11,6 @@
     <link rel="stylesheet" href="../../Assets/css/administrador.css">
     <link rel="stylesheet" href="../../Assets/css/admin-control.css?v=4">
     <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=5">
-    <link rel="stylesheet" href="../../Assets/css/admin-refinado.css?v=2">
 </head>
 
 <body class="administrador">
@@ -20,7 +19,7 @@
 
         <aside class="panel-sidebar" id="menuAdministrador"></aside>
 
-                    </div>
+        <main class="panel-main">
 
             <header class="panel-topbar">
                 <strong>Gestión de vendedores</strong>
@@ -50,11 +49,9 @@
 
                 </div>
 
-                        <span>VENDEDORES REGISTRADOS</span>
+                <div class="panel-grid">
 
-                        <div class="control-metric-icon">
-                            <i class="bi bi-person-badge"></i>
-                        </div>
+                    <article class="indicador">
 
                         <i class="bi bi-person-check"></i>
 
@@ -63,9 +60,9 @@
                             <strong id="totalVendedores">—</strong>
                         </div>
 
-                    </div>
+                    </article>
 
-                </article>
+                </div>
 
                 <section class="panel-card" id="directorioVendedores">
 
@@ -118,6 +115,7 @@
                         <table class="panel-table">
 
                             <thead>
+
                                 <tr>
                                     <th>ID</th>
                                     <th>Nombre</th>
@@ -125,6 +123,7 @@
                                     <th>Rol</th>
                                     <th>Acciones</th>
                                 </tr>
+
                             </thead>
 
                             <tbody id="listaVendedores"></tbody>

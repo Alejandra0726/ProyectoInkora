@@ -30,18 +30,12 @@ async function solicitarApi(archivo){
 
     };
 
-
     const respuesta = await fetch(
-
         "../../Modelo/" + archivo,
-
         opciones
-
     );
 
-
     const resultado = await respuesta.json();
-
 
     if(respuesta.status === 401){
 
@@ -51,24 +45,19 @@ async function solicitarApi(archivo){
 
     }
 
-
     if(respuesta.status === 403){
 
         throw new Error("No tienes permisos");
 
     }
 
-
     if(!respuesta.ok || !resultado.success){
 
         throw new Error(
-
             resultado.mensaje || "Error en la solicitud"
-
         );
 
     }
-
 
     return resultado;
 
@@ -118,15 +107,11 @@ function obtenerFechaLocal(fecha){
     const anio = fecha.getFullYear();
 
     const mes = String(
-
         fecha.getMonth() + 1
-
     ).padStart(2, "0");
 
     const dia = String(
-
         fecha.getDate()
-
     ).padStart(2, "0");
 
     return anio + "-" + mes + "-" + dia;
@@ -165,69 +150,48 @@ async function cargarResumen(){
 
     mensajeResumen.textContent = "";
 
-    const errores = [];
+    mostrarFechaActual();
 
+    const errores = [];
 
     const consultas = [
 
         {
-
             nombre: "Perfil",
-
             funcion: cargarPerfil
-
         },
 
         {
-
             nombre: "Ventas",
-
             funcion: cargarVentas
-
         },
 
         {
-
             nombre: "Inventario",
-
             funcion: cargarInventario
-
         },
 
         {
-
             nombre: "Usuarios",
-
             funcion: cargarUsuarios
-
         },
 
         {
-
             nombre: "Proveedores",
-
             funcion: cargarProveedores
-
         },
 
         {
-
             nombre: "Vendedores",
-
             funcion: cargarVendedores
-
         },
 
         {
-
             nombre: "Solicitudes",
-
             funcion: cargarSolicitudes
-
         }
 
     ];
-
 
     try{
 
@@ -240,20 +204,16 @@ async function cargarResumen(){
             }catch(error){
 
                 errores.push(
-
                     consulta.nombre + ": " + error.message
-
                 );
 
             }
 
         }
 
-
         if(errores.length > 0){
 
             mensajeResumen.textContent =
-
                 errores.join(" | ");
 
         }
@@ -272,22 +232,15 @@ async function cargarResumen(){
 async function cargarPerfil(){
 
     const resultado = await solicitarApi(
-
         "gestionarPerfil.php"
-
     );
-
 
     const perfil = resultado.perfil;
 
-
     document.getElementById("nombreAdministrador").textContent =
-
         perfil.nombre;
 
-
     document.getElementById("saludoAdministrador").textContent =
-
         "Bienvenido, " + perfil.nombre;
 
 }
@@ -300,14 +253,10 @@ async function cargarUsuarios(){
     document.getElementById("totalClientes").textContent = "—";
 
     const resultado = await solicitarApi(
-
         "gestionarUsuarios.php"
-
     );
 
-
     document.getElementById("totalClientes").textContent =
-
         resultado.clientes.length;
 
 }
@@ -320,14 +269,10 @@ async function cargarProveedores(){
     document.getElementById("totalProveedores").textContent = "—";
 
     const resultado = await solicitarApi(
-
         "gestionarProveedores.php"
-
     );
 
-
     document.getElementById("totalProveedores").textContent =
-
         resultado.proveedores.length;
 
 }
@@ -340,14 +285,10 @@ async function cargarVendedores(){
     document.getElementById("totalVendedores").textContent = "—";
 
     const resultado = await solicitarApi(
-
         "gestionarVendedores.php"
-
     );
 
-
     document.getElementById("totalVendedores").textContent =
-
         resultado.vendedores.length;
 
 }
@@ -365,37 +306,26 @@ async function cargarVentas(){
 
     graficaVentas.textContent = "Consultando ventas...";
 
-
     try{
 
         const resultado = await solicitarApi(
-
             "gestionarVentas.php?filtro=todos"
-
         );
-
 
         const ventas = resultado.ventas;
 
-
         const mesActual = obtenerFechaLocal(
-
             new Date()
-
         ).substring(0, 7);
-
 
         const ventasDelMes = ventas.filter(venta => {
 
             return venta.fecha &&
-
                    venta.fecha.substring(0, 7) === mesActual;
 
         });
 
-
         let ingresos = 0;
-
 
         ventasDelMes.forEach(venta => {
 
@@ -403,23 +333,17 @@ async function cargarVentas(){
 
         });
 
-
         document.getElementById("ingresosMes").textContent =
-
             formatearPrecio(ingresos);
 
-
         document.getElementById("ventasMes").textContent =
-
             ventasDelMes.length;
-
 
         mostrarGrafica(ventas);
 
     }catch(error){
 
         graficaVentas.textContent =
-
             "No se pudieron consultar las ventas.";
 
         throw error;
@@ -440,7 +364,7 @@ function mostrarGrafica(ventas){
     let totalSemana = 0;
 
 
-    // OBTENER LOS ULTIMOS SIETE DIAS
+    // CONSULTAR LOS ULTIMOS SIETE DIAS
 
     for(let i = 6; i >= 0; i--){
 
@@ -448,12 +372,9 @@ function mostrarGrafica(ventas){
 
         fecha.setDate(fecha.getDate() - i);
 
-
         const fechaTexto = obtenerFechaLocal(fecha);
 
-
         let totalDia = 0;
-
 
         ventas.forEach(venta => {
 
@@ -465,7 +386,6 @@ function mostrarGrafica(ventas){
             }
 
         });
-
 
         dias.push({
 
@@ -483,11 +403,12 @@ function mostrarGrafica(ventas){
 
         });
 
-
         totalSemana += totalDia;
 
     }
 
+
+    // OBTENER EL VALOR MAXIMO
 
     const maximo = Math.max(
 
@@ -498,7 +419,7 @@ function mostrarGrafica(ventas){
     );
 
 
-    // CREAR BARRAS
+    // CREAR LAS BARRAS
 
     dias.forEach(dia => {
 
@@ -523,16 +444,11 @@ function mostrarGrafica(ventas){
 
         barra.className = "grafica-barra";
 
-
         barra.style.height =
-
             (dia.total / maximo * 100) + "%";
 
-
         barra.title =
-
             formatearFecha(dia.fecha) + ": " +
-
             formatearPrecio(dia.total);
 
 
@@ -564,7 +480,6 @@ function mostrarGrafica(ventas){
 
 
     document.getElementById("totalSemana").textContent =
-
         formatearPrecio(totalSemana);
 
 }
@@ -574,43 +489,46 @@ function mostrarGrafica(ventas){
 
 async function cargarInventario(){
 
+    document.getElementById("totalProductos").textContent = "—";
+
     document.getElementById("totalStockBajo").textContent = "—";
 
     document.getElementById("totalAgotados").textContent = "—";
 
     mostrarMensajeTabla(
-
         alertasInventario,
-
         5,
-
         "Consultando inventario..."
-
     );
-
 
     try{
 
         const resultado = await solicitarApi(
-
             "gestionarProductos.php?filtro=administrador"
-
         );
-
 
         const productos = resultado.productos;
 
+
+        // TOTAL DE PRODUCTOS
+
+        document.getElementById("totalProductos").textContent =
+            productos.length;
+
+
+        // PRODUCTOS CON STOCK BAJO
 
         const stockBajo = productos.filter(producto => {
 
             return Number(producto.stock) > 0 &&
 
                    Number(producto.stock) <=
-
                    Number(producto.stock_minimo);
 
         });
 
+
+        // PRODUCTOS AGOTADOS
 
         const agotados = productos.filter(producto => {
 
@@ -620,12 +538,9 @@ async function cargarInventario(){
 
 
         document.getElementById("totalStockBajo").textContent =
-
             stockBajo.length;
 
-
         document.getElementById("totalAgotados").textContent =
-
             agotados.length;
 
 
@@ -637,19 +552,14 @@ async function cargarInventario(){
 
         ];
 
-
         mostrarAlertas(alertas);
 
     }catch(error){
 
         mostrarMensajeTabla(
-
             alertasInventario,
-
             5,
-
             "No se pudo consultar el inventario."
-
         );
 
         throw error;
@@ -665,23 +575,20 @@ function mostrarAlertas(productos){
 
     alertasInventario.replaceChildren();
 
-
     if(productos.length === 0){
 
         mostrarMensajeTabla(
-
             alertasInventario,
-
             5,
-
             "No hay productos con alertas de inventario."
-
         );
 
         return;
 
     }
 
+
+    // MOSTRAR MAXIMO CINCO PRODUCTOS
 
     productos.slice(0, 5).forEach(producto => {
 
@@ -696,7 +603,6 @@ function mostrarAlertas(productos){
         const proveedor = document.createElement("td");
 
         proveedor.textContent =
-
             producto.nombre_proveedor || "Sin asignar";
 
 
@@ -758,24 +664,16 @@ async function cargarSolicitudes(){
     document.getElementById("totalSolicitudes").textContent = "—";
 
     mostrarMensajeTabla(
-
         solicitudesRecientes,
-
         5,
-
         "Consultando solicitudes..."
-
     );
-
 
     try{
 
         const resultado = await solicitarApi(
-
             "gestionarSolicitudes.php"
-
         );
-
 
         if(resultado.rol !== "Administrador"){
 
@@ -783,9 +681,10 @@ async function cargarSolicitudes(){
 
         }
 
-
         const solicitudes = resultado.solicitudes;
 
+
+        // CONTAR SOLICITUDES PENDIENTES
 
         const pendientes = solicitudes.filter(solicitud => {
 
@@ -795,7 +694,6 @@ async function cargarSolicitudes(){
 
 
         document.getElementById("totalSolicitudes").textContent =
-
             pendientes.length;
 
 
@@ -804,13 +702,9 @@ async function cargarSolicitudes(){
     }catch(error){
 
         mostrarMensajeTabla(
-
             solicitudesRecientes,
-
             5,
-
             "No se pudieron consultar las solicitudes."
-
         );
 
         throw error;
@@ -824,10 +718,10 @@ async function cargarSolicitudes(){
 
 function obtenerNombreProducto(solicitud){
 
-    const producto = solicitud.producto || "Sin producto";
+    const producto =
+        solicitud.producto || "Sin producto";
 
     const textoCantidad =
-
         " (" + Number(solicitud.cantidad) + ")";
 
 
@@ -835,15 +729,11 @@ function obtenerNombreProducto(solicitud){
        !/\(\d+\),\s/.test(producto)){
 
         return producto.slice(
-
             0,
-
             -textoCantidad.length
-
         );
 
     }
-
 
     return producto;
 
@@ -860,13 +750,9 @@ function mostrarSolicitudes(solicitudes){
     if(solicitudes.length === 0){
 
         mostrarMensajeTabla(
-
             solicitudesRecientes,
-
             5,
-
             "No hay solicitudes registradas."
-
         );
 
         return;
@@ -874,10 +760,11 @@ function mostrarSolicitudes(solicitudes){
     }
 
 
+    // ORDENAR LAS CINCO SOLICITUDES MAS RECIENTES
+
     const recientes = [...solicitudes].sort((a, b) => {
 
         return Number(b.id_solicitud) -
-
                Number(a.id_solicitud);
 
     }).slice(0, 5);
@@ -891,7 +778,6 @@ function mostrarSolicitudes(solicitudes){
         const producto = document.createElement("td");
 
         producto.textContent =
-
             obtenerNombreProducto(solicitud);
 
 
@@ -908,7 +794,6 @@ function mostrarSolicitudes(solicitudes){
         const fecha = document.createElement("td");
 
         fecha.textContent =
-
             formatearFecha(solicitud.fecha);
 
 
@@ -994,7 +879,5 @@ btnActualizar.addEventListener(
 
 );
 
-
-mostrarFechaActual();
 
 cargarResumen();
