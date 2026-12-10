@@ -29,8 +29,9 @@ class Producto {
                 INNER JOIN Categorias c
                     ON p.id_categoria = c.id_categoria
 
-                LEFT JOIN Proveedores pr
-                    ON p.id_proveedor = pr.id_proveedor";
+                LEFT JOIN usuarios pr
+                    ON p.id_proveedor = pr.id_usuario
+                    AND pr.id_rol = 2";
 
         $parametros = [];
 
@@ -57,9 +58,14 @@ class Producto {
 
     public function obtenerProveedor($idUsuario){
 
-        $sql = "SELECT id_proveedor, nombre
-                FROM Proveedores
-                WHERE id_usuario = :id_usuario";
+        $sql = "SELECT
+                    id_usuario AS id_proveedor,
+                    nombre
+
+                FROM usuarios
+
+                WHERE id_usuario = :id_usuario
+                AND id_rol = 2";
 
         $consulta = $this->conexion->prepare($sql);
 
@@ -202,7 +208,9 @@ class Producto {
     public function verificarProducto($idProducto, $idProveedor){
 
         $sql = "SELECT id_producto
+
                 FROM Productos
+
                 WHERE id_producto = :id_producto
                 AND id_proveedor = :id_proveedor";
 
@@ -229,9 +237,12 @@ class Producto {
         try{
 
             $sql = "SELECT id_producto
+
                     FROM Productos
+
                     WHERE id_producto = :id_producto
                     AND id_proveedor = :id_proveedor
+
                     FOR UPDATE";
 
             $consulta = $this->conexion->prepare($sql);
@@ -281,7 +292,9 @@ class Producto {
 
 
             $sql = "SELECT id_producto
+
                     FROM Producto_Proveedor
+
                     WHERE id_producto = :id_producto
                     AND id_proveedor = :id_proveedor";
 
@@ -357,7 +370,9 @@ class Producto {
         try{
 
             $sql = "SELECT id_producto
+
                     FROM Productos
+
                     WHERE id_producto = :id_producto";
 
             $parametros = [
@@ -392,8 +407,11 @@ class Producto {
             // VERIFICAR SI TIENE SOLICITUDES RELACIONADAS
 
             $sql = "SELECT id_detalle_solicitud
+
                     FROM Detalle_Solicitud
+
                     WHERE id_producto = :id_producto
+
                     LIMIT 1";
 
             $consulta = $this->conexion->prepare($sql);
@@ -418,8 +436,11 @@ class Producto {
             // VERIFICAR SI TIENE VENTAS RELACIONADAS
 
             $sql = "SELECT id_detalle_venta
+
                     FROM Detalle_Venta
+
                     WHERE id_producto = :id_producto
+
                     LIMIT 1";
 
             $consulta = $this->conexion->prepare($sql);
@@ -444,6 +465,7 @@ class Producto {
             // ELIMINAR RELACION CON EL PROVEEDOR
 
             $sql = "DELETE FROM Producto_Proveedor
+
                     WHERE id_producto = :id_producto";
 
             if($idProveedor !== null){
@@ -460,6 +482,7 @@ class Producto {
             // ELIMINAR PRODUCTO
 
             $sql = "DELETE FROM Productos
+
                     WHERE id_producto = :id_producto";
 
             if($idProveedor !== null){
@@ -492,7 +515,9 @@ class Producto {
     public function obtenerCategorias(){
 
         $sql = "SELECT id_categoria, nombre_categoria
+
                 FROM Categorias
+
                 ORDER BY nombre_categoria";
 
         $consulta = $this->conexion->prepare($sql);
@@ -509,7 +534,9 @@ class Producto {
     public function verificarCategoria($idCategoria){
 
         $sql = "SELECT id_categoria
+
                 FROM Categorias
+
                 WHERE id_categoria = :id_categoria";
 
         $consulta = $this->conexion->prepare($sql);
@@ -552,8 +579,11 @@ class Producto {
 
         }
 
+
         $sql = "SELECT id_producto
+
                 FROM Productos
+
                 WHERE id_producto = :id_producto";
 
         $consulta = $this->conexion->prepare($sql);
@@ -578,9 +608,12 @@ class Producto {
         try{
 
             $sql = "SELECT id_producto
+
                     FROM Productos
+
                     WHERE id_producto = :id_producto
                     AND id_proveedor = :id_proveedor
+
                     FOR UPDATE";
 
             $consulta = $this->conexion->prepare($sql);
@@ -604,6 +637,7 @@ class Producto {
             // ACTUALIZAR PRECIO DE VENTA
 
             $sql = "UPDATE Productos
+
                     SET precio_venta = :precio_venta
 
                     WHERE id_producto = :id_producto
@@ -623,6 +657,7 @@ class Producto {
             // VERIFICAR RELACION CON PROVEEDOR
 
             $sql = "SELECT id_producto
+
                     FROM Producto_Proveedor
 
                     WHERE id_producto = :id_producto

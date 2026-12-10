@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Nueva solicitud | INKORA</title>
 
@@ -14,7 +15,7 @@
           href="../../Assets/css/proveedor.css">
 
     <link rel="stylesheet"
-          href="../../Assets/css/proveedor-premium.css?v=7">
+          href="../../Assets/css/proveedor-premium.css?v=20">
 </head>
 
 <body class="ip-body">
@@ -66,25 +67,29 @@
 
                         <div class="ip-editor-main">
 
-                            <!-- PRODUCTO -->
+
+                            <!-- SELECCIONAR PRODUCTO -->
 
                             <section class="ip-card">
 
                                 <div class="ip-form-section-heading">
 
-                                    <span class="ip-step-number">01</span>
+                                    <span class="ip-step-number">
+                                        01
+                                    </span>
 
                                     <div>
 
                                         <h2>Selecciona el producto</h2>
 
                                         <p>
-                                            Identifica el producto que necesita reposición.
+                                            Identifica los productos que necesitan reposición.
                                         </p>
 
                                     </div>
 
                                 </div>
+
 
                                 <div class="form-grid">
 
@@ -94,7 +99,7 @@
                                             Producto
                                         </label>
 
-                                        <select id="id_producto" required>
+                                        <select id="id_producto">
 
                                             <option value="">
                                                 Selecciona un producto
@@ -103,10 +108,11 @@
                                         </select>
 
                                         <small>
-                                            Selecciona un producto de tu catálogo.
+                                            Solo aparecen productos que necesitan reposición.
                                         </small>
 
                                     </div>
+
 
                                     <div class="form-group full">
 
@@ -125,25 +131,29 @@
                             </section>
 
 
-                            <!-- INVENTARIO ACTUAL -->
+                            <!-- ESTADO DEL INVENTARIO -->
 
                             <section class="ip-card">
 
                                 <div class="ip-form-section-heading">
 
-                                    <span class="ip-step-number">02</span>
+                                    <span class="ip-step-number">
+                                        02
+                                    </span>
 
                                     <div>
 
                                         <h2>Estado de inventario</h2>
 
                                         <p>
-                                            Consulta las existencias del producto seleccionado.
+                                            Consulta las existencias
+                                            del producto seleccionado.
                                         </p>
 
                                     </div>
 
                                 </div>
+
 
                                 <div class="form-grid">
 
@@ -157,9 +167,12 @@
                                                id="stockActual"
                                                readonly>
 
-                                        <small>Unidades disponibles.</small>
+                                        <small>
+                                            Unidades disponibles.
+                                        </small>
 
                                     </div>
+
 
                                     <div class="form-group ip-stock-field">
 
@@ -182,25 +195,29 @@
                             </section>
 
 
-                            <!-- INFORMACION SOLICITUD -->
+                            <!-- CANTIDAD SOLICITADA -->
 
                             <section class="ip-card">
 
                                 <div class="ip-form-section-heading">
 
-                                    <span class="ip-step-number">03</span>
+                                    <span class="ip-step-number">
+                                        03
+                                    </span>
 
                                     <div>
 
                                         <h2>Detalles de reposición</h2>
 
                                         <p>
-                                            Indica la cantidad y el motivo de tu solicitud.
+                                            Indica la cantidad que necesitas
+                                            del producto seleccionado.
                                         </p>
 
                                     </div>
 
                                 </div>
+
 
                                 <div class="form-grid">
 
@@ -215,19 +232,158 @@
                                                min="1"
                                                max="2147483647"
                                                step="1"
-                                               placeholder="Número de unidades"
-                                               required>
+                                               placeholder="Número de unidades">
 
                                         <small>
-                                            Ingresa la cantidad de unidades requeridas.
+                                            Ingresa una cantidad entera mayor que cero.
                                         </small>
 
                                     </div>
 
+
+                                    <div class="form-group full">
+
+                                        <button type="button"
+                                                class="panel-btn ip-primary"
+                                                id="btnAgregarProducto"
+                                                disabled>
+
+                                            <i class="bi bi-plus-circle"></i>
+
+                                            Agregar producto
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+
+                            <!-- PRODUCTOS SELECCIONADOS -->
+
+                            <section class="ip-card">
+
+                                <div class="ip-form-section-heading">
+
+                                    <span class="ip-step-number">
+                                        04
+                                    </span>
+
+                                    <div>
+
+                                        <h2>Productos seleccionados</h2>
+
+                                        <p>
+                                            Puedes agregar hasta tres productos diferentes.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- CONTADOR -->
+
+                                <div class="solicitud-contador">
+
+                                    <strong id="cantidadSeleccionados">
+                                        0 de 3 productos
+                                    </strong>
+
+                                </div>
+
+
+                                <!-- BARRA DE PROGRESO -->
+
+                                <div class="solicitud-progreso">
+
+                                    <div id="progresoSolicitud"></div>
+
+                                </div>
+
+
+                                <!-- TABLA -->
+
+                                <div class="table-container">
+
+                                    <table class="panel-table ip-table">
+
+                                        <thead>
+
+                                            <tr>
+
+                                                <th>Producto</th>
+
+                                                <th>Cantidad</th>
+
+                                                <th>Acción</th>
+
+                                            </tr>
+
+                                        </thead>
+
+
+                                        <tbody id="productosSeleccionados">
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+
+                                <!-- TOTAL DE UNIDADES -->
+
+                                <div class="solicitud-total">
+
+                                    <span>Total de unidades</span>
+
+                                    <strong id="totalUnidadesSolicitud">
+                                        0
+                                    </strong>
+
+                                </div>
+
+
+                                <p id="mensajeLimite"
+                                   class="ip-feedback"
+                                   role="status">
+                                </p>
+
+                            </section>
+
+
+                            <!-- OBSERVACION -->
+
+                            <section class="ip-card">
+
+                                <div class="ip-form-section-heading">
+
+                                    <span class="ip-step-number">
+                                        05
+                                    </span>
+
+                                    <div>
+
+                                        <h2>Observación</h2>
+
+                                        <p>
+                                            Describe el motivo general de la solicitud.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-grid">
+
                                     <div class="form-group full">
 
                                         <label for="observacion">
-                                            Observación
+                                            Motivo de la reposición
                                         </label>
 
                                         <textarea id="observacion"
@@ -273,6 +429,8 @@
                             </section>
 
 
+                            <!-- PROCESO DE SOLICITUD -->
+
                             <section class="ip-card">
 
                                 <div class="ip-card-header">
@@ -281,11 +439,14 @@
 
                                         <h2>Proceso de solicitud</h2>
 
-                                        <p>Conoce los siguientes pasos.</p>
+                                        <p>
+                                            Conoce los siguientes pasos.
+                                        </p>
 
                                     </div>
 
                                 </div>
+
 
                                 <div class="ip-timeline">
 
@@ -302,12 +463,14 @@
                                             <h3>Envío de información</h3>
 
                                             <p>
-                                                Registra los datos de la reposición.
+                                                Agrega hasta tres productos
+                                                y envía tu solicitud.
                                             </p>
 
                                         </div>
 
                                     </div>
+
 
                                     <div class="ip-timeline-item">
 
@@ -322,12 +485,14 @@
                                             <h3>Revisión</h3>
 
                                             <p>
-                                                El administrador revisa tu solicitud.
+                                                El administrador revisará
+                                                cada producto individualmente.
                                             </p>
 
                                         </div>
 
                                     </div>
+
 
                                     <div class="ip-timeline-item">
 
@@ -342,7 +507,95 @@
                                             <h3>Respuesta</h3>
 
                                             <p>
-                                                Consulta el resultado en Mis solicitudes.
+                                                Consulta cuáles productos
+                                                fueron aprobados o rechazados.
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+
+                            <!-- REGLAS DE LA SOLICITUD -->
+
+                            <section class="ip-card">
+
+                                <div class="ip-card-header">
+
+                                    <div>
+
+                                        <h2>Ten en cuenta</h2>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="ip-timeline">
+
+                                    <div class="ip-timeline-item">
+
+                                        <span>
+
+                                            <i class="bi bi-box-seam"></i>
+
+                                        </span>
+
+                                        <div>
+
+                                            <h3>Máximo tres productos</h3>
+
+                                            <p>
+                                                Cada solicitud puede contener
+                                                entre uno y tres productos diferentes.
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="ip-timeline-item">
+
+                                        <span>
+
+                                            <i class="bi bi-lock"></i>
+
+                                        </span>
+
+                                        <div>
+
+                                            <h3>Cantidades fijas</h3>
+
+                                            <p>
+                                                Para cambiar una cantidad,
+                                                retira el producto y agrégalo nuevamente.
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="ip-timeline-item">
+
+                                        <span>
+
+                                            <i class="bi bi-check-circle"></i>
+
+                                        </span>
+
+                                        <div>
+
+                                            <h3>Aprobación individual</h3>
+
+                                            <p>
+                                                Solo los productos aprobados
+                                                aumentarán sus existencias.
                                             </p>
 
                                         </div>
@@ -362,7 +615,8 @@
 
                     <p id="mensajeSolicitud"
                        class="ip-feedback"
-                       role="status"></p>
+                       role="status">
+                    </p>
 
 
                     <!-- BOTONES -->
@@ -374,10 +628,12 @@
                             <strong>Enviar al administrador</strong>
 
                             <p>
-                                Verifica la información antes de continuar.
+                                Verifica los productos y las cantidades
+                                antes de continuar.
                             </p>
 
                         </div>
+
 
                         <div class="ip-form-buttons">
 
@@ -387,6 +643,7 @@
                                 Cancelar
 
                             </a>
+
 
                             <button type="submit"
                                     class="panel-btn ip-primary"
@@ -405,6 +662,9 @@
 
                 </form>
 
+
+                <!-- PIE DE PAGINA -->
+
                 <footer class="ip-footer">
 
                     <strong>INKORA</strong>
@@ -419,11 +679,10 @@
 
     </div>
 
-    <script src="../../Controlador/VistasProveedor.js?v=7"></script>
 
-    <script src="../../Controlador/NuevaSolicitud.js"></script>
+    <script src="../../Controlador/VistasProveedor.js?v=20"></script>
 
-    <script src="../../Controlador/NuevaSolicitud.js"></script>
+    <script src="../../Controlador/NuevaSolicitud.js?v=20"></script>
 
 </body>
 

@@ -1,7 +1,6 @@
 <?php
 
 require_once __DIR__ . "/../Config/conexion.php";
-
 require_once __DIR__ . "/Usuario.php";
 
 class Cliente {
@@ -21,22 +20,19 @@ class Cliente {
     public function obtenerPerfil($idUsuario){
 
         $sql = "SELECT
-                    c.id_cliente,
-                    c.nombre,
-                    c.apellido,
-                    c.documento,
-                    c.telefono,
+                    u.id_usuario AS id_cliente,
+                    u.nombre,
+                    u.apellido,
+                    u.documento,
+                    u.telefono,
                     u.correo,
-                    c.direccion,
-                    c.fecha_nacimiento,
-                    c.tipo_documento
+                    u.direccion,
+                    u.fecha_nacimiento,
+                    u.tipo_documento
 
-                FROM Clientes c
+                FROM usuarios u
 
-                INNER JOIN Usuarios u
-                    ON c.id_usuario = u.id_usuario
-
-                WHERE c.id_usuario = :id_usuario
+                WHERE u.id_usuario = :id_usuario
                 AND u.id_rol = 4";
 
         $consulta = $this->conexion->prepare($sql);
@@ -61,19 +57,19 @@ class Cliente {
 
                     (
                         SELECT MAX(f.numero_factura)
-                        FROM Facturas f
+                        FROM facturas f
                         WHERE f.id_venta = v.id_venta
                     ) AS numero_factura,
 
                     (
                         SELECT SUM(d.cantidad)
-                        FROM Detalle_Venta d
+                        FROM detalle_venta d
                         WHERE d.id_venta = v.id_venta
                     ) AS unidades
 
-                FROM Ventas v
+                FROM ventas v
 
-                INNER JOIN Metodos_Pago m
+                INNER JOIN metodos_pago m
                     ON v.id_metodo = m.id_metodo
 
                 WHERE v.id_cliente = :id_cliente
@@ -102,13 +98,13 @@ class Cliente {
 
                     (
                         SELECT MAX(f.numero_factura)
-                        FROM Facturas f
+                        FROM facturas f
                         WHERE f.id_venta = v.id_venta
                     ) AS numero_factura
 
-                FROM Ventas v
+                FROM ventas v
 
-                INNER JOIN Metodos_Pago m
+                INNER JOIN metodos_pago m
                     ON v.id_metodo = m.id_metodo
 
                 WHERE v.id_venta = :id_venta
@@ -117,8 +113,11 @@ class Cliente {
         $consulta = $this->conexion->prepare($sql);
 
         $consulta->execute([
+
             ":id_venta" => $idVenta,
+
             ":id_cliente" => $idCliente
+
         ]);
 
         $venta = $consulta->fetch();
@@ -131,15 +130,17 @@ class Cliente {
             );
         }
 
+
         $sql = "SELECT
+
                     p.nombre,
                     d.cantidad,
                     d.precio_unitario,
                     d.subtotal
 
-                FROM Detalle_Venta d
+                FROM detalle_venta d
 
-                INNER JOIN Productos p
+                INNER JOIN productos p
                     ON d.id_producto = p.id_producto
 
                 WHERE d.id_venta = :id_venta";
@@ -151,8 +152,11 @@ class Cliente {
         ]);
 
         return [
+
             "venta" => $venta,
+
             "productos" => $consulta->fetchAll()
+
         ];
     }
 
@@ -165,16 +169,53 @@ class Cliente {
 
         try{
 
+
+            // VERIFICAR QUE EXISTA EL CLIENTE
+
+            $sql = "SELECT correo
+
+                    FROM usuarios
+
+                    WHERE id_usuario = :id_usuario
+                    AND id_rol = 4
+
+                    FOR UPDATE";
+
+            $consulta = $this->conexion->prepare($sql);
+
+            $consulta->execute([
+                ":id_usuario" => $idUsuario
+            ]);
+
+            $perfil = $consulta->fetch();
+
+            if(!$perfil){
+
+                throw new Exception(
+                    "Cliente no encontrado",
+                    404
+                );
+            }
+
+
+            // VERIFICAR CORREO DUPLICADO
+
             $sql = "SELECT id_usuario
-                    FROM Usuarios
+
+                    FROM usuarios
+
                     WHERE correo = :correo
+
                     AND id_usuario != :id_usuario";
 
             $consulta = $this->conexion->prepare($sql);
 
             $consulta->execute([
+
                 ":correo" => $datos["correo"],
+
                 ":id_usuario" => $idUsuario
+
             ]);
 
             if($consulta->fetch()){
@@ -186,29 +227,9 @@ class Cliente {
             }
 
 
-            // ACTUALIZAR USUARIO
+            // ACTUALIZAR INFORMACION EN USUARIOS
 
-            $sql = "UPDATE Usuarios SET
-
-                        nombre = :nombre,
-
-                        correo = :correo
-
-                    WHERE id_usuario = :id_usuario
-                    AND id_rol = 4";
-
-            $consulta = $this->conexion->prepare($sql);
-
-            $consulta->execute([
-                ":nombre" => $datos["nombre"],
-                ":correo" => $datos["correo"],
-                ":id_usuario" => $idUsuario
-            ]);
-
-
-            // ACTUALIZAR CLIENTE
-
-            $sql = "UPDATE Clientes SET
+            $sql = "UPDATE usuarios SET
 
                         nombre = :nombre,
 
@@ -220,28 +241,58 @@ class Cliente {
 
                         direccion = :direccion
 
-                    WHERE id_usuario = :id_usuario";
+                    WHERE id_usuario = :id_usuario
+
+                    AND id_rol = 4";
 
             $consulta = $this->conexion->prepare($sql);
 
             $consulta->execute([
+
                 ":nombre" => $datos["nombre"],
+
                 ":apellido" => $datos["apellido"],
+
                 ":correo" => $datos["correo"],
+
                 ":telefono" => $datos["telefono"],
+
                 ":direccion" => $datos["direccion"],
+
                 ":id_usuario" => $idUsuario
+
             ]);
+
+
+            // INVALIDAR TOKENS SI CAMBIA EL CORREO
+
+            if($perfil["correo"] !== $datos["correo"]){
+
+                $sql = "DELETE FROM passwordresettokens
+
+                        WHERE id_usuario = :id_usuario";
+
+                $consulta = $this->conexion->prepare($sql);
+
+                $consulta->execute([
+
+                    ":id_usuario" => $idUsuario
+
+                ]);
+            }
+
 
             $this->conexion->commit();
 
             return true;
+
 
         }catch(Throwable $error){
 
             if($this->conexion->inTransaction()){
 
                 $this->conexion->rollBack();
+
             }
 
             throw $error;
@@ -255,7 +306,7 @@ class Cliente {
 
         $sql = "SELECT contrasena_hash
 
-                FROM Usuarios
+                FROM usuarios
 
                 WHERE id_usuario = :id_usuario
                 AND id_rol = 4";
@@ -269,6 +320,9 @@ class Cliente {
         $hash = $consulta->fetchColumn();
 
         $usuario = new Usuario();
+
+
+        // VERIFICAR CONTRASEÑA ACTUAL
 
         if(!$hash || !$usuario->verificarContrasena(
 
@@ -284,27 +338,40 @@ class Cliente {
             );
         }
 
+
+        // GENERAR NUEVA CONTRASEÑA
+
         $nuevoHash = password_hash(
 
             $datos["nueva"],
 
             PASSWORD_DEFAULT
+
         );
 
-        $sql = "UPDATE Usuarios
+
+        // ACTUALIZAR CONTRASEÑA
+
+        $sql = "UPDATE usuarios
 
                 SET contrasena_hash = :contrasena
 
                 WHERE id_usuario = :id_usuario
+
                 AND id_rol = 4
+
                 AND contrasena_hash = :hashAnterior";
 
         $consulta = $this->conexion->prepare($sql);
 
         $consulta->execute([
+
             ":contrasena" => $nuevoHash,
+
             ":id_usuario" => $idUsuario,
+
             ":hashAnterior" => $hash
+
         ]);
 
         return $consulta->rowCount() > 0;

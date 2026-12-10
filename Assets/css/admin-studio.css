@@ -2959,3 +2959,291 @@ body.administrador.studio-admin.studio-dark {
     }
 
 }
+
+
+/* INKORA | INVENTARIO Y SOLICITUDES COMPACTAS */
+body.administrador #inventarioGeneral,
+body.administrador #solicitudesRecibidas {
+    --tabla-fondo: var(--studio-surface, #ffffff);
+    --tabla-suave: var(--studio-soft, #f5f7fb);
+    --tabla-texto: var(--studio-text, #14243e);
+    --tabla-gris: var(--studio-muted, #69788e);
+    --tabla-borde: var(--studio-border, #e0e6ef);
+    --tabla-hover: var(--studio-hover, #f5f8fc);
+    --tabla-campo: var(--studio-input, #ffffff);
+    background: var(--tabla-fondo);
+    color: var(--tabla-texto);
+}
+
+body.administrador #inventarioGeneral .table-container,
+body.administrador #solicitudesRecibidas .table-container {
+    overflow-x: auto;
+    background: var(--tabla-fondo);
+    border: 1px solid var(--tabla-borde);
+    border-radius: 12px;
+}
+
+body.administrador #inventarioGeneral .panel-table,
+body.administrador #solicitudesRecibidas .panel-table {
+    width: 100%;
+    min-width: 980px;
+    table-layout: auto;
+    border-collapse: collapse;
+    background: var(--tabla-fondo);
+}
+
+body.administrador #inventarioGeneral .panel-table th,
+body.administrador #solicitudesRecibidas .panel-table th {
+    padding: 12px 10px;
+    background: var(--tabla-suave);
+    color: var(--tabla-gris);
+    border-bottom: 1px solid var(--tabla-borde);
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+body.administrador #listaInventario td,
+body.administrador #listaSolicitudes td {
+    padding: 12px 10px;
+    color: var(--tabla-texto);
+    border-bottom: 1px solid var(--tabla-borde);
+    font-size: 13px;
+    line-height: 1.45;
+    vertical-align: middle;
+    background: transparent;
+}
+
+body.administrador #listaInventario tr,
+body.administrador #listaSolicitudes tr {
+    background: var(--tabla-fondo);
+}
+
+body.administrador #listaInventario tr:hover,
+body.administrador #listaSolicitudes tr:hover {
+    background: var(--tabla-hover);
+}
+
+/* INVENTARIO */
+body.administrador #listaInventario .inventario-producto {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+}
+
+body.administrador #listaInventario .inventario-imagen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--tabla-borde);
+    border-radius: 9px;
+    color: #69788e;
+    font-size: 10px;
+    text-align: center;
+}
+
+body.administrador #listaInventario .inventario-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+    border: 0;
+    object-fit: contain;
+}
+
+body.administrador #listaInventario .inventario-producto-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+body.administrador #listaInventario .inventario-producto-info strong {
+    font-size: 13px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+body.administrador #listaInventario .inventario-producto-info small {
+    display: block;
+    font-size: 11px;
+    color: var(--tabla-gris);
+}
+
+body.administrador #listaInventario .stock-input {
+    width: 76px;
+    min-height: 34px;
+    padding: 5px;
+    text-align: center;
+    border: 1px solid var(--tabla-borde);
+    border-radius: 7px;
+    background: var(--tabla-campo);
+    color: var(--tabla-texto);
+    font-size: 13px;
+}
+
+body.administrador #listaInventario .stock-input:disabled {
+    border-color: transparent;
+    background: transparent;
+    opacity: 1;
+    -webkit-text-fill-color: var(--tabla-texto);
+    color: var(--tabla-texto);
+    appearance: textfield;
+}
+
+body.administrador #listaInventario .stock-input:disabled::-webkit-inner-spin-button,
+body.administrador #listaInventario .stock-input:disabled::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+body.administrador #listaInventario .inventario-acciones {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    min-width: 79px;
+}
+
+body.administrador #listaInventario .inventario-acciones .panel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1;
+}
+
+body.administrador #listaInventario .inventario-acciones .panel-btn.danger {
+    background: #fae8eb;
+    color: #ac3c50;
+}
+
+body.administrador #listaInventario .inventario-acciones .panel-btn.danger:hover:not(:disabled) {
+    background: #ac3c50;
+    color: #fff;
+}
+
+body.administrador #listaInventario .inventario-acciones .panel-btn[hidden] {
+    display: none !important;
+}
+
+/* SOLICITUDES */
+body.administrador #listaSolicitudes td:nth-child(3) {
+    min-width: 265px;
+    max-width: 380px;
+}
+
+body.administrador #listaSolicitudes td:nth-child(6) {
+    min-width: 130px;
+    max-width: 220px;
+    overflow-wrap: anywhere;
+}
+
+/* Los bloques de producto tienen estilos en linea en el JS actual. */
+body.administrador #listaSolicitudes td:nth-child(3) > div {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px !important;
+    min-width: 0 !important;
+    padding: 9px 0 !important;
+    border-bottom: 1px solid var(--tabla-borde) !important;
+}
+
+body.administrador #listaSolicitudes td:nth-child(3) > div:first-child {
+    padding-top: 0 !important;
+}
+
+body.administrador #listaSolicitudes td:nth-child(3) > div:last-child {
+    padding-bottom: 0 !important;
+    border-bottom: 0 !important;
+}
+
+body.administrador #listaSolicitudes td:nth-child(3) > div > strong {
+    flex: 1 1 150px;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+body.administrador #listaSolicitudes td:nth-child(3) select {
+    flex: 0 1 150px;
+    width: 150px !important;
+    max-width: 100%;
+    min-height: 34px;
+    padding: 6px 8px !important;
+    background: var(--tabla-campo) !important;
+    color: var(--tabla-texto) !important;
+    border: 1px solid var(--tabla-borde) !important;
+    border-radius: 7px !important;
+    font-size: 12px;
+}
+
+body.administrador #listaInventario .estado,
+body.administrador #listaSolicitudes .estado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    max-width: 100%;
+    min-height: 26px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.35;
+    white-space: normal;
+}
+
+body.administrador #listaSolicitudes .solicitudes-acciones {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.administrador #listaSolicitudes .solicitudes-acciones .panel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 0;
+    min-height: 36px;
+    height: auto;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+body.administrador #listaSolicitudes .solicitud-respondida {
+    color: var(--tabla-gris);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Adaptacion a pantallas pequenas: solo se desplaza la tabla. */
+@media (max-width: 700px) {
+    body.administrador #inventarioGeneral .table-container,
+    body.administrador #solicitudesRecibidas .table-container {
+        max-width: 100%;
+    }
+    
+}

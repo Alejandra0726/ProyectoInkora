@@ -19,15 +19,11 @@ const graficaVentas =
 async function solicitarApi(archivo){
 
     const opciones = {
-
         method: "GET",
-
         headers: {
             "Content-Type": "application/json"
         },
-
         cache: "no-store"
-
     };
 
     const respuesta = await fetch(
@@ -42,13 +38,11 @@ async function solicitarApi(archivo){
         window.location.href = "../Account/Login.html";
 
         throw new Error("Debes iniciar sesión");
-
     }
 
     if(respuesta.status === 403){
 
         throw new Error("No tienes permisos");
-
     }
 
     if(!respuesta.ok || !resultado.success){
@@ -56,11 +50,9 @@ async function solicitarApi(archivo){
         throw new Error(
             resultado.mensaje || "Error en la solicitud"
         );
-
     }
 
     return resultado;
-
 }
 
 
@@ -69,15 +61,10 @@ async function solicitarApi(archivo){
 function formatearPrecio(valor){
 
     return Number(valor).toLocaleString("es-CO", {
-
         style: "currency",
-
         currency: "COP",
-
         minimumFractionDigits: 0,
-
         maximumFractionDigits: 2
-
     });
 
 }
@@ -90,13 +77,11 @@ function formatearFecha(fecha){
     if(!fecha){
 
         return "Sin fecha";
-
     }
 
     const partes = fecha.substring(0, 10).split("-");
 
     return partes[2] + "/" + partes[1] + "/" + partes[0];
-
 }
 
 
@@ -115,7 +100,6 @@ function obtenerFechaLocal(fecha){
     ).padStart(2, "0");
 
     return anio + "-" + mes + "-" + dia;
-
 }
 
 
@@ -128,17 +112,11 @@ function mostrarFechaActual(){
     document.getElementById("fechaActual").textContent =
 
         fecha.toLocaleDateString("es-CO", {
-
             weekday: "long",
-
             day: "numeric",
-
             month: "long",
-
             year: "numeric"
-
         });
-
 }
 
 
@@ -206,24 +184,19 @@ async function cargarResumen(){
                 errores.push(
                     consulta.nombre + ": " + error.message
                 );
-
             }
-
         }
 
         if(errores.length > 0){
 
             mensajeResumen.textContent =
                 errores.join(" | ");
-
         }
 
     }finally{
 
         btnActualizar.disabled = false;
-
     }
-
 }
 
 
@@ -242,7 +215,6 @@ async function cargarPerfil(){
 
     document.getElementById("saludoAdministrador").textContent =
         "Bienvenido, " + perfil.nombre;
-
 }
 
 
@@ -258,7 +230,6 @@ async function cargarUsuarios(){
 
     document.getElementById("totalClientes").textContent =
         resultado.clientes.length;
-
 }
 
 
@@ -274,7 +245,6 @@ async function cargarProveedores(){
 
     document.getElementById("totalProveedores").textContent =
         resultado.proveedores.length;
-
 }
 
 
@@ -290,7 +260,6 @@ async function cargarVendedores(){
 
     document.getElementById("totalVendedores").textContent =
         resultado.vendedores.length;
-
 }
 
 
@@ -347,9 +316,7 @@ async function cargarVentas(){
             "No se pudieron consultar las ventas.";
 
         throw error;
-
     }
-
 }
 
 
@@ -382,9 +349,7 @@ function mostrarGrafica(ventas){
                venta.fecha.substring(0, 10) === fechaTexto){
 
                 totalDia += Number(venta.total);
-
             }
-
         });
 
         dias.push({
@@ -392,11 +357,8 @@ function mostrarGrafica(ventas){
             fecha: fechaTexto,
 
             nombre: fecha.toLocaleDateString("es-CO", {
-
                 weekday: "short",
-
                 day: "numeric"
-
             }),
 
             total: totalDia
@@ -404,18 +366,14 @@ function mostrarGrafica(ventas){
         });
 
         totalSemana += totalDia;
-
     }
 
 
     // OBTENER EL VALOR MAXIMO
 
     const maximo = Math.max(
-
         ...dias.map(dia => dia.total),
-
         1
-
     );
 
 
@@ -455,7 +413,6 @@ function mostrarGrafica(ventas){
         if(dia.total === 0){
 
             barra.classList.add("grafica-barra-vacia");
-
         }
 
 
@@ -481,7 +438,6 @@ function mostrarGrafica(ventas){
 
     document.getElementById("totalSemana").textContent =
         formatearPrecio(totalSemana);
-
 }
 
 
@@ -521,7 +477,6 @@ async function cargarInventario(){
         const stockBajo = productos.filter(producto => {
 
             return Number(producto.stock) > 0 &&
-
                    Number(producto.stock) <=
                    Number(producto.stock_minimo);
 
@@ -545,11 +500,8 @@ async function cargarInventario(){
 
 
         const alertas = [
-
             ...agotados,
-
             ...stockBajo
-
         ];
 
         mostrarAlertas(alertas);
@@ -563,9 +515,7 @@ async function cargarInventario(){
         );
 
         throw error;
-
     }
-
 }
 
 
@@ -584,7 +534,6 @@ function mostrarAlertas(productos){
         );
 
         return;
-
     }
 
 
@@ -632,12 +581,10 @@ function mostrarAlertas(productos){
             estado.className = "estado amarillo";
 
             estado.textContent = "Stock bajo";
-
         }
 
 
         estadoCelda.appendChild(estado);
-
 
         fila.appendChild(nombre);
 
@@ -649,11 +596,9 @@ function mostrarAlertas(productos){
 
         fila.appendChild(estadoCelda);
 
-
         alertasInventario.appendChild(fila);
 
     });
-
 }
 
 
@@ -678,7 +623,6 @@ async function cargarSolicitudes(){
         if(resultado.rol !== "Administrador"){
 
             throw new Error("No tienes permisos");
-
         }
 
         const solicitudes = resultado.solicitudes;
@@ -708,34 +652,19 @@ async function cargarSolicitudes(){
         );
 
         throw error;
-
     }
-
 }
 
 
-// OBTENER NOMBRE DEL PRODUCTO
+// OBTENER NOMBRES DE LOS PRODUCTOS
 
 function obtenerNombreProducto(solicitud){
 
-    const producto =
-        solicitud.producto || "Sin producto";
+    return solicitud.detalles.map(detalle =>
 
-    const textoCantidad =
-        " (" + Number(solicitud.cantidad) + ")";
+        detalle.nombre + " (" + detalle.cantidad + ")"
 
-
-    if(producto.endsWith(textoCantidad) &&
-       !/\(\d+\),\s/.test(producto)){
-
-        return producto.slice(
-            0,
-            -textoCantidad.length
-        );
-
-    }
-
-    return producto;
+    ).join(", ");
 
 }
 
@@ -756,7 +685,6 @@ function mostrarSolicitudes(solicitudes){
         );
 
         return;
-
     }
 
 
@@ -822,13 +750,17 @@ function mostrarSolicitudes(solicitudes){
 
         }else{
 
-            estado.textContent = solicitud.estado;
+            estado.className = "estado amarillo";
+
+            estado.textContent =
+                solicitud.estado === "parcial"
+                    ? "Aprobada parcialmente"
+                    : solicitud.estado;
 
         }
 
 
         estadoCelda.appendChild(estado);
-
 
         fila.appendChild(producto);
 
@@ -840,11 +772,9 @@ function mostrarSolicitudes(solicitudes){
 
         fila.appendChild(estadoCelda);
 
-
         solicitudesRecientes.appendChild(fila);
 
     });
-
 }
 
 
@@ -865,18 +795,14 @@ function mostrarMensajeTabla(tabla, columnas, mensaje){
     fila.appendChild(celda);
 
     tabla.appendChild(fila);
-
 }
 
 
 // EVENTOS
 
 btnActualizar.addEventListener(
-
     "click",
-
     cargarResumen
-
 );
 
 
