@@ -252,8 +252,8 @@
 
                         <strong
                             ${existeNombreProveedor
-                ? ""
-                : 'id="nombreProveedor"'}
+                                ? ""
+                                : 'id="nombreProveedor"'}
                             data-nombre-proveedor>
 
                             Proveedor
@@ -500,14 +500,15 @@
 
             <div class="ip-sidebar-bottom">
 
-               <a href="#"
-               class="ip-nav-link ip-exit cerrar-sesion">
+                <a href="../Account/Login.html"
+                   class="ip-nav-link ip-exit">
 
-              <i class="bi bi-box-arrow-right"></i>
+                    <i class="bi bi-box-arrow-right"></i>
 
-            <span>Cerrar sesión</span>
+                    <span>Volver al acceso</span>
 
-                 </a>
+                </a>
+
                 <small class="ip-sidebar-copyright">
 
                     © ${new Date().getFullYear()} INKORA

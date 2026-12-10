@@ -5,418 +5,981 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <title>INKORA | Panel del cliente</title>
+    <meta name="description"
+          content="INKORA, tu tienda de papelería, artículos escolares, oficina, creatividad y regalos.">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <title>INKORA | Imagina más. Crea sin límites.</title>
 
-    <link rel="stylesheet" href="../../Assets/css/usuario.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/cliente-shopping.css?v=5">
 
 </head>
 
-<body>
 
-    <div class="dashboard">
+<body class="inkora-shop">
 
-        <!-- MENÚ LATERAL -->
+    <!-- ENCABEZADO COMERCIAL -->
 
-        <aside class="sidebar">
+    <header id="shopHeader"></header>
 
-            <div class="brand">
 
-                <img src="../../Assets/img/logo-inkora.png" alt="INKORA">
+    <main class="shop-home">
 
-                <div>
 
-                    <strong>INKORA</strong>
+        <!-- =========================================
+             CARRUSEL PRINCIPAL
+        ========================================== -->
 
-                    <span>PAPELERÍA & CREATIVIDAD</span>
+        <section class="shop-hero"
+                 id="shopCarrusel"
+                 aria-label="Colecciones INKORA">
 
-                </div>
 
-            </div>
+            <!-- PORTADA ESCOLAR -->
 
-            <div class="menu-title">
-                MENÚ PRINCIPAL
-            </div>
+            <article class="shop-slide">
 
-            <nav class="sidebar-menu">
+                <div class="shop-slide-content">
 
-                <a href="Dashboard.html" class="active">
+                    <span class="shop-slide-label">
 
-                    <i class="bi bi-grid"></i>
-                    Inicio
+                        DESCUBRE INKORA
 
-                </a>
+                    </span>
 
-                <a href="#categorias">
+                    <h1>
 
-                    <i class="bi bi-box-seam"></i>
-                    Categorías
+                        Imagina más.<br>
 
-                </a>
+                        Crea sin límites.
 
-                <a href="Catalogo.html">
+                    </h1>
 
-                    <i class="bi bi-shop"></i>
-                    Catálogo
+                    <p>
 
-                </a>
+                        Desde tu primera idea hasta tu próximo
+                        gran proyecto. Encuentra todo lo que
+                        necesitas para aprender, crear y hacer
+                        realidad tus ideas.
 
-                <a href="Carrito.html">
+                    </p>
 
-                    <i class="bi bi-cart3"></i>
-                    Mi carrito
+                    <a href="Catalogo.html?coleccion=todos"
+                       class="shop-button">
 
-                </a>
+                        Descubrir productos
 
-                <a href="Historial.html">
-
-                    <i class="bi bi-bag-check"></i>
-                    Mis compras
-
-                </a>
-
-                <a href="Ofertas.html">
-
-                    <i class="bi bi-lightning-charge"></i>
-                    Ofertas
-
-                </a>
-
-            </nav>
-
-            <div class="menu-title">
-                MI CUENTA
-            </div>
-
-            <nav class="sidebar-menu">
-
-                <a href="Perfil.html">
-
-                    <i class="bi bi-person-circle"></i>
-                    Mi perfil
-
-                </a>
-
-                <a href="../Home/Privacidad.html">
-
-                    <i class="bi bi-shield-check"></i>
-                    Privacidad
-
-                </a>
-
-                <a href="#" class="logout cerrar-sesion">
-
-                    <i class="bi bi-box-arrow-right"></i>
-
-                    Cerrar sesión
-
-                </a>
-            </nav>
-
-            <div class="sidebar-footer">
-
-                <span>CREA · IMPRIME · INSPIRA</span>
-
-                <p>© 2026 INKORA</p>
-
-            </div>
-
-        </aside>
-
-        <!-- CONTENIDO PRINCIPAL -->
-
-        <main class="main-content">
-
-            <!-- BARRA SUPERIOR -->
-
-            <header class="topbar">
-
-                <div class="topbar-title">
-
-                    <h2>Panel del cliente</h2>
-
-                    <p>Bienvenido a tu espacio INKORA</p>
-
-                </div>
-
-                <div class="topbar-actions">
-
-                    <div class="search-box">
-
-                        <i class="bi bi-search"></i>
-
-                        <input type="search" id="buscarProducto" placeholder="Buscar productos..."
-                            aria-label="Buscar productos" disabled>
-
-                    </div>
-
-                    <a href="Carrito.html" class="icon-button" aria-label="Carrito">
-
-                        <i class="bi bi-cart3"></i>
+                        <i class="bi bi-arrow-up-right"></i>
 
                     </a>
 
-                    <div class="user-profile">
+                </div>
 
-                        <div class="user-avatar">
 
-                            <i class="bi bi-person"></i>
+                <div class="shop-slide-image">
 
-                        </div>
-
-                        <div>
-
-                            <strong>Cliente</strong>
-
-                            <span>Mi cuenta</span>
-
-                        </div>
-
-                    </div>
+                    <img src="../../Assets/img/carrusel/escolar.webp"
+                         alt="Cuadernos, mochilas y materiales escolares"
+                         fetchpriority="high">
 
                 </div>
 
-            </header>
+            </article>
 
-            <div class="content">
 
-                <!-- BANNER DE BIENVENIDA -->
+            <!-- PORTADA OFICINA -->
 
-                <section class="welcome-banner">
+            <article class="shop-slide dark" hidden>
 
-                    <div class="welcome-content">
+                <div class="shop-slide-content">
 
-                        <span>TU ESPACIO CREATIVO</span>
+                    <span class="shop-slide-label">
 
-                        <h1>¡Bienvenido a INKORA!</h1>
+                        TU ESPACIO DE TRABAJO
+
+                    </span>
+
+                    <h2>
+
+                        Un espacio.<br>
+
+                        Grandes ideas.
+
+                    </h2>
+
+                    <p>
+
+                        Organiza tu escritorio, transforma
+                        tu espacio y descubre productos
+                        que hacen más fácil cada día.
+
+                    </p>
+
+                    <a href="Catalogo.html?coleccion=oficina"
+                       class="shop-button shop-button-light">
+
+                        Explorar oficina
+
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                <div class="shop-slide-image">
+
+                    <img src="../../Assets/img/carrusel/oficina.webp"
+                         alt="Artículos y accesorios de oficina">
+
+                </div>
+
+            </article>
+
+
+            <!-- PORTADA CREATIVIDAD -->
+
+            <article class="shop-slide soft" hidden>
+
+                <div class="shop-slide-content">
+
+                    <span class="shop-slide-label">
+
+                        ARTE Y CREATIVIDAD
+
+                    </span>
+
+                    <h2>
+
+                        Dale color<br>
+
+                        a tus ideas.
+
+                    </h2>
+
+                    <p>
+
+                        Dibuja, experimenta y crea.
+                        Descubre los materiales que
+                        necesitas para expresar todo
+                        lo que imaginas.
+
+                    </p>
+
+                    <a href="Catalogo.html?coleccion=creatividad"
+                       class="shop-button">
+
+                        Encuentra tu inspiración
+
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                <div class="shop-slide-image">
+
+                    <img src="../../Assets/img/carrusel/creatividad.webp"
+                         alt="Materiales de arte y creatividad">
+
+                </div>
+
+            </article>
+
+
+            <!-- PORTADA REGALOS -->
+
+            <article class="shop-slide soft" hidden>
+
+                <div class="shop-slide-content">
+
+                    <span class="shop-slide-label">
+
+                        PEQUEÑOS GRANDES DETALLES
+
+                    </span>
+
+                    <h2>
+
+                        Sorprende.<br>
+
+                        Comparte. Inspira.
+
+                    </h2>
+
+                    <p>
+
+                        Porque los pequeños detalles
+                        pueden convertirse en grandes
+                        recuerdos. Encuentra algo especial
+                        para cada ocasión.
+
+                    </p>
+
+                    <a href="Catalogo.html?coleccion=regalos"
+                       class="shop-button">
+
+                        Descubrir regalos
+
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                <div class="shop-slide-image">
+
+                    <img src="../../Assets/img/carrusel/regalos.webp"
+                         alt="Regalos y detalles especiales">
+
+                </div>
+
+            </article>
+
+
+            <!-- CONTROLES DEL CARRUSEL -->
+
+            <div class="shop-carousel-controls">
+
+                <button type="button"
+                        id="shopAnterior"
+                        aria-label="Portada anterior">
+
+                    <i class="bi bi-chevron-left"></i>
+
+                </button>
+
+
+                <button type="button"
+                        class="shop-dot active"
+                        aria-label="Colección escolar"
+                        aria-pressed="true">
+                </button>
+
+
+                <button type="button"
+                        class="shop-dot"
+                        aria-label="Colección oficina"
+                        aria-pressed="false">
+                </button>
+
+
+                <button type="button"
+                        class="shop-dot"
+                        aria-label="Colección creatividad"
+                        aria-pressed="false">
+                </button>
+
+
+                <button type="button"
+                        class="shop-dot"
+                        aria-label="Colección regalos"
+                        aria-pressed="false">
+                </button>
+
+
+                <button type="button"
+                        id="shopSiguiente"
+                        aria-label="Siguiente portada">
+
+                    <i class="bi bi-chevron-right"></i>
+
+                </button>
+
+
+                <button type="button"
+                        id="shopPausa"
+                        aria-label="Pausar carrusel">
+
+                    <i class="bi bi-pause-fill"></i>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             BENEFICIOS DE INKORA
+        ========================================== -->
+
+        <section class="shop-benefits">
+
+            <div class="contenedor shop-benefit-grid">
+
+
+                <article class="shop-benefit">
+
+                    <i class="bi bi-box-seam"></i>
+
+                    <div>
+
+                        <strong>
+
+                            Variedad de productos
+
+                        </strong>
+
+                        <small>
+
+                            Todo para cada proyecto.
+
+                        </small>
+
+                    </div>
+
+                </article>
+
+
+                <article class="shop-benefit">
+
+                    <i class="bi bi-bag-check"></i>
+
+                    <div>
+
+                        <strong>
+
+                            Compra fácilmente
+
+                        </strong>
+
+                        <small>
+
+                            Elige tus productos favoritos.
+
+                        </small>
+
+                    </div>
+
+                </article>
+
+
+                <article class="shop-benefit">
+
+                    <i class="bi bi-cash-coin"></i>
+
+                    <div>
+
+                        <strong>
+
+                            Pago contra entrega
+
+                        </strong>
+
+                        <small>
+
+                            Consulta tus compras desde tu cuenta.
+
+                        </small>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             COLECCIONES COMERCIALES
+        ========================================== -->
+
+        <section class="contenedor shop-section"
+                 id="coleccionesInkora">
+
+            <div class="shop-section-heading">
+
+                <div>
+
+                    <span class="shop-kicker">
+
+                        DESCUBRE TU INSPIRACIÓN
+
+                    </span>
+
+                    <h2>
+
+                        Una tienda. Infinitas ideas.
+
+                    </h2>
+
+                    <p>
+
+                        Encuentra todo lo que necesitas
+                        para aprender, trabajar, crear
+                        y sorprender.
+
+                    </p>
+
+                </div>
+
+
+                <a href="Catalogo.html?coleccion=todos"
+                   class="shop-text-link">
+
+                    Explorar todas las colecciones
+
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <div class="shop-categories">
+
+
+                <!-- MUNDO ESCOLAR -->
+
+                <a href="Catalogo.html?coleccion=escolar"
+                   class="shop-category">
+
+                    <img src="../../Assets/img/carrusel/escolar.webp"
+                         alt="Cuadernos, lápices y artículos escolares"
+                         loading="lazy">
+
+                    <div class="shop-category-content">
+
+                        <div>
+
+                            <small>
+
+                                APRENDE Y DESCUBRE
+
+                            </small>
+
+                            <h3>
+
+                                Mundo escolar
+
+                            </h3>
+
+                        </div>
+
+
+                        <span class="shop-category-arrow">
+
+                            <i class="bi bi-arrow-up-right"></i>
+
+                        </span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- OFICINA -->
+
+                <a href="Catalogo.html?coleccion=oficina"
+                   class="shop-category">
+
+                    <img src="../../Assets/img/carrusel/oficina.webp"
+                         alt="Elementos y accesorios de oficina"
+                         loading="lazy">
+
+                    <div class="shop-category-content">
+
+                        <div>
+
+                            <small>
+
+                                ORGANIZA TU ESPACIO
+
+                            </small>
+
+                            <h3>
+
+                                Tu oficina
+
+                            </h3>
+
+                        </div>
+
+
+                        <span class="shop-category-arrow">
+
+                            <i class="bi bi-arrow-up-right"></i>
+
+                        </span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- CREATIVIDAD -->
+
+                <a href="Catalogo.html?coleccion=creatividad"
+                   class="shop-category">
+
+                    <img src="../../Assets/img/carrusel/creatividad.webp"
+                         alt="Materiales para arte y creatividad"
+                         loading="lazy">
+
+                    <div class="shop-category-content">
+
+                        <div>
+
+                            <small>
+
+                                EXPRESA TUS IDEAS
+
+                            </small>
+
+                            <h3>
+
+                                Creatividad
+
+                            </h3>
+
+                        </div>
+
+
+                        <span class="shop-category-arrow">
+
+                            <i class="bi bi-arrow-up-right"></i>
+
+                        </span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- REGALOS Y DETALLES -->
+
+                <a href="Catalogo.html?coleccion=regalos"
+                   class="shop-category">
+
+                    <img src="../../Assets/img/carrusel/regalos.webp"
+                         alt="Regalos, detalles y accesorios"
+                         loading="lazy">
+
+                    <div class="shop-category-content">
+
+                        <div>
+
+                            <small>
+
+                                SORPRENDE A ALGUIEN
+
+                            </small>
+
+                            <h3>
+
+                                Regalos y detalles
+
+                            </h3>
+
+                        </div>
+
+
+                        <span class="shop-category-arrow">
+
+                            <i class="bi bi-arrow-up-right"></i>
+
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             PRODUCTOS DESTACADOS
+             CARGADOS DESDE MYSQL
+        ========================================== -->
+
+        <section class="contenedor shop-section"
+                 id="coleccionProductos">
+
+            <div class="shop-section-heading">
+
+                <div>
+
+                    <span class="shop-kicker">
+
+                        SELECCIÓN INKORA
+
+                    </span>
+
+                    <h2>
+
+                        Tus próximos favoritos.
+
+                    </h2>
+
+                    <p>
+
+                        Descubre productos que pueden
+                        acompañarte en tus estudios,
+                        tu trabajo y tus proyectos.
+
+                    </p>
+
+                </div>
+
+
+                <a href="Catalogo.html?coleccion=todos"
+                   class="shop-text-link">
+
+                    Ver todos los productos
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <p id="mensajeDestacados"
+               role="status">
+            </p>
+
+
+            <div class="shop-product-grid"
+                 id="productosDestacados">
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             PORTADA COMERCIAL SECUNDARIA
+        ========================================== -->
+
+        <section class="contenedor shop-section">
+
+            <div class="shop-editorial">
+
+                <div class="shop-editorial-content">
+
+                    <span class="shop-kicker">
+
+                        HECHO PARA PERSONAS CREATIVAS
+
+                    </span>
+
+                    <h2>
+
+                        Todo comienza con una idea.
+
+                    </h2>
+
+                    <p>
+
+                        Un cuaderno en blanco, un lápiz
+                        y un poco de imaginación.
+
+                        No importa qué quieras crear,
+                        en INKORA encuentras materiales
+                        para dar el primer paso.
+
+                    </p>
+
+
+                    <a href="Catalogo.html?coleccion=creatividad"
+                       class="shop-button shop-button-light">
+
+                        Haz realidad tus ideas
+
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                <img src="../../Assets/img/carrusel/creatividad.webp"
+                     alt="Materiales para crear y desarrollar tus ideas"
+                     loading="lazy">
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             NUESTRAS MARCAS
+        ========================================== -->
+
+        <section class="contenedor shop-section"
+                 id="marcasInkora">
+
+            <div class="shop-section-heading">
+
+                <div>
+
+                    <span class="shop-kicker">
+
+                        NUESTROS ALIADOS
+
+                    </span>
+
+                    <h2>
+
+                        Marcas que hacen la diferencia.
+
+                    </h2>
+
+                    <p>
+
+                        Explora las colecciones de nuestros
+                        proveedores y descubre sus productos.
+
+                    </p>
+
+                </div>
+
+
+                <a href="Catalogo.html?coleccion=todos"
+                   class="shop-text-link">
+
+                    Explorar marcas
+
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <div class="shop-brand-grid">
+
+
+                <!-- KORES -->
+
+                <a href="Catalogo.html?proveedor=Kores"
+                   class="shop-brand-card">
+
+                    <img src="../../Assets/img/proveedores/kores.png"
+                         alt="Kores"
+                         loading="lazy">
+
+                    <span>
+
+                        Descubrir productos Kores
+
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </span>
+
+                </a>
+
+
+                <!-- OFFI-ESCO -->
+
+                <a href="Catalogo.html?proveedor=OFFI-ESCO"
+                   class="shop-brand-card">
+
+                    <img src="../../Assets/img/proveedores/offiesco.png"
+                         alt="Offi-Esco"
+                         loading="lazy">
+
+                    <span>
+
+                        Descubrir productos Offi-Esco
+
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             ESPACIO PERSONAL DEL CLIENTE
+        ========================================== -->
+
+        <section class="shop-account-strip">
+
+            <div class="contenedor shop-section">
+
+
+                <div class="shop-section-heading">
+
+                    <div>
+
+                        <span class="shop-kicker">
+
+                            TU ESPACIO INKORA
+
+                        </span>
+
+                        <h2 id="bienvenidaCliente">
+
+                            Bienvenido a INKORA
+
+                        </h2>
 
                         <p>
 
-                            Encuentra todo lo que necesitas
-                            para estudiar, trabajar y darle
-                            vida a tus ideas.
+                            Consulta tus compras, administra
+                            tus productos y continúa explorando.
 
                         </p>
 
-                        <a href="#categorias" class="primary-button">
+                    </div>
 
-                            Explorar categorías
+
+                    <a href="Perfil.html"
+                       class="shop-text-link">
+
+                        Mi cuenta
+
+                        <i class="bi bi-person-circle"></i>
+
+                    </a>
+
+                </div>
+
+
+                <p id="mensajeCliente"
+                   role="status">
+                </p>
+
+
+                <!-- INDICADORES PERSONALES -->
+
+                <div class="indicadores-cliente">
+
+
+                    <!-- COMPRAS REALIZADAS -->
+
+                    <article class="tarjeta-cliente">
+
+                        <i class="bi bi-bag-check"></i>
+
+                        <p>
+
+                            Mis compras
+
+                        </p>
+
+                        <strong id="totalCompras">
+
+                            —
+
+                        </strong>
+
+
+                        <a href="Historial.html?v=4">
+
+                            Consultar historial
 
                             <i class="bi bi-arrow-right"></i>
 
                         </a>
 
-                    </div>
-
-                </section>
-
-                <!-- INDICADORES -->
-
-                <section class="stats">
-
-                    <article class="stat-card">
-
-                        <div class="stat-icon">
-
-                            <i class="bi bi-bag-check"></i>
-
-                        </div>
-
-                        <div>
-
-                            <p>Mis compras</p>
-
-                            <h3>0</h3>
-
-                            <span>Compras realizadas</span>
-
-                        </div>
-
                     </article>
 
-                    <article class="stat-card">
 
-                        <div class="stat-icon">
+                    <!-- PRODUCTOS EN EL CARRITO -->
 
-                            <i class="bi bi-cart3"></i>
+                    <article class="tarjeta-cliente">
 
-                        </div>
+                        <i class="bi bi-cart3"></i>
 
-                        <div>
+                        <p>
 
-                            <p>Mi carrito</p>
+                            Unidades en mi carrito
 
-                            <h3>0</h3>
+                        </p>
 
-                            <span>Productos agregados</span>
+                        <strong id="unidadesCarrito">
 
-                        </div>
+                            —
 
-                    </article>
+                        </strong>
 
-                    <article class="stat-card">
 
-                        <div class="stat-icon">
+                        <a href="Carrito.html">
 
-                            <i class="bi bi-currency-dollar"></i>
-
-                        </div>
-
-                        <div>
-
-                            <p>Total de compras</p>
-
-                            <h3>$0</h3>
-
-                            <span>Valor acumulado</span>
-
-                        </div>
-
-                    </article>
-
-                </section>
-
-                <!-- CATEGORÍAS -->
-
-                <section class="categories" id="categorias">
-
-                    <div class="section-header">
-
-                        <div>
-
-                            <span>EXPLORA INKORA</span>
-
-                            <h2>Categorías destacadas</h2>
-
-                        </div>
-
-                        <a href="Catalogo.html" class="text-link">
-
-                            Ver catálogo completo
+                            Continuar mi compra
 
                             <i class="bi bi-arrow-right"></i>
 
                         </a>
 
-                    </div>
+                    </article>
 
-                    <div class="category-grid">
 
-                        <!-- ESCOLAR -->
+                    <!-- PRODUCTOS DISPONIBLES -->
 
-                        <article class="category-card">
+                    <article class="tarjeta-cliente">
 
-                            <img src="../../Assets/img/categoria-escolar.webp" alt="Útiles escolares">
+                        <i class="bi bi-box-seam"></i>
 
-                            <div class="category-content">
+                        <p>
 
-                                <span>ESCOLAR</span>
+                            Productos disponibles
 
-                                <h3>Útiles escolares</h3>
+                        </p>
 
-                                <p>
+                        <strong id="productosDisponibles">
 
-                                    Todo lo que necesitas
-                                    para aprender y crear.
+                            —
 
-                                </p>
+                        </strong>
 
-                                <a href="Catalogo.html" class="category-button">
 
-                                    Ver productos
+                        <a href="Catalogo.html?coleccion=todos">
 
-                                    <i class="bi bi-arrow-right"></i>
+                            Explorar catálogo
 
-                                </a>
+                            <i class="bi bi-arrow-right"></i>
 
-                            </div>
+                        </a>
 
-                        </article>
+                    </article>
 
-                        <!-- OFICINA -->
+                </div>
 
-                        <article class="category-card">
 
-                            <img src="../../Assets/img/categoria-oficina.webp" alt="Artículos de oficina">
+                <!-- COMPRAS RECIENTES -->
 
-                            <div class="category-content">
+                <section class="tarjeta-cliente">
 
-                                <span>OFICINA</span>
-
-                                <h3>Artículos de oficina</h3>
-
-                                <p>
-
-                                    Organiza tu espacio
-                                    y mejora tu productividad.
-
-                                </p>
-
-                                <a href="Catalogo.html" class="category-button">
-
-                                    Ver productos
-
-                                    <i class="bi bi-arrow-right"></i>
-
-                                </a>
-
-                            </div>
-
-                        </article>
-
-                        <!-- REGALOS -->
-
-                        <article class="category-card">
-
-                            <img src="../../Assets/img/categoria-regalos.webp" alt="Regalos y detalles">
-
-                            <div class="category-content">
-
-                                <span>CREATIVIDAD</span>
-
-                                <h3>Regalos y detalles</h3>
-
-                                <p>
-
-                                    Encuentra detalles especiales
-                                    para cada ocasión.
-
-                                </p>
-
-                                <a href="Catalogo.html" class="category-button">
-
-                                    Ver productos
-
-                                    <i class="bi bi-arrow-right"></i>
-
-                                </a>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                </section>
-
-                <!-- ÚLTIMAS COMPRAS -->
-
-                <section class="purchases" id="compras">
-
-                    <div class="section-header">
+                    <div class="barra-cliente">
 
                         <div>
 
-                            <span>HISTORIAL</span>
+                            <span class="shop-kicker">
 
-                            <h2>Mis últimas compras</h2>
+                                TU ACTIVIDAD
+
+                            </span>
+
+                            <h2>
+
+                                Tus últimas compras
+
+                            </h2>
 
                         </div>
 
-                        <a href="Historial.html" class="text-link">
+
+                        <a href="Historial.html?v=4"
+                           class="shop-text-link">
 
                             Ver historial completo
 
@@ -426,48 +989,29 @@
 
                     </div>
 
-                    <div class="table-container">
 
-                        <table class="purchases-table">
+                    <div class="tabla-cliente">
+
+                        <table>
 
                             <thead>
 
                                 <tr>
 
-                                    <th>N.º Compra</th>
+                                    <th>N.º compra</th>
+
                                     <th>Fecha</th>
+
+                                    <th>Unidades</th>
+
                                     <th>Total</th>
-                                    <th>Estado</th>
-                                    <th>Acciones</th>
 
                                 </tr>
 
                             </thead>
 
-                            <tbody id="listaCompras">
 
-                                <tr>
-
-                                    <td colspan="5" class="empty-state">
-
-                                        <i class="bi bi-bag"></i>
-
-                                        <p>
-
-                                            Aún no tienes compras registradas.
-
-                                        </p>
-
-                                        <span>
-
-                                            Aquí podrás consultar
-                                            tu historial de compras.
-
-                                        </span>
-
-                                    </td>
-
-                                </tr>
+                            <tbody id="comprasRecientes">
 
                             </tbody>
 
@@ -477,31 +1021,31 @@
 
                 </section>
 
-                <!-- PIE DE PÁGINA -->
-
-                <footer class="dashboard-footer">
-
-                    <p>
-
-                        © 2026 INKORA.
-                        Todos los derechos reservados.
-
-                    </p>
-
-                    <a href="../Home/Privacidad.html">
-
-                        Política de privacidad
-
-                    </a>
-
-                </footer>
-
             </div>
 
-        </main>
+        </section>
 
-    </div>
-    <script src="../../Controlador/CerrarSesion.js"></script>
+
+    </main>
+
+
+    <!-- =========================================
+         PIE DE PAGINA COMPARTIDO
+    ========================================== -->
+
+    <footer id="shopFooter"></footer>
+
+
+    <!-- =========================================
+         CONTROLADORES
+    ========================================== -->
+
+    <script src="../../Controlador/VistasCliente.js?v=4"></script>
+
+    <script src="../../Controlador/Cliente.js"></script>
+
+    <script src="../../Controlador/Catalogo.js?v=4"></script>
+
 
 </body>
 

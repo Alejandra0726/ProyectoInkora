@@ -3,20 +3,27 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Catálogo vendedor | INKORA</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../../Assets/css/vendedor.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="../../Assets/css/Vendedor.css?v=12">
 
 </head>
 
-<body>
+<body class="inkora-vendedor">
 
     <div class="cliente-layout">
 
-        <aside class="cliente-sidebar" id="menuVendedor"></aside>
+        <aside class="cliente-sidebar"
+               id="menuVendedor">
+        </aside>
 
         <main class="cliente-main">
 
@@ -24,56 +31,113 @@
 
                 <strong>Catálogo de ventas</strong>
 
-                <a href="Carrito.html" class="cliente-btn secondary">
-                    <i class="bi bi-cart3"></i>
-                    Ver carrito
-                </a>
+                <span>Vendedor</span>
 
             </header>
 
             <div class="cliente-content">
 
                 <div class="cliente-heading">
-                    <span>INKORA · PRODUCTOS</span>
-                    <h1>Catálogo del vendedor</h1>
-                    <p>Consulta los productos disponibles para la venta.</p>
+
+                    <span>PUNTO DE VENTA / PRODUCTOS</span>
+
+                    <h1>Encuentra el producto ideal.</h1>
+
+                    <p>
+                        Explora el catálogo y consulta los
+                        productos disponibles para cada venta.
+                    </p>
+
                 </div>
 
-                <div class="venta-filtros">
+                <section class="cliente-card">
 
-                    <input type="search" placeholder="Buscar producto..." aria-label="Buscar producto" disabled>
+                    <div class="iv-section-heading">
 
-                    <select aria-label="Categoría" disabled>
-                        <option>Todas las categorías</option>
-                        <option>Escolar</option>
-                        <option>Oficina</option>
-                        <option>Colores</option>
-                    </select>
+                        <div>
 
-                    <select aria-label="Proveedor" disabled>
-                        <option>Todos los proveedores</option>
-                        <option>Kores</option>
-                        <option>Faber Castell</option>
-                    </select>
+                            <span>EXPLORAR CATÁLOGO</span>
 
-                    <select aria-label="Estado de stock" disabled>
-                        <option>Todos los estados</option>
-                        <option>Disponible</option>
-                        <option>Stock bajo</option>
-                        <option>Agotado</option>
-                    </select>
+                            <h2>Buscar productos</h2>
+
+                        </div>
+
+                        <i class="bi bi-search"></i>
+
+                    </div>
+
+                    <div class="venta-filtros">
+
+                        <input type="search"
+                               placeholder="Buscar producto..."
+                               aria-label="Buscar producto"
+                               disabled>
+
+                        <select aria-label="Categoría" disabled>
+
+                            <option>Todas las categorías</option>
+                            <option>Escolar</option>
+                            <option>Oficina</option>
+                            <option>Colores</option>
+
+                        </select>
+
+                        <select aria-label="Proveedor" disabled>
+
+                            <option>Todos los proveedores</option>
+                            <option>Kores</option>
+                            <option>Offi-Esco</option>
+
+                        </select>
+
+                        <select aria-label="Estado de stock" disabled>
+
+                            <option>Todos los estados</option>
+                            <option>Disponible</option>
+                            <option>Stock bajo</option>
+                            <option>Agotado</option>
+
+                        </select>
+
+                    </div>
+
+                </section>
+
+                <div class="iv-section-heading">
+
+                    <div>
+
+                        <span>SELECCIÓN COMERCIAL</span>
+
+                        <h2>Productos del catálogo</h2>
+
+                    </div>
+
+                    <a href="Carrito.html"
+                       class="cliente-btn">
+
+                        <i class="bi bi-cart3"></i>
+
+                        Ver carrito
+
+                    </a>
 
                 </div>
 
                 <div class="ofertas-grid">
 
+                    <!-- PRODUCTO 1 -->
+
                     <article class="oferta-card">
 
-                        <img src="../../Assets/img/crayolas-inkora.png" alt="Crayolas">
+                        <img src="../../Assets/img/carrusel/creatividad.webp"
+                             alt="Materiales de arte ilustrativos">
 
                         <div class="oferta-info">
 
-                            <span class="stock-estado disponible">18 disponibles</span>
+                            <span class="stock-estado disponible">
+                                18 disponibles
+                            </span>
 
                             <h3>Crayolas</h3>
 
@@ -81,22 +145,32 @@
 
                             <p class="precio-oferta">$12.000</p>
 
-                            <button type="button" class="cliente-btn full" disabled>
+                            <button type="button"
+                                    class="cliente-btn full"
+                                    disabled>
+
                                 <i class="bi bi-cart-plus"></i>
+
                                 Agregar a la venta
+
                             </button>
 
                         </div>
 
                     </article>
 
+                    <!-- PRODUCTO 2 -->
+
                     <article class="oferta-card">
 
-                        <img src="../../Assets/img/categoria-escolar.webp" alt="Papelería escolar">
+                        <img src="../../Assets/img/carrusel/escolar.webp"
+                             alt="Papelería escolar">
 
                         <div class="oferta-info">
 
-                            <span class="stock-estado bajo">8 disponibles</span>
+                            <span class="stock-estado bajo">
+                                8 disponibles
+                            </span>
 
                             <h3>Cuadernos escolares</h3>
 
@@ -104,22 +178,32 @@
 
                             <p class="precio-oferta">$8.500</p>
 
-                            <button type="button" class="cliente-btn full" disabled>
+                            <button type="button"
+                                    class="cliente-btn full"
+                                    disabled>
+
                                 <i class="bi bi-cart-plus"></i>
+
                                 Agregar a la venta
+
                             </button>
 
                         </div>
 
                     </article>
 
+                    <!-- PRODUCTO 3 -->
+
                     <article class="oferta-card">
 
-                        <img src="../../Assets/img/categoria-oficina.webp" alt="Papelería de oficina">
+                        <img src="../../Assets/img/carrusel/oficina.webp"
+                             alt="Papelería de oficina">
 
                         <div class="oferta-info">
 
-                            <span class="stock-estado agotado">Agotado</span>
+                            <span class="stock-estado agotado">
+                                Agotado
+                            </span>
 
                             <h3>Artículos de oficina</h3>
 
@@ -127,8 +211,12 @@
 
                             <p class="precio-oferta">$15.000</p>
 
-                            <button type="button" class="cliente-btn full" disabled>
+                            <button type="button"
+                                    class="cliente-btn full"
+                                    disabled>
+
                                 Sin existencias
+
                             </button>
 
                         </div>
@@ -137,10 +225,17 @@
 
                 </div>
 
-                <p class="demo-note">Productos e imágenes ilustrativos.</p>
+                <p class="demo-note">
+
+                    Productos, precios y existencias
+                    de demostración.
+
+                </p>
 
                 <footer class="cliente-footer">
-                    © 2026 INKORA
+
+                    INKORA · Catálogo comercial · 2026
+
                 </footer>
 
             </div>
@@ -149,8 +244,7 @@
 
     </div>
 
-    <script src="../../Controlador/VistasVendedor.js"></script>
-    <script src="../../Controlador/CerrarSesion.js"></script>
+    <script src="../../Controlador/VistaVendedor.js?v=12"></script>
 
 </body>
 </html>

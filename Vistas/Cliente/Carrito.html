@@ -5,150 +5,103 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Mi carrito | INKORA</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <link rel="stylesheet" href="../../Assets/css/inkora-rediseño.css">
+    <link rel="stylesheet"
+          href="../../Assets/css/cliente-shopping.css?v=1">
 
 </head>
 
-<body>
 
-    <header class="nuevo-header">
+<body class="inkora-shop">
 
-        <div class="contenedor header-contenido">
+    <header id="shopHeader"></header>
 
-            <a href="Dashboard.html" class="nueva-marca">
-
-                <img src="../../Assets/img/logo-inkora.png" alt="INKORA">
-
-                <strong>INKORA</strong>
-
-            </a>
-
-            <nav class="nuevo-menu">
-
-                <a href="Dashboard.html">Inicio</a>
-
-                <a href="Catalogo.html">Catálogo</a>
-
-                <a href="Ofertas.html">Ofertas</a>
-
-                <a href="Historial.html">Historial</a>
-
-            </nav>
-
-            <div class="header-acciones">
-                <a href="#" class="cerrar-sesion">
-
-                    Cerrar sesión
-
-                </a>
-
-                <a href="Carrito.html">Carrito</a>
-
-                <a href="Perfil.html">Mi perfil</a>
-
-            </div>
-
-        </div>
-
-    </header>
 
     <main class="contenedor pagina-comercial">
 
-        <div class="pagina-titulo">
 
-            <h1>Tu carrito</h1>
+        <div class="shop-breadcrumb">
+
+            <a href="Dashboard.html">Inicio</a>
+
+            <i class="bi bi-chevron-right"></i>
+
+            <a href="Catalogo.html">Catálogo</a>
+
+            <i class="bi bi-chevron-right"></i>
+
+            <strong>Mi carrito</strong>
 
         </div>
 
+
+        <div class="pagina-titulo">
+
+            <span class="shop-kicker">
+
+                TU PRÓXIMA COMPRA
+
+            </span>
+
+            <h1>Tu carrito.</h1>
+
+            <p>
+
+                Estás a un paso de llevar tus ideas
+                a otro nivel. Revisa los productos
+                que has seleccionado.
+
+            </p>
+
+        </div>
+
+
+        <p id="mensajeCarrito"
+           role="status"></p>
+
+
         <div class="nuevo-carrito">
+
+
+            <!-- PRODUCTOS -->
 
             <section>
 
-                <article class="nuevo-carrito-item">
+                <div class="barra-cliente">
 
-                    <img src="../../Assets/img/categoria-escolar.webp" alt="Cuadernos">
+                    <h2>Productos seleccionados</h2>
 
-                    <div class="nuevo-carrito-info">
+                    <a href="Catalogo.html"
+                       class="shop-text-link">
 
-                        <h3>Cuadernos argollados</h3>
+                        Seguir explorando
 
-                        <p>Escolar</p>
+                        <i class="bi bi-arrow-right"></i>
 
-                        <div class="nueva-cantidad">
+                    </a>
 
-                            <button type="button" disabled>−</button>
+                </div>
 
-                            <span>2</span>
 
-                            <button type="button" disabled>+</button>
+                <p id="cantidadProductosCarrito">
 
-                        </div>
+                    Consultando productos...
 
-                    </div>
+                </p>
 
-                    <strong>$25.800</strong>
 
-                </article>
+                <div id="listaCarrito"></div>
 
-                <article class="nuevo-carrito-item">
 
-                    <img src="../../Assets/img/categoria-oficina.webp" alt="Organizador">
-
-                    <div class="nuevo-carrito-info">
-
-                        <h3>Organizador de escritorio</h3>
-
-                        <p>Oficina</p>
-
-                        <div class="nueva-cantidad">
-
-                            <button type="button" disabled>−</button>
-
-                            <span>1</span>
-
-                            <button type="button" disabled>+</button>
-
-                        </div>
-
-                    </div>
-
-                    <strong>$24.000</strong>
-
-                </article>
-
-                <article class="nuevo-carrito-item">
-
-                    <img src="../../Assets/img/categoria-oficina.webp" alt="Notas adhesivas">
-
-                    <div class="nuevo-carrito-info">
-
-                        <h3>Notas adhesivas</h3>
-
-                        <p>Oficina</p>
-
-                        <div class="nueva-cantidad">
-
-                            <button type="button" disabled>−</button>
-
-                            <span>3</span>
-
-                            <button type="button" disabled>+</button>
-
-                        </div>
-
-                    </div>
-
-                    <strong>$19.500</strong>
-
-                </article>
-
-                <a href="Catalogo.html" class="btn-azul">
+                <a href="Catalogo.html"
+                   class="shop-button shop-button-outline">
 
                     <i class="bi bi-arrow-left"></i>
 
@@ -158,52 +111,219 @@
 
             </section>
 
+
+            <!-- RESUMEN DE COMPRA -->
+
             <aside class="nuevo-resumen">
 
-                <h2>Resumen</h2>
+                <span class="shop-kicker">
+
+                    TU PEDIDO
+
+                </span>
+
+                <h2>Resumen de compra</h2>
+
+
+                <div class="resumen-fila">
+
+                    <span>Unidades seleccionadas</span>
+
+                    <strong id="totalUnidades">0</strong>
+
+                </div>
+
 
                 <div class="resumen-fila">
 
                     <span>Subtotal</span>
 
-                    <strong>$69.300</strong>
+                    <strong id="subtotal">$0</strong>
 
                 </div>
 
-                <div class="resumen-fila">
-
-                    <span>Envío</span>
-
-                    <span>Se calcula al pagar</span>
-
-                </div>
 
                 <div class="resumen-total-nuevo">
 
-                    <span>Total</span>
+                    <span>Total de la compra</span>
 
-                    <strong>$69.300</strong>
+                    <strong id="total">$0</strong>
 
                 </div>
 
-                <button type="button" class="btn-azul" disabled>
 
-                    Continuar con el pago
+                <form id="FormCompra">
 
-                </button>
+                    <div class="campo-cliente">
 
-                <p class="nota-demo">
+                        <label for="id_metodo">
 
-                    Compra de demostración.
+                            Método de pago
 
-                </p>
+                        </label>
+
+                        <select id="id_metodo" required>
+
+                            <option value="">
+
+                                Selecciona un método
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <p class="compra-informacion">
+
+                        <i class="bi bi-cash-coin"></i>
+
+                        Pago en efectivo contra entrega.
+
+                    </p>
+
+
+                    <button type="submit"
+                            id="btnContinuar"
+                            class="btn-azul"
+                            disabled>
+
+                        Confirmar compra
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+
+                    <p class="compra-informacion">
+
+                        <i class="bi bi-receipt"></i>
+
+                        Podrás consultar el comprobante
+                        de tu compra desde tu historial.
+
+                    </p>
+
+                </form>
 
             </aside>
 
         </div>
 
+
+        <!-- COMPRA EXITOSA -->
+
+        <section id="compraRealizada"
+                 class="compra-realizada"
+                 hidden>
+
+            <i class="bi bi-check-circle-fill"></i>
+
+            <h2>
+
+                ¡Gracias por elegir INKORA!
+
+            </h2>
+
+            <p>
+
+                Tu compra ha sido registrada correctamente.
+
+            </p>
+
+            <p>
+
+                Número de venta:
+
+                <strong id="numeroVenta"></strong>
+
+            </p>
+
+            <p>
+
+                Comprobante:
+
+                <strong id="numeroFactura"></strong>
+
+            </p>
+
+            <p>
+
+                Total:
+
+                <strong id="totalCompra"></strong>
+
+            </p>
+
+            <a href="Historial.html"
+               class="btn-azul">
+
+                Consultar mis compras
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </section>
+
+
+        <!-- PUBLICIDAD COMPLEMENTARIA -->
+
+        <section class="shop-section">
+
+            <div class="shop-editorial">
+
+                <div class="shop-editorial-content">
+
+                    <span class="shop-kicker">
+
+                        SIGUE CREANDO
+
+                    </span>
+
+                    <h2>
+
+                        ¿Una idea más?
+
+                    </h2>
+
+                    <p>
+
+                        Descubre nuevos materiales para
+                        complementar tus próximos proyectos.
+
+                    </p>
+
+                    <a href="Catalogo.html"
+                       class="shop-button shop-button-light">
+
+                        Explorar productos
+
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </a>
+
+                </div>
+
+                <img src="../../Assets/img/categorias/creatividad.webp"
+                     alt="Materiales creativos"
+                     loading="lazy">
+
+            </div>
+
+        </section>
+
+
     </main>
-    <script src="../../Controlador/CerrarSesion.js"></script>
+
+
+    <footer id="shopFooter"></footer>
+
+
+    <script src="../../Controlador/VistasCliente.js?v=2"></script>
+
+    <script src="../../Controlador/carrito.js?v=3"></script>
 
 </body>
 

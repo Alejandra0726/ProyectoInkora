@@ -1,56 +1,32 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <title>Centro de control | INKORA</title>
 
-    <title>INKORA | Business Control</title>
-
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <link rel="stylesheet"
-          href="../../Assets/css/administrador.css">
-
-    <link rel="stylesheet"
-          href="../../Assets/css/admin-control.css?v=3">
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../Assets/css/administrador.css">
+    <link rel="stylesheet" href="../../Assets/css/admin-control.css?v=4">
+    <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=5">
+    <link rel="stylesheet" href="../../Assets/css/admin-refinado.css?v=2">
 </head>
 
 <body class="administrador control-dashboard">
 
     <div class="panel-layout">
 
-        <aside class="panel-sidebar"
-               id="menuAdministrador">
-        </aside>
+        <aside class="panel-sidebar" id="menuAdministrador"></aside>
 
-        <main class="panel-main">
+                                Explorar ventas
 
             <header class="panel-topbar">
-
                 <strong>Centro de control</strong>
-
-                <span>
-
-                    <i class="bi bi-person-circle"></i>
-
-                    <span id="nombreAdministrador">
-                        Administrador
-                    </span>
-
-                </span>
-
+                <span id="nombreAdministrador">Administrador</span>
             </header>
 
-
             <div class="panel-content">
-
-                <!-- PORTADA EMPRESARIAL -->
 
                 <section class="control-hero">
 
@@ -58,134 +34,82 @@
 
                         <span class="control-hero-label">
                             <span></span>
-                            BUSINESS INTELLIGENCE / INKORA
+                            ADMINISTRACIÓN GENERAL
                         </span>
 
-                        <h1>
-                            Tu negocio,<br>
-                            bajo control.
-                        </h1>
+                        <h1>Centro de control</h1>
 
-                        <h2 id="saludoAdministrador">
-                            Bienvenido, administrador
+                        <h2>
+                            Bienvenido,
+                            <span id="bienvenidaAdministrador">Administrador</span>
                         </h2>
 
                         <p>
-                            Cada producto, cada venta y cada decisión
-                            en un mismo lugar.
+                            Consulta el rendimiento comercial, las existencias
+                            y las operaciones de INKORA.
                         </p>
 
                         <div class="control-hero-actions">
 
                             <button type="button"
-                                    id="btnActualizar"
-                                    class="control-white-button">
-
+                                    class="control-white-button"
+                                    id="btnActualizar">
                                 <i class="bi bi-arrow-clockwise"></i>
-
                                 Actualizar resumen
-
                             </button>
 
-                            <a href="Ventas.html"
-                               class="control-outline-button">
-
-                                Explorar ventas
-
+                            <a href="Ventas.html" class="control-outline-button">
+                                Consultar ventas
                                 <i class="bi bi-arrow-up-right"></i>
-
                             </a>
 
                         </div>
 
                     </div>
 
-
-                    <div class="control-hero-art"
-                         aria-hidden="true">
+                    <div class="control-hero-art" aria-hidden="true">
 
                         <div class="control-orbit orbit-one"></div>
-
                         <div class="control-orbit orbit-two"></div>
-
                         <div class="control-orbit orbit-three"></div>
 
                         <div class="control-art-center">
-
-                            <i class="bi bi-command"></i>
-
+                            <i class="bi bi-grid-1x2"></i>
                             <strong>INKORA</strong>
-
-                            <span>CONTROL</span>
-
                         </div>
 
                         <div class="control-art-icon art-sales">
-
-                            <i class="bi bi-bar-chart"></i>
-
+                            <i class="bi bi-bar-chart-line"></i>
                         </div>
 
                         <div class="control-art-icon art-stock">
-
                             <i class="bi bi-boxes"></i>
-
                         </div>
 
                         <div class="control-art-icon art-users">
-
                             <i class="bi bi-people"></i>
-
                         </div>
-
-                    </div>
-
-
-                    <div class="control-hero-date">
-
-                        <i class="bi bi-calendar3"></i>
-
-                        <span id="fechaActual"></span>
 
                     </div>
 
                 </section>
 
-
-                <p id="mensajeResumen"
-                   role="status">
-                </p>
-
-
-                <!-- RENDIMIENTO FINANCIERO -->
+                <p id="mensajeResumen" role="status"></p>
 
                 <div class="control-section-title">
 
                     <div>
-
-                        <span class="control-kicker">
-                            01 / RENDIMIENTO
-                        </span>
-
-                        <h2>El pulso de tu negocio.</h2>
-
-                        <p>
-                            Indicadores comerciales y operativos.
-                        </p>
-
+                        <span class="control-kicker">RENDIMIENTO COMERCIAL</span>
+                        <h2>Resumen de operaciones</h2>
+                        <p>Indicadores generales del negocio.</p>
                     </div>
 
-                    <a href="Ventas.html"
-                       class="control-section-link">
-
-                        Consultar ventas
-
+                    <a href="Ventas.html" class="control-section-link">
+                        Ver ventas
                         <i class="bi bi-arrow-up-right"></i>
-
                     </a>
 
                 </div>
-
 
                 <div class="control-finance-grid">
 
@@ -196,9 +120,7 @@
                             <span>INGRESOS DEL MES</span>
 
                             <div class="control-metric-icon">
-
                                 <i class="bi bi-wallet2"></i>
-
                             </div>
 
                         </div>
@@ -206,584 +128,266 @@
                         <strong id="ingresosMes">—</strong>
 
                         <div class="control-income-bottom">
-
-                            <span>
-                                COP · Pesos colombianos
-                            </span>
-
-                            <a href="Ventas.html">
-
-                                Ver detalle
-
-                                <i class="bi bi-arrow-up-right"></i>
-
-                            </a>
-
+                            <span>Pesos colombianos</span>
+                            <a href="Ventas.html">Ver operaciones</a>
                         </div>
 
-                    </article>
-
+                        <div class="control-chart-legend">
 
                     <article class="control-metric">
 
                         <div class="control-metric-top">
-
                             <span>VENTAS DEL MES</span>
-
                             <div class="control-metric-icon blue">
-
                                 <i class="bi bi-bag-check"></i>
-
                             </div>
-
                         </div>
 
                         <strong id="ventasMes">—</strong>
+                        <p>Operaciones comerciales registradas.</p>
 
-                        <p>Operaciones comerciales</p>
-
-                        <a href="Ventas.html"
-                           class="control-metric-link">
-
+                        <a href="Ventas.html" class="control-metric-link">
                             Consultar ventas
-
-                            <i class="bi bi-arrow-right"></i>
-
                         </a>
 
                     </article>
-
 
                     <article class="control-metric">
 
                         <div class="control-metric-top">
-
-                            <span>STOCK BAJO</span>
-
-                            <div class="control-metric-icon amber">
-
-                                <i class="bi bi-exclamation-triangle"></i>
-
+                            <span>PRODUCTOS REGISTRADOS</span>
+                            <div class="control-metric-icon blue">
+                                <i class="bi bi-box-seam"></i>
                             </div>
-
                         </div>
 
-                        <strong id="totalStockBajo">—</strong>
+                        <strong id="totalProductos">—</strong>
+                        <p>Artículos registrados en el catálogo.</p>
 
-                        <p>Productos que requieren atención</p>
-
-                        <a href="Inventario.html"
-                           class="control-metric-link">
-
-                            Revisar inventario
-
-                            <i class="bi bi-arrow-right"></i>
-
+                        <a href="Inventario.html" class="control-metric-link">
+                            Consultar inventario
                         </a>
 
-                    </article>
 
                 </div>
 
-
-                <!-- GRAFICA Y RADAR OPERATIVO -->
-
                 <div class="control-overview">
 
-                    <section class="panel-card control-chart-card">
+                    <section class="panel-card">
 
                         <div class="resumen-card-header">
 
                             <div>
-
-                                <span class="control-kicker">
-                                    ANÁLISIS COMERCIAL
-                                </span>
-
-                                <h2>Pulso de ventas</h2>
-
-                                <p>
-                                    Ingresos registrados durante
-                                    los últimos siete días.
-                                </p>
-
+                                <span class="control-kicker">ACTIVIDAD COMERCIAL</span>
+                                <h2>Comportamiento de las ventas</h2>
+                                <p>Operaciones de los últimos siete días.</p>
                             </div>
 
                             <span class="control-period">
-
-                                <i class="bi bi-calendar-week"></i>
-
-                                7 días
-
+                                <i class="bi bi-calendar3"></i>
+                                Últimos 7 días
                             </span>
 
                         </div>
 
                         <div class="control-chart-legend">
-
                             <span></span>
-
-                            Ingresos registrados
-
+                            Ingresos por día
                         </div>
 
-
-                        <div id="graficaVentas"
-                             class="grafica-ventas">
-
-                            Consultando ventas...
-
-                        </div>
-
+                        <div class="grafica-ventas" id="graficaVentas"></div>
 
                         <div class="grafica-total">
 
                             <div>
-
-                                <small>INGRESOS SEMANALES</small>
-
+                                <small>TOTAL DEL PERÍODO</small>
                                 <strong id="totalSemana">—</strong>
-
                             </div>
 
-                            <a href="Ventas.html"
-                               class="control-section-link">
-
-                                Ver ventas
-
+                            <a href="Ventas.html" class="control-section-link">
+                                Consultar historial
                                 <i class="bi bi-arrow-up-right"></i>
-
                             </a>
 
                         </div>
 
                     </section>
 
-
                     <section class="panel-card control-radar">
 
                         <div>
-
-                            <span class="control-kicker">
-                                CENTRO DE PRIORIDADES
-                            </span>
-
-                            <h2>Radar operativo.</h2>
-
-                            <p>
-                                Identifica lo que necesita tu atención.
-                            </p>
-
+                            <span class="control-kicker">SEGUIMIENTO</span>
+                            <h2>Estado operativo</h2>
+                            <p>Información que requiere atención administrativa.</p>
                         </div>
 
-
-                        <a href="Solicitudes.html"
-                           class="control-radar-item">
-
-                            <div class="control-radar-icon blue">
-
-                                <i class="bi bi-clipboard-check"></i>
-
-                            </div>
-
-                            <div class="control-radar-text">
-
-                                <span>Solicitudes pendientes</span>
-
-                                <strong id="totalSolicitudes">—</strong>
-
-                            </div>
-
-                            <i class="bi bi-chevron-right"></i>
-
-                        </a>
-
-
-                        <a href="Inventario.html"
-                           class="control-radar-item">
+                        <a href="Inventario.html" class="control-radar-item">
 
                             <div class="control-radar-icon amber">
-
-                                <i class="bi bi-exclamation-circle"></i>
-
+                                <i class="bi bi-exclamation-triangle"></i>
                             </div>
 
                             <div class="control-radar-text">
-
                                 <span>Productos con stock bajo</span>
-
-                                <strong id="radarStockBajo">—</strong>
-
+                                <strong id="totalStockBajo">—</strong>
                             </div>
 
                             <i class="bi bi-chevron-right"></i>
 
                         </a>
 
-
-                        <a href="Inventario.html"
-                           class="control-radar-item">
+                        <a href="Inventario.html" class="control-radar-item">
 
                             <div class="control-radar-icon red">
-
-                                <i class="bi bi-box-seam"></i>
-
+                                <i class="bi bi-box"></i>
                             </div>
 
                             <div class="control-radar-text">
-
                                 <span>Productos agotados</span>
-
                                 <strong id="totalAgotados">—</strong>
-
                             </div>
 
                             <i class="bi bi-chevron-right"></i>
 
                         </a>
 
+                        <a href="Solicitudes.html" class="control-radar-item">
+
+                            <div class="control-radar-icon blue">
+                                <i class="bi bi-clipboard-check"></i>
+                            </div>
+
+                            <div class="control-radar-text">
+                                <span>Solicitudes pendientes</span>
+                                <strong id="totalSolicitudesPendientes">—</strong>
+                            </div>
+
+                            <i class="bi bi-chevron-right"></i>
+
+                        </a>
 
                         <div class="control-radar-note">
-
                             <i class="bi bi-info-circle"></i>
-
                             <p>
-                                Mantén bajo control las existencias
-                                y solicitudes de reposición.
+                                Revisa periódicamente las existencias
+                                y las solicitudes de reposición.
                             </p>
-
                         </div>
 
                     </section>
 
                 </div>
 
-
-                <!-- ORGANIZACION -->
-
                 <div class="control-section-title">
 
                     <div>
-
-                        <span class="control-kicker">
-                            02 / ORGANIZACIÓN
-                        </span>
-
-                        <h2>Personas que impulsan INKORA.</h2>
-
-                        <p>
-                            Clientes, aliados comerciales y equipo.
-                        </p>
-
+                        <span class="control-kicker">ORGANIZACIÓN</span>
+                        <h2>Comunidad empresarial</h2>
+                        <p>Personas y empresas vinculadas a INKORA.</p>
                     </div>
 
                 </div>
-
 
                 <div class="control-people-grid">
 
                     <article class="control-person-card">
 
                         <div class="control-person-icon blue">
-
                             <i class="bi bi-people"></i>
-
                         </div>
 
                         <div>
-
                             <span>Clientes registrados</span>
-
                             <strong id="totalClientes">—</strong>
-
                         </div>
 
-                        <a href="Usuarios.html"
-                           aria-label="Consultar usuarios">
-
+                        <a href="Usuarios.html" aria-label="Consultar clientes">
                             <i class="bi bi-arrow-up-right"></i>
-
                         </a>
 
                     </article>
-
 
                     <article class="control-person-card">
 
                         <div class="control-person-icon purple">
-
-                            <i class="bi bi-truck"></i>
-
+                            <i class="bi bi-buildings"></i>
                         </div>
 
                         <div>
-
-                            <span>Proveedores registrados</span>
-
+                            <span>Proveedores</span>
                             <strong id="totalProveedores">—</strong>
-
                         </div>
 
-                        <a href="Proveedores.html"
-                           aria-label="Consultar proveedores">
-
+                        <a href="Proveedores.html" aria-label="Consultar proveedores">
                             <i class="bi bi-arrow-up-right"></i>
-
                         </a>
 
                     </article>
-
 
                     <article class="control-person-card">
 
                         <div class="control-person-icon green">
-
                             <i class="bi bi-person-badge"></i>
-
                         </div>
 
                         <div>
-
-                            <span>Vendedores registrados</span>
-
+                            <span>Vendedores</span>
                             <strong id="totalVendedores">—</strong>
-
                         </div>
 
-                        <a href="Vendedores.html"
-                           aria-label="Consultar vendedores">
-
+                        <a href="Vendedores.html" aria-label="Consultar vendedores">
                             <i class="bi bi-arrow-up-right"></i>
-
                         </a>
 
                     </article>
 
                 </div>
 
-
-                <!-- ACTIVIDAD DEL NEGOCIO -->
-
-                <div class="control-section-title">
-
-                    <div>
-
-                        <span class="control-kicker">
-                            03 / OPERACIONES
-                        </span>
-
-                        <h2>Actividad del negocio.</h2>
-
-                        <p>
-                            Supervisa la reposición y las existencias.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- SOLICITUDES RECIENTES -->
-
-                <section class="panel-card">
-
-                    <div class="resumen-card-header">
-
-                        <div>
-
-                            <h2>Solicitudes recientes</h2>
-
-                            <p>
-                                Solicitudes enviadas por los proveedores.
-                            </p>
-
-                        </div>
-
-                        <a href="Solicitudes.html"
-                           class="control-section-link">
-
-                            Ver todas
-
-                            <i class="bi bi-arrow-up-right"></i>
-
-                        </a>
-
-                    </div>
-
-
-                    <div class="table-container">
-
-                        <table class="panel-table">
-
-                            <thead>
-
-                                <tr>
-                                    <th>Producto</th>
-                                    <th>Proveedor</th>
-                                    <th>Cantidad</th>
-                                    <th>Fecha</th>
-                                    <th>Estado</th>
-                                </tr>
-
-                            </thead>
-
-                            <tbody id="solicitudesRecientes">
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                </section>
-
-
-                <!-- ALERTAS DE INVENTARIO -->
-
-                <section class="panel-card">
-
-                    <div class="resumen-card-header">
-
-                        <div>
-
-                            <h2>Alertas de inventario</h2>
-
-                            <p>
-                                Productos agotados o próximos
-                                a quedarse sin existencias.
-                            </p>
-
-                        </div>
-
-                        <a href="Inventario.html"
-                           class="control-section-link">
-
-                            Ver inventario
-
-                            <i class="bi bi-arrow-up-right"></i>
-
-                        </a>
-
-                    </div>
-
-                    <div class="table-container">
-
-                        <table class="panel-table">
-
-                            <thead>
-
-                                <tr>
-                                    <th>Producto</th>
-                                    <th>Proveedor</th>
-                                    <th>Stock actual</th>
-                                    <th>Stock mínimo</th>
-                                    <th>Estado</th>
-                                </tr>
-
-                            </thead>
-
-                            <tbody id="alertasInventario">
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                </section>
-
-
-                <!-- ACCESOS DIRECTOS -->
-
                 <section class="control-shortcuts">
 
                     <div>
-
-                        <span class="control-kicker">
-                            ACCIONES ADMINISTRATIVAS
-                        </span>
-
-                        <h2>¿Qué vamos a gestionar?</h2>
-
+                        <span class="control-kicker">HERRAMIENTAS</span>
+                        <h2>Accesos rápidos</h2>
                     </div>
-
 
                     <div class="control-shortcuts-grid">
 
-                        <a href="Usuarios.html">
-
-                            <i class="bi bi-person-gear"></i>
-
-                            <strong>Usuarios</strong>
-
-                            <span>Administrar cuentas</span>
-
+                        <a href="Ventas.html">
+                            <i class="bi bi-bar-chart-line"></i>
+                            <strong>Ventas</strong>
+                            <span>Consultar operaciones</span>
                             <i class="bi bi-arrow-up-right"></i>
-
                         </a>
-
-
-                        <a href="Proveedores.html">
-
-                            <i class="bi bi-buildings"></i>
-
-                            <strong>Proveedores</strong>
-
-                            <span>Gestionar aliados</span>
-
-                            <i class="bi bi-arrow-up-right"></i>
-
-                        </a>
-
 
                         <a href="Inventario.html">
-
                             <i class="bi bi-boxes"></i>
-
                             <strong>Inventario</strong>
-
-                            <span>Consultar productos</span>
-
+                            <span>Controlar existencias</span>
                             <i class="bi bi-arrow-up-right"></i>
-
                         </a>
 
-
                         <a href="Solicitudes.html">
-
                             <i class="bi bi-clipboard-check"></i>
-
                             <strong>Reposición</strong>
-
                             <span>Gestionar solicitudes</span>
-
                             <i class="bi bi-arrow-up-right"></i>
+                        </a>
 
+                        <a href="Perfil.html">
+                            <i class="bi bi-person-gear"></i>
+                            <strong>Mi perfil</strong>
+                            <span>Configurar mi cuenta</span>
+                            <i class="bi bi-arrow-up-right"></i>
                         </a>
 
                     </div>
 
                 </section>
 
-
-                <!-- PIE DE PAGINA -->
-
-                <footer class="panel-footer control-footer">
-
-                    <div>
-
-                        <strong>INKORA.</strong>
-
-                        <span>Business Intelligence</span>
-
-                    </div>
-
-                    <span>
-                        Dirección y gestión empresarial.
-                    </span>
-
-                    <span>
-                        © 2026 INKORA
-                    </span>
-
+                <footer class="panel-footer">
+                    <strong>INKORA</strong>
+                    <span>Panel administrativo</span>
+                    <span>© 2026 INKORA</span>
                 </footer>
 
             </div>
@@ -792,13 +396,9 @@
 
     </div>
 
-
-    <script src="../../Controlador/VistasAdministrador.js?v=3"></script>
-
+    <script src="../../Controlador/VistasAdministrador.js?v=7"></script>
+    <script src="../../Controlador/AdminStudio.js?v=1"></script>
     <script src="../../Controlador/ResumenAdmin.js"></script>
 
-    <script src="../../Controlador/CerrarSesion.js"></script>
-
 </body>
-
 </html>

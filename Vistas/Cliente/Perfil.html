@@ -8,146 +8,311 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Mi perfil | INKORA</title>
+    <title>Mi cuenta | INKORA</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet"
-          href="../../Assets/css/compras.css">
+          href="../../Assets/css/cliente-shopping.css?v=1">
 
 </head>
 
-<body>
 
-    <div class="cliente-layout">
+<body class="inkora-shop">
 
-        <aside class="cliente-sidebar"
-               id="menuCliente">
-        </aside>
+    <header id="shopHeader"></header>
 
-        <main class="cliente-main">
 
-            <header class="cliente-topbar">
+    <main class="contenedor pagina-comercial">
 
-                <strong>Mi perfil</strong>
 
-                <span>Mi cuenta</span>
+        <div class="shop-breadcrumb">
 
-            </header>
+            <a href="Dashboard.html">Inicio</a>
 
-            <div class="cliente-content">
+            <i class="bi bi-chevron-right"></i>
 
-                <div class="cliente-heading">
+            <strong>Mi cuenta</strong>
 
-                    <span>INKORA · MI CUENTA</span>
+        </div>
 
-                    <h1>Mi perfil</h1>
 
-                    <p>Consulta y actualiza tu información personal.</p>
+        <div class="pagina-titulo">
 
-                </div>
+            <span class="shop-kicker">
 
-                <section class="cliente-card">
+                TU ESPACIO PERSONAL
 
-                    <div class="perfil-avatar">
+            </span>
 
-                        <i class="bi bi-person"></i>
+            <h1>Mi cuenta.</h1>
+
+            <p>
+
+                Administra tu información y disfruta
+                de una experiencia de compra personalizada.
+
+            </p>
+
+        </div>
+
+
+        <div class="shop-profile-layout">
+
+
+            <!-- PANEL PERSONAL -->
+
+            <aside class="shop-profile-sidebar">
+
+                <div class="perfil-cliente-cabecera">
+
+                    <i class="bi bi-person-circle"></i>
+
+                    <div>
+
+                        <h2 id="nombrePerfil">
+
+                            Mi perfil
+
+                        </h2>
+
+                        <p id="correoPerfil"></p>
 
                     </div>
 
-                    <h2>Información personal</h2>
+                    <span>
+
+                        <i class="bi bi-person-check"></i>
+
+                        Cliente INKORA
+
+                    </span>
+
+                </div>
+
+
+                <nav class="shop-profile-links"
+                     aria-label="Opciones de mi cuenta">
+
+                    <a href="#informacionPersonal">
+
+                        <i class="bi bi-person-vcard"></i>
+
+                        Información personal
+
+                    </a>
+
+                    <a href="#seguridadCuenta">
+
+                        <i class="bi bi-shield-lock"></i>
+
+                        Seguridad de mi cuenta
+
+                    </a>
+
+                    <a href="Historial.html">
+
+                        <i class="bi bi-bag-check"></i>
+
+                        Mis compras
+
+                    </a>
+
+                    <a href="Carrito.html">
+
+                        <i class="bi bi-bag"></i>
+
+                        Mi carrito
+
+                    </a>
+
+                    <a href="../Home/Privacidad.html">
+
+                        <i class="bi bi-shield-check"></i>
+
+                        Privacidad
+
+                    </a>
+
+                </nav>
+
+
+                <button type="button"
+                        id="btnCerrarSesion"
+                        class="boton-cerrar-sesion">
+
+                    <i class="bi bi-box-arrow-right"></i>
+
+                    Cerrar sesión
+
+                </button>
+
+            </aside>
+
+
+            <!-- FORMULARIOS -->
+
+            <div>
+
+
+                <!-- INFORMACION PERSONAL -->
+
+                <section class="tarjeta-cliente"
+                         id="informacionPersonal">
+
+                    <div class="barra-cliente">
+
+                        <div>
+
+                            <span class="shop-kicker">
+
+                                DATOS DE MI CUENTA
+
+                            </span>
+
+                            <h2>Información personal</h2>
+
+                        </div>
+
+                        <i class="bi bi-person-vcard"></i>
+
+                    </div>
+
 
                     <form id="FormPerfil">
 
-                        <div class="cliente-form">
+                        <div class="campos-cliente">
 
-                            <div class="campo">
+                            <div class="campo-cliente">
 
-                                <label>Nombre</label>
+                                <label for="nombre">
+
+                                    Nombre
+
+                                </label>
 
                                 <input type="text"
                                        id="nombre"
-                                       value="Usuario">
+                                       maxlength="100"
+                                       autocomplete="given-name"
+                                       required>
 
                             </div>
 
-                            <div class="campo">
 
-                                <label>Apellido</label>
+                            <div class="campo-cliente">
+
+                                <label for="apellido">
+
+                                    Apellido
+
+                                </label>
 
                                 <input type="text"
                                        id="apellido"
-                                       value="Prueba">
+                                       maxlength="100"
+                                       autocomplete="family-name"
+                                       required>
 
                             </div>
 
-                            <div class="campo">
 
-                                <label>Correo electrónico</label>
+                            <div class="campo-cliente">
+
+                                <label for="correo">
+
+                                    Correo electrónico
+
+                                </label>
 
                                 <input type="email"
                                        id="correo"
-                                       value="usuario@example.com">
+                                       maxlength="100"
+                                       autocomplete="email"
+                                       required>
 
                             </div>
 
-                            <div class="campo">
 
-                                <label>Teléfono</label>
+                            <div class="campo-cliente">
+
+                                <label for="telefono">
+
+                                    Teléfono
+
+                                </label>
 
                                 <input type="tel"
                                        id="telefono"
-                                       value="3000000000">
+                                       maxlength="30"
+                                       autocomplete="tel">
 
                             </div>
 
-                            <div class="campo">
 
-                                <label>Documento</label>
+                            <div class="campo-cliente">
+
+                                <label for="documento">
+
+                                    <i class="bi bi-lock"></i>
+
+                                    Documento
+
+                                </label>
 
                                 <input type="text"
                                        id="documento"
-                                       value="999000123">
+                                       readonly>
 
                             </div>
 
-                            <div class="campo">
 
-                                <label>Fecha de nacimiento</label>
+                            <div class="campo-cliente">
+
+                                <label for="fecha_nacimiento">
+
+                                    <i class="bi bi-lock"></i>
+
+                                    Fecha de nacimiento
+
+                                </label>
 
                                 <input type="date"
                                        id="fecha_nacimiento"
-                                       value="2000-05-15">
+                                       readonly>
 
                             </div>
 
-                            <div class="campo">
 
-                                <label>Dirección</label>
+                            <div class="campo-cliente campo-completo">
+
+                                <label for="direccion">
+
+                                    Dirección
+
+                                </label>
 
                                 <input type="text"
                                        id="direccion"
-                                       value="Dirección de prueba">
-
-                            </div>
-
-                            <div class="campo">
-
-                                <label>Foto de perfil</label>
-
-                                <input type="file"
-                                       accept=".jpg,.jpeg,.png,.webp">
+                                       maxlength="150"
+                                       autocomplete="street-address">
 
                             </div>
 
                         </div>
 
-                        <button type="button"
-                                class="cliente-btn full"
+
+                        <p id="mensajePerfil"
+                           role="status"></p>
+
+
+                        <button type="submit"
+                                id="btnGuardarPerfil"
+                                class="btn-azul"
                                 disabled>
 
-                            <i class="bi bi-check-circle"></i>
+                            <i class="bi bi-check2"></i>
 
                             Guardar cambios
 
@@ -157,18 +322,176 @@
 
                 </section>
 
-                <footer class="cliente-footer">
-                    © 2026 INKORA
-                </footer>
+
+                <!-- SEGURIDAD -->
+
+                <section class="tarjeta-cliente"
+                         id="seguridadCuenta">
+
+                    <div class="barra-cliente">
+
+                        <div>
+
+                            <span class="shop-kicker">
+
+                                PROTECCIÓN DE CUENTA
+
+                            </span>
+
+                            <h2>Cambiar contraseña</h2>
+
+                        </div>
+
+                        <i class="bi bi-shield-lock"></i>
+
+                    </div>
+
+
+                    <form id="FormContrasena">
+
+                        <div class="campos-cliente">
+
+
+                            <div class="campo-cliente campo-completo">
+
+                                <label for="actual">
+
+                                    Contraseña actual
+
+                                </label>
+
+                                <div class="shop-password-field">
+
+                                    <input type="password"
+                                           id="actual"
+                                           autocomplete="current-password"
+                                           placeholder="Ingresa tu contraseña actual"
+                                           required>
+
+                                    <button type="button"
+                                            data-shop-password="actual"
+                                            aria-label="Mostrar contraseña">
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="campo-cliente">
+
+                                <label for="nueva">
+
+                                    Nueva contraseña
+
+                                </label>
+
+                                <div class="shop-password-field">
+
+                                    <input type="password"
+                                           id="nueva"
+                                           minlength="8"
+                                           maxlength="72"
+                                           autocomplete="new-password"
+                                           placeholder="Mínimo 8 caracteres"
+                                           required>
+
+                                    <button type="button"
+                                            data-shop-password="nueva"
+                                            aria-label="Mostrar contraseña">
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="campo-cliente">
+
+                                <label for="confirmar">
+
+                                    Confirmar contraseña
+
+                                </label>
+
+                                <div class="shop-password-field">
+
+                                    <input type="password"
+                                           id="confirmar"
+                                           minlength="8"
+                                           maxlength="72"
+                                           autocomplete="new-password"
+                                           placeholder="Repite tu contraseña"
+                                           required>
+
+                                    <button type="button"
+                                            data-shop-password="confirmar"
+                                            aria-label="Mostrar contraseña">
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <p class="compra-informacion">
+
+                            <i class="bi bi-info-circle"></i>
+
+                            Utiliza una contraseña única
+                            de al menos ocho caracteres.
+
+                        </p>
+
+
+                        <p id="mensajeContrasena"
+                           role="status"></p>
+
+
+                        <div style="margin-top: 22px;">
+
+                            <button type="submit"
+                                    id="btnContrasena"
+                                    class="btn-azul"
+                                    disabled>
+
+                                <i class="bi bi-shield-check"></i>
+
+                                Actualizar contraseña
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
 
             </div>
 
-        </main>
+        </div>
 
-    </div>
 
-    <script src="../../Controlador/VistasCliente.js"></script>
-    <script src="../../Controlador/CerrarSesion.js"></script>
+    </main>
+
+
+    <footer id="shopFooter"></footer>
+
+
+    <script src="../../Controlador/VistasCliente.js?v=2"></script>
+
+    <script src="../../Controlador/Cliente.js"></script>
 
 </body>
 

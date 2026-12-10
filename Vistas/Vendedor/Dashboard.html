@@ -1,18 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Panel del vendedor | INKORA</title>
+    <title>Punto de venta | INKORA</title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../../Assets/css/vendedor.css">
-
+    <link rel="stylesheet" href="../../Assets/css/Vendedor.css?v=12">
 </head>
 
-<body>
+<body class="inkora-vendedor">
 
     <div class="cliente-layout">
 
@@ -21,26 +18,28 @@
         <main class="cliente-main">
 
             <header class="cliente-topbar">
-
-                <strong>Panel del vendedor</strong>
-
-                <span><i class="bi bi-person-circle"></i> Vendedor</span>
-
+                <strong>Estación comercial</strong>
+                <span>Vendedor</span>
             </header>
 
             <div class="cliente-content">
 
                 <section class="venta-banner">
 
-                    <span>INKORA · GESTIÓN COMERCIAL</span>
+                    <span>TU JORNADA COMERCIAL</span>
 
-                    <h1>¡Bienvenido a tu espacio de ventas!</h1>
+                    <h1>Cada cliente cuenta.</h1>
 
-                    <p>Gestiona tus productos y brinda una excelente atención.</p>
+                    <p>
+                        Encuentra los productos adecuados, organiza
+                        tus ventas y convierte cada atención
+                        en una gran experiencia.
+                    </p>
 
                     <a href="Catalogo.html" class="cliente-btn">
-                        <i class="bi bi-cart-plus"></i>
-                        Nueva venta
+                        <i class="bi bi-plus-circle"></i>
+                        Iniciar nueva venta
+                        <i class="bi bi-arrow-up-right"></i>
                     </a>
 
                 </section>
@@ -48,54 +47,72 @@
                 <div class="venta-grid">
 
                     <article class="venta-indicador">
-                        <i class="bi bi-currency-dollar"></i>
+                        <i class="bi bi-wallet2"></i>
                         <p>Ventas del día</p>
-                        <h2>$450.000</h2>
+                        <h2 id="ventasDia">—</h2>
                     </article>
 
                     <article class="venta-indicador">
                         <i class="bi bi-receipt"></i>
                         <p>Facturas emitidas</p>
-                        <h2>12</h2>
+                        <h2 id="facturasEmitidas">—</h2>
                     </article>
 
                     <article class="venta-indicador">
                         <i class="bi bi-box-seam"></i>
-                        <p>Productos vendidos</p>
-                        <h2>28</h2>
+                        <p>Unidades vendidas</p>
+                        <h2 id="unidadesVendidas">—</h2>
                     </article>
 
                 </div>
 
+                <!-- Los accesos rápidos se generan desde VistaVendedor.js -->
+
                 <section class="cliente-card">
 
-                    <h2>Estado del inventario</h2>
+                    <div class="iv-section-heading">
+                        <div>
+                            <span>DISPONIBILIDAD</span>
+                            <h2>Estado del inventario</h2>
+                        </div>
+
+                        <i class="bi bi-boxes"></i>
+                    </div>
 
                     <div class="resumen-linea">
                         <span>Productos disponibles</span>
-                        <strong>75</strong>
+                        <strong id="productosDisponibles">—</strong>
                     </div>
 
                     <div class="barra-stock">
-                        <span class="barra-disponible"></span>
+                        <span class="barra-disponible"
+                              id="barraDisponibles"
+                              style="width: 0%">
+                        </span>
                     </div>
 
                     <div class="resumen-linea">
                         <span>Productos con stock bajo</span>
-                        <strong>20</strong>
+                        <strong id="productosStockBajo">—</strong>
                     </div>
 
                     <div class="barra-stock">
-                        <span class="barra-bajo"></span>
+                        <span class="barra-bajo"
+                              id="barraStockBajo"
+                              style="width: 0%">
+                        </span>
                     </div>
 
                     <div class="resumen-linea">
                         <span>Productos agotados</span>
-                        <strong>5</strong>
+                        <strong id="productosAgotados">—</strong>
                     </div>
 
                     <div class="barra-stock">
-                        <span class="barra-agotado"></span>
+                        <span class="barra-agotado"
+                              id="barraAgotados"
+                              style="width: 0%">
+                        </span>
                     </div>
 
                     <a href="Stock.html" class="cliente-btn secondary">
@@ -107,7 +124,14 @@
 
                 <section class="cliente-card">
 
-                    <h2>Últimas ventas</h2>
+                    <div class="iv-section-heading">
+                        <div>
+                            <span>ACTIVIDAD COMERCIAL</span>
+                            <h2>Últimas ventas</h2>
+                        </div>
+
+                        <i class="bi bi-clock-history"></i>
+                    </div>
 
                     <div class="venta-tabla-contenedor">
 
@@ -122,34 +146,31 @@
                                 </tr>
                             </thead>
 
-                            <tbody>
-
+                            <tbody id="ventasRecientes">
                                 <tr>
-                                    <td>FAC-001</td>
-                                    <td>Cliente de prueba</td>
-                                    <td>04/12/2026</td>
-                                    <td>$29.000</td>
+                                    <td colspan="4">
+                                        Pendiente de conectar con
+                                        los registros de ventas.
+                                    </td>
                                 </tr>
-
-                                <tr>
-                                    <td>FAC-002</td>
-                                    <td>Cliente de prueba 02</td>
-                                    <td>04/12/2026</td>
-                                    <td>$45.000</td>
-                                </tr>
-
                             </tbody>
 
                         </table>
 
                     </div>
 
+                    <a href="Facturacion.html"
+                       class="cliente-btn secondary full">
+
+                        Consultar facturación
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
                 </section>
 
-                <p class="demo-note">Información de demostración.</p>
-
                 <footer class="cliente-footer">
-                    © 2026 INKORA
+                    INKORA · Punto de venta · 2026
                 </footer>
 
             </div>
@@ -158,8 +179,7 @@
 
     </div>
 
-    <script src="../../Controlador/VistasVendedor.js"></script>
-    <script src="../../Controlador/CerrarSesion.js"></script>
+    <script src="../../Controlador/VistaVendedor.js?v=12"></script>
 
 </body>
 </html>

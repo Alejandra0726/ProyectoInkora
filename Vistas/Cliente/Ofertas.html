@@ -8,161 +8,177 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Ofertas | INKORA</title>
+    <title>Ofertas y oportunidades | INKORA</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet"
-          href="../../Assets/css/compras.css">
+          href="../../Assets/css/cliente-shopping.css?v=1">
 
 </head>
 
-<body>
 
-    <div class="cliente-layout">
+<body class="inkora-shop">
 
-        <aside class="cliente-sidebar"
-               id="menuCliente">
-        </aside>
+    <header id="shopHeader"></header>
 
-        <main class="cliente-main">
 
-            <header class="cliente-topbar">
+    <main class="contenedor pagina-comercial">
 
-                <strong>Ofertas especiales</strong>
 
-                <span>Mi cuenta</span>
+        <div class="shop-breadcrumb">
 
-            </header>
+            <a href="Dashboard.html">Inicio</a>
 
-            <div class="cliente-content">
+            <i class="bi bi-chevron-right"></i>
 
-                <section class="ofertas-banner">
+            <strong>Ofertas</strong>
 
-                    <span>DESCUBRE INKORA</span>
+        </div>
 
-                    <h1>Grandes ideas, mejores precios</h1>
 
-                    <p>
-                        Encuentra artículos para cada momento.
-                    </p>
+        <section class="shop-editorial">
 
-                </section>
+            <div class="shop-editorial-content">
 
-                <div class="ofertas-grid">
+                <span class="shop-kicker">
 
-                    <article class="oferta-card">
+                    OPORTUNIDADES INKORA
 
-                        <img src="../../Assets/img/crayolas-inkora.png"
-                             alt="Crayolas">
+                </span>
 
-                        <div class="oferta-info">
+                <h2>
 
-                            <span class="descuento">
-                                20% OFF
-                            </span>
+                    Más ideas.<br>
 
-                            <h3>Crayolas</h3>
+                    Más posibilidades.
 
-                            <p class="precio-anterior">$15.000</p>
+                </h2>
 
-                            <p class="precio-oferta">$12.000</p>
+                <p>
 
-                            <button type="button"
-                                    class="cliente-btn full"
-                                    disabled>
+                    Descubre nuestras colecciones
+                    y las promociones que se encuentren
+                    disponibles en INKORA.
 
-                                <i class="bi bi-cart-plus"></i>
-
-                                Agregar al carrito
-
-                            </button>
-
-                        </div>
-
-                    </article>
-
-                    <article class="oferta-card">
-
-                        <img src="../../Assets/img/categoria-escolar.webp"
-                             alt="Escolar">
-
-                        <div class="oferta-info">
-
-                            <span class="descuento">
-                                15% OFF
-                            </span>
-
-                            <h3>Cuadernos escolares</h3>
-
-                            <p class="precio-anterior">$10.000</p>
-
-                            <p class="precio-oferta">$8.500</p>
-
-                            <button type="button"
-                                    class="cliente-btn full"
-                                    disabled>
-
-                                <i class="bi bi-cart-plus"></i>
-
-                                Agregar al carrito
-
-                            </button>
-
-                        </div>
-
-                    </article>
-
-                    <article class="oferta-card">
-
-                        <img src="../../Assets/img/categoria-oficina.webp"
-                             alt="Oficina">
-
-                        <div class="oferta-info">
-
-                            <span class="descuento">
-                                25% OFF
-                            </span>
-
-                            <h3>Artículos de oficina</h3>
-
-                            <p class="precio-anterior">$20.000</p>
-
-                            <p class="precio-oferta">$15.000</p>
-
-                            <button type="button"
-                                    class="cliente-btn full"
-                                    disabled>
-
-                                <i class="bi bi-cart-plus"></i>
-
-                                Agregar al carrito
-
-                            </button>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-                <p class="demo-note">
-                    Productos y descuentos ilustrativos.
                 </p>
 
-                <footer class="cliente-footer">
-                    © 2026 INKORA
-                </footer>
+                <a href="Catalogo.html"
+                   class="shop-button shop-button-light">
+
+                    Explorar catálogo
+
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
 
             </div>
 
-        </main>
+            <img src="../../Assets/img/carrusel/regalos.webp"
+                 alt="Colección de productos y regalos">
 
-    </div>
+        </section>
 
-    <script src="../../Controlador/VistasCliente.js"></script>
-    <script src="../../Controlador/CerrarSesion.js"></script>
+
+        <section class="shop-section">
+
+            <div class="tarjeta-cliente ofertas-vacias">
+
+                <i class="bi bi-tag"></i>
+
+                <span class="shop-kicker">
+
+                    PROMOCIONES
+
+                </span>
+
+                <h2>
+
+                    Actualmente no tenemos ofertas activas.
+
+                </h2>
+
+                <p>
+
+                    Mientras tanto, puedes descubrir todos
+                    nuestros productos disponibles y consultar
+                    sus precios actuales.
+
+                </p>
+
+                <a href="Catalogo.html"
+                   class="btn-azul">
+
+                    Ver productos disponibles
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCTOS DISPONIBLES -->
+
+        <section class="shop-section">
+
+            <div class="shop-section-heading">
+
+                <div>
+
+                    <span class="shop-kicker">
+
+                        DESCUBRE ALGO NUEVO
+
+                    </span>
+
+                    <h2>Productos para inspirarte.</h2>
+
+                    <p>
+
+                        Explora una selección del catálogo
+                        a sus precios habituales.
+
+                    </p>
+
+                </div>
+
+                <a href="Catalogo.html"
+                   class="shop-text-link">
+
+                    Ver todos
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <p id="mensajeDestacados"
+               role="status"></p>
+
+
+            <div class="shop-product-grid"
+                 id="productosDestacados">
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <footer id="shopFooter"></footer>
+
+
+    <script src="../../Controlador/VistasCliente.js?v=2"></script>
+
+    <script src="../../Controlador/Catalogo.js?v=2"></script>
 
 </body>
 

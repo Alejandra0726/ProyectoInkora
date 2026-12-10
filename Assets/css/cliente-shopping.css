@@ -1,0 +1,4200 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* =====================================================
+   INKORA
+   SISTEMA VISUAL COMERCIAL
+===================================================== */
+
+body.inkora-shop {
+    --navy: #14243d;
+    --night: #101e34;
+    --blue: #315d98;
+    --blue-light: #e8eef7;
+    --background: #f5f7fa;
+    --white: #ffffff;
+    --text: #17263b;
+    --muted: #69788d;
+    --border: #dfe5ed;
+    --danger: #a53f50;
+    --shadow: 0 12px 35px rgba(20, 36, 61, .08);
+
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--white);
+    color: var(--text);
+
+    font-family: "DM Sans", "Segoe UI", sans-serif;
+    font-size: 14px;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+.inkora-shop *,
+.inkora-shop *::before,
+.inkora-shop *::after {
+    box-sizing: border-box;
+}
+
+.inkora-shop h1,
+.inkora-shop h2,
+.inkora-shop h3,
+.inkora-shop p {
+    margin: 0;
+}
+
+.inkora-shop h1,
+.inkora-shop h2,
+.inkora-shop h3 {
+    font-family: "Manrope", "Segoe UI", sans-serif;
+}
+
+.inkora-shop a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.inkora-shop img {
+    display: block;
+    max-width: 100%;
+}
+
+.inkora-shop button,
+.inkora-shop input,
+.inkora-shop select {
+    font: inherit;
+}
+
+.inkora-shop button {
+    cursor: pointer;
+}
+
+.inkora-shop button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.inkora-shop [hidden] {
+    display: none !important;
+}
+
+.inkora-shop :focus-visible {
+    outline: 3px solid #8bade2;
+    outline-offset: 3px;
+}
+
+.inkora-shop ::selection {
+    background: var(--blue);
+    color: white;
+}
+
+.inkora-shop .contenedor {
+    width: min(1500px, calc(100% - 72px));
+    margin-inline: auto;
+}
+
+.inkora-shop main {
+    min-width: 0;
+}
+
+.inkora-shop section[id] {
+    scroll-margin-top: 160px;
+}
+
+
+/* =====================================================
+   ELIMINAR FRANJA SUPERIOR
+===================================================== */
+
+body.inkora-shop .shop-announcement {
+    display: none !important;
+}
+
+
+/* =====================================================
+   ENCABEZADO COMERCIAL
+===================================================== */
+
+.inkora-shop .shop-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+
+    background: rgba(255, 255, 255, .97);
+
+    border-bottom: 1px solid var(--border);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow: 0 4px 25px rgba(20, 36, 61, .04);
+}
+
+.inkora-shop .shop-header-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: min(1600px, calc(100% - 72px));
+
+    min-height: 92px;
+
+    gap: 28px;
+}
+
+
+/* =====================================================
+   LOGOTIPO
+===================================================== */
+
+.inkora-shop .shop-brand {
+    display: inline-flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 11px;
+
+    transition: opacity .25s ease;
+}
+
+.inkora-shop .shop-brand:hover {
+    opacity: .8;
+}
+
+.inkora-shop .shop-brand img {
+    width: 49px;
+    height: 49px;
+
+    object-fit: contain;
+}
+
+.inkora-shop .shop-brand strong {
+    color: var(--navy);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1.6px;
+}
+
+
+/* =====================================================
+   BUSCADOR SUPERIOR
+===================================================== */
+
+.inkora-shop .shop-search {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 650px;
+
+    min-height: 49px;
+
+    padding: 5px 6px 5px 18px;
+
+    background: #f0f3f7;
+
+    border: 1px solid transparent;
+    border-radius: 40px;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.inkora-shop .shop-search:focus-within {
+    background: white;
+
+    border-color: #9bb5d8;
+
+    box-shadow: 0 0 0 4px rgba(49, 93, 152, .07);
+}
+
+.inkora-shop .shop-search > i {
+    flex-shrink: 0;
+
+    color: var(--muted);
+
+    font-size: 18px;
+}
+
+.inkora-shop .shop-search input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 0;
+
+    background: transparent;
+    color: var(--text);
+
+    border: none;
+    outline: none;
+
+    font-size: 13px;
+}
+
+.inkora-shop .shop-search input:focus-visible {
+    outline: none;
+}
+
+.inkora-shop .shop-search button {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    background: var(--navy);
+    color: white;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 17px;
+
+    transition:
+        background .25s ease,
+        transform .25s ease;
+}
+
+.inkora-shop .shop-search button:hover {
+    background: var(--blue);
+
+    transform: rotate(-8deg);
+}
+
+
+/* =====================================================
+   ACCESOS SUPERIORES
+===================================================== */
+
+body.inkora-shop .shop-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-shrink: 0;
+
+    gap: 11px;
+}
+
+body.inkora-shop .shop-header-actions a,
+body.inkora-shop .shop-header-actions button {
+    white-space: nowrap;
+
+    text-decoration: none;
+}
+
+
+/* =====================================================
+   MI CUENTA
+===================================================== */
+
+body.inkora-shop .shop-access-account {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-height: 58px;
+
+    padding: 8px 14px 8px 9px;
+
+    background: #f5f7fa;
+    color: var(--navy);
+
+    border: 1px solid #e0e6ef;
+    border-radius: 13px;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+body.inkora-shop .shop-access-account:hover {
+    background: #eaf0f8;
+
+    border-color: #aec4e1;
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow);
+}
+
+body.inkora-shop .shop-account-avatar {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 39px;
+    height: 39px;
+
+    background: #e1eaf7;
+    color: var(--blue);
+
+    border-radius: 50%;
+
+    transition:
+        background .25s ease,
+        color .25s ease;
+}
+
+body.inkora-shop .shop-account-avatar i {
+    font-size: 22px;
+    line-height: 1;
+}
+
+body.inkora-shop .shop-access-account:hover .shop-account-avatar {
+    background: var(--navy);
+    color: white;
+}
+
+body.inkora-shop .shop-access-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    gap: 4px;
+
+    min-width: 0;
+}
+
+body.inkora-shop .shop-access-text small {
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+body.inkora-shop .shop-access-text strong {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+body.inkora-shop .shop-access-account small {
+    color: var(--muted);
+}
+
+body.inkora-shop .shop-access-account strong {
+    color: var(--navy);
+}
+
+body.inkora-shop .shop-access-arrow {
+    color: #8495ac;
+
+    font-size: 11px;
+
+    transition: transform .25s ease;
+}
+
+body.inkora-shop .shop-access-account:hover .shop-access-arrow {
+    transform: translateX(3px);
+}
+
+
+/* =====================================================
+   CARRITO SUPERIOR
+===================================================== */
+
+body.inkora-shop .shop-access-cart {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 11px;
+
+    min-height: 58px;
+
+    padding: 10px 15px;
+
+    background: var(--navy);
+    color: white;
+
+    border: 1px solid var(--navy);
+    border-radius: 13px;
+
+    box-shadow: 0 5px 15px rgba(20, 36, 61, .09);
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+body.inkora-shop .shop-access-cart:hover {
+    background: var(--blue);
+
+    border-color: var(--blue);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 9px 25px rgba(49, 93, 152, .2);
+}
+
+body.inkora-shop .shop-access-cart .shop-cart-icon {
+    display: grid;
+    place-items: center;
+
+    width: 29px;
+    height: 35px;
+
+    flex-shrink: 0;
+}
+
+body.inkora-shop .shop-access-cart .shop-cart-icon i {
+    color: white;
+
+    font-size: 26px;
+
+    transition: transform .25s ease;
+}
+
+body.inkora-shop .shop-access-cart:hover .shop-cart-icon i {
+    transform: translateY(-2px);
+}
+
+body.inkora-shop .shop-access-cart small {
+    color: #b5c9e4;
+}
+
+body.inkora-shop .shop-access-cart strong {
+    color: white;
+}
+
+
+/* CONTADOR DEL CARRITO */
+
+body.inkora-shop .shop-access-cart #shopCantidadCarrito {
+    position: static;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 27px;
+    height: 27px;
+
+    padding: 0 7px;
+
+    margin-left: 2px;
+
+    background: white;
+    color: var(--navy);
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+
+/* =====================================================
+   CERRAR SESION SUPERIOR
+===================================================== */
+
+body.inkora-shop #shopCerrarSesion {
+    appearance: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 58px;
+
+    padding: 12px 16px;
+
+    background: #fff2f4;
+    color: var(--danger);
+
+    border: 1px solid #eed3d9;
+    border-radius: 13px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+body.inkora-shop #shopCerrarSesion i {
+    font-size: 19px;
+
+    transition: transform .25s ease;
+}
+
+body.inkora-shop #shopCerrarSesion:hover {
+    background: var(--danger);
+    color: white;
+
+    border-color: var(--danger);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(165, 63, 80, .15);
+}
+
+body.inkora-shop #shopCerrarSesion:hover i {
+    transform: translateX(3px);
+}
+
+body.inkora-shop #shopCerrarSesion:active {
+    transform: scale(.97);
+}
+
+
+/* =====================================================
+   MENU DE NAVEGACION
+===================================================== */
+
+.inkora-shop .shop-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(20px, 3.5vw, 48px);
+
+    min-height: 49px;
+
+    border-top: 1px solid #edf0f4;
+}
+
+.inkora-shop .shop-navigation a {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 15px 0;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: color .25s ease;
+}
+
+.inkora-shop .shop-navigation a:hover,
+.inkora-shop .shop-navigation a.active {
+    color: var(--blue);
+}
+
+.inkora-shop .shop-navigation a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    right: 50%;
+    bottom: 0;
+
+    height: 2px;
+
+    background: var(--blue);
+
+    transition:
+        left .25s ease,
+        right .25s ease;
+}
+
+.inkora-shop .shop-navigation a:hover::after,
+.inkora-shop .shop-navigation a.active::after {
+    left: 0;
+    right: 0;
+}
+
+.inkora-shop .shop-menu-toggle {
+    display: none;
+
+    background: transparent;
+    color: var(--navy);
+
+    border: none;
+
+    font-size: 25px;
+}
+
+
+/* =====================================================
+   BOTONES GENERALES
+===================================================== */
+
+.inkora-shop .shop-button,
+.inkora-shop .btn-azul {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 46px;
+
+    padding: 13px 23px;
+
+    background: var(--navy);
+    color: white;
+
+    border: 1px solid transparent;
+    border-radius: 35px;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    text-align: center;
+
+    transition:
+        background .25s ease,
+        color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.inkora-shop .shop-button:hover,
+.inkora-shop .btn-azul:hover:not(:disabled) {
+    background: var(--blue);
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow);
+}
+
+.inkora-shop .shop-button:active,
+.inkora-shop .btn-azul:active:not(:disabled) {
+    transform: scale(.98);
+}
+
+.inkora-shop .shop-button-light {
+    background: white;
+    color: var(--navy);
+}
+
+.inkora-shop .shop-button-light:hover {
+    background: #dce8fa;
+    color: var(--navy);
+}
+
+.inkora-shop .shop-button-outline {
+    background: white;
+    color: var(--navy);
+
+    border-color: var(--border);
+}
+
+.inkora-shop .shop-button-outline:hover {
+    background: var(--blue-light);
+    color: var(--blue);
+
+    border-color: #bdcee5;
+}
+
+
+/* =====================================================
+   PAGINA PRINCIPAL
+===================================================== */
+
+.inkora-shop .shop-home {
+    width: 100%;
+    flex: 1;
+}
+
+
+/* =====================================================
+   CARRUSEL PRINCIPAL
+===================================================== */
+
+.inkora-shop .shop-hero {
+    position: relative;
+
+    width: min(1560px, calc(100% - 48px));
+
+    margin: 24px auto;
+
+    background: #e8eef7;
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    isolation: isolate;
+}
+
+.inkora-shop .shop-slide {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.1fr);
+
+    align-items: stretch;
+
+    min-height: 460px;
+
+    animation: shopFade .6s ease;
+}
+
+@keyframes shopFade {
+    from {
+        opacity: .4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.inkora-shop .shop-slide-content {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: clamp(35px, 5vw, 75px);
+}
+
+.inkora-shop .shop-slide-label {
+    display: block;
+
+    margin-bottom: 20px;
+
+    color: var(--blue);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.inkora-shop .shop-slide h1,
+.inkora-shop .shop-slide h2 {
+    max-width: 650px;
+
+    color: var(--navy);
+
+    font-size: clamp(38px, 4.6vw, 69px);
+    font-weight: 800;
+
+    letter-spacing: -.055em;
+    line-height: 1.04;
+}
+
+.inkora-shop .shop-slide-content p {
+    max-width: 460px;
+
+    margin-top: 22px;
+
+    color: #52657f;
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.inkora-shop .shop-slide-content .shop-button {
+    margin-top: 28px;
+
+    padding: 15px 26px;
+}
+
+.inkora-shop .shop-slide-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 460px;
+
+    padding: 20px 35px 35px 10px;
+
+    overflow: hidden;
+}
+
+.inkora-shop .shop-slide-image img {
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+    max-height: 470px;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+.inkora-shop .shop-slide.dark {
+    background: linear-gradient(
+        125deg,
+        #101e34,
+        #29486f
+    );
+}
+
+.inkora-shop .shop-slide.dark h2 {
+    color: white;
+}
+
+.inkora-shop .shop-slide.dark p {
+    color: #c4d3e9;
+}
+
+.inkora-shop .shop-slide.dark .shop-slide-label {
+    color: #a7c7fa;
+}
+
+.inkora-shop .shop-slide.soft {
+    background: #e9eef5;
+}
+
+
+/* =====================================================
+   CONTROLES DEL CARRUSEL
+===================================================== */
+
+.inkora-shop .shop-carousel-controls {
+    position: absolute;
+
+    left: 50%;
+    bottom: 15px;
+
+    z-index: 5;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 7px 12px;
+
+    background: rgba(255, 255, 255, .94);
+
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 40px;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 5px 20px rgba(20, 36, 61, .08);
+}
+
+.inkora-shop .shop-carousel-controls button {
+    display: grid;
+    place-items: center;
+
+    width: 27px;
+    height: 27px;
+
+    padding: 0;
+
+    background: transparent;
+    color: var(--navy);
+
+    border: none;
+    border-radius: 50%;
+}
+
+.inkora-shop .shop-carousel-controls button:hover {
+    background: #e1e9f5;
+}
+
+.inkora-shop .shop-carousel-controls .shop-dot {
+    width: 8px;
+    height: 8px;
+
+    background: #aab8cc;
+
+    transition:
+        width .25s ease,
+        background .25s ease;
+}
+
+.inkora-shop .shop-carousel-controls .shop-dot.active {
+    width: 24px;
+
+    background: var(--blue);
+
+    border-radius: 10px;
+}
+
+
+/* =====================================================
+   BENEFICIOS COMERCIALES
+===================================================== */
+
+.inkora-shop .shop-benefits {
+    background: white;
+    color: var(--navy);
+
+    border-block: 1px solid var(--border);
+}
+
+.inkora-shop .shop-benefit-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    padding-block: 23px;
+}
+
+.inkora-shop .shop-benefit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    padding: 7px 18px;
+
+    border-right: 1px solid var(--border);
+}
+
+.inkora-shop .shop-benefit:last-child {
+    border-right: none;
+}
+
+.inkora-shop .shop-benefit > i {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    background: #edf2f9;
+    color: var(--blue);
+
+    border-radius: 14px;
+
+    font-size: 22px;
+}
+
+.inkora-shop .shop-benefit strong {
+    display: block;
+
+    color: var(--navy);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.inkora-shop .shop-benefit small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   SECCIONES Y TITULOS
+===================================================== */
+
+.inkora-shop .shop-section {
+    padding-block: clamp(30px, 4.5vw, 58px);
+}
+
+.inkora-shop .shop-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 26px;
+}
+
+.inkora-shop .shop-kicker {
+    display: block;
+
+    margin-bottom: 11px;
+
+    color: var(--blue);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.inkora-shop .shop-section-heading h2 {
+    color: var(--navy);
+
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+}
+
+.inkora-shop .shop-section-heading p {
+    margin-top: 10px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.inkora-shop .shop-text-link {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 9px;
+
+    flex-shrink: 0;
+
+    padding-bottom: 4px;
+
+    color: var(--blue);
+
+    border-bottom: 1px solid transparent;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+        gap .25s ease,
+        border-color .25s ease;
+}
+
+.inkora-shop .shop-text-link:hover {
+    gap: 13px;
+
+    border-color: var(--blue);
+}
+
+
+/* =====================================================
+   CATEGORIAS COMERCIALES
+===================================================== */
+
+.inkora-shop .shop-categories {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 20px;
+}
+
+.inkora-shop .shop-category {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    background: #f5f7fa;
+
+    border: 1px solid #e0e6ee;
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+.inkora-shop .shop-category:hover {
+    transform: translateY(-6px);
+
+    border-color: #adc3df;
+
+    box-shadow: 0 18px 40px rgba(20, 36, 61, .09);
+}
+
+
+/* IMAGENES COMPLETAS */
+
+.inkora-shop .shop-category > img {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 250px;
+
+    padding: 20px;
+
+    background: #edf1f7;
+
+    object-fit: contain;
+    object-position: center;
+
+    transition: transform .4s ease;
+}
+
+.inkora-shop .shop-category:hover > img {
+    transform: scale(1.035);
+}
+
+.inkora-shop .shop-category:nth-child(1) > img {
+    background: #e8eff8;
+}
+
+.inkora-shop .shop-category:nth-child(2) > img {
+    background: #edf0f4;
+}
+
+.inkora-shop .shop-category:nth-child(3) > img {
+    background: #e7edf5;
+}
+
+.inkora-shop .shop-category:nth-child(4) > img {
+    background: #e3ebf6;
+}
+
+
+/* TEXTOS DE CATEGORIAS */
+
+.inkora-shop .shop-category-content {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 1;
+
+    gap: 12px;
+
+    min-height: 112px;
+
+    padding: 22px 18px;
+
+    background: white;
+    color: var(--navy);
+
+    border-top: 1px solid var(--border);
+}
+
+.inkora-shop .shop-category-content > div {
+    min-width: 0;
+}
+
+.inkora-shop .shop-category-content small {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: var(--blue);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.15px;
+}
+
+.inkora-shop .shop-category-content h3 {
+    color: var(--navy);
+
+    font-size: clamp(18px, 1.6vw, 25px);
+    font-weight: 800;
+
+    letter-spacing: -.7px;
+    line-height: 1.3;
+}
+
+.inkora-shop .shop-category-arrow {
+    display: grid;
+    place-items: center;
+
+    width: 39px;
+    height: 39px;
+
+    flex-shrink: 0;
+
+    background: #edf2f9;
+    color: var(--navy);
+
+    border: 1px solid #dce5f0;
+    border-radius: 50%;
+
+    font-size: 17px;
+
+    transition:
+        background .25s ease,
+        color .25s ease,
+        transform .25s ease;
+}
+
+.inkora-shop .shop-category:hover .shop-category-arrow {
+    background: var(--navy);
+    color: white;
+
+    border-color: var(--navy);
+
+    transform: rotate(8deg);
+}
+
+
+/* =====================================================
+   PRODUCTOS Y CATALOGO
+===================================================== */
+
+.inkora-shop .productos-grid,
+.inkora-shop .shop-product-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 21px;
+}
+
+.inkora-shop .producto-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    background: white;
+
+    border: 1px solid #e0e6ee;
+    border-radius: 17px;
+
+    overflow: hidden;
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.inkora-shop .producto-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #b8cce5;
+
+    box-shadow: 0 16px 35px rgba(20, 36, 61, .08);
+}
+
+
+/* FOTOGRAFIA DEL PRODUCTO */
+
+.inkora-shop .producto-imagen {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 235px;
+
+    padding: 20px;
+
+    background: #f7f8fa;
+
+    overflow: hidden;
+}
+
+.inkora-shop .producto-imagen img {
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    transition: transform .4s ease;
+}
+
+.inkora-shop .producto-card:hover .producto-imagen img {
+    transform: scale(1.06);
+}
+
+.inkora-shop .producto-imagen > i {
+    color: #acbcd0;
+
+    font-size: 50px;
+}
+
+
+/* INFORMACION COMERCIAL */
+
+.inkora-shop .producto-informacion {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    background: white;
+    color: var(--text);
+
+    border-top: 1px solid #edf0f4;
+}
+
+.inkora-shop .producto-categoria {
+    color: var(--blue);
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .8px;
+
+    text-transform: uppercase;
+}
+
+.inkora-shop .producto-nombre {
+    min-height: 44px;
+
+    color: var(--navy);
+
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.inkora-shop .producto-descripcion {
+    display: -webkit-box;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    min-height: 40px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.65;
+
+    overflow: hidden;
+}
+
+.inkora-shop .producto-precio {
+    margin-top: auto;
+
+    padding-top: 8px;
+
+    color: var(--navy);
+
+    font-size: clamp(21px, 2vw, 27px);
+    font-weight: 800;
+
+    letter-spacing: -.9px;
+    line-height: 1.3;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.inkora-shop .producto-stock,
+.inkora-shop .stock-disponible,
+.inkora-shop .stock-agotado {
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.inkora-shop .stock-disponible {
+    color: #28724e;
+}
+
+.inkora-shop .stock-agotado {
+    color: #ad4052;
+}
+
+.inkora-shop .stock-disponible::before,
+.inkora-shop .stock-agotado::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 6px;
+    height: 6px;
+
+    margin-right: 6px;
+
+    background: currentColor;
+
+    border-radius: 50%;
+}
+
+
+/* BOTON AGREGAR AL CARRITO */
+
+.inkora-shop .producto-boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    width: 100%;
+    min-height: 44px;
+
+    margin-top: 5px;
+
+    padding: 12px;
+
+    background: var(--navy);
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 650;
+
+    transition:
+        background .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.inkora-shop .producto-boton i {
+    font-size: 16px;
+}
+
+.inkora-shop .producto-boton:hover:not(:disabled) {
+    background: var(--blue);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 18px rgba(49, 93, 152, .18);
+}
+
+.inkora-shop .producto-boton:active:not(:disabled) {
+    transform: scale(.98);
+}
+
+.inkora-shop .producto-boton:disabled {
+    background: #e5eaf1;
+    color: #8290a4;
+
+    opacity: 1;
+}
+
+
+/* =====================================================
+   PORTADA EDITORIAL
+===================================================== */
+
+.inkora-shop .shop-editorial {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    min-height: 330px;
+
+    background: linear-gradient(
+        125deg,
+        #101e34,
+        #294568
+    );
+
+    color: white;
+
+    border-radius: 23px;
+
+    overflow: hidden;
+}
+
+.inkora-shop .shop-editorial-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    padding: clamp(30px, 4vw, 60px);
+}
+
+.inkora-shop .shop-editorial-content .shop-kicker {
+    color: #a8c5ef;
+}
+
+.inkora-shop .shop-editorial-content h2 {
+    color: white;
+
+    font-size: clamp(30px, 3.5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1.7px;
+    line-height: 1.12;
+}
+
+.inkora-shop .shop-editorial-content p {
+    margin-top: 17px;
+
+    color: #c1d1e8;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.inkora-shop .shop-editorial-content .shop-button {
+    margin-top: 25px;
+}
+
+.inkora-shop .shop-editorial > img {
+    width: 100%;
+    height: 330px;
+
+    padding: 24px;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* =====================================================
+   MARCAS Y PROVEEDORES
+===================================================== */
+
+.inkora-shop .shop-brand-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    max-width: 850px;
+
+    margin-inline: auto;
+}
+
+.inkora-shop .shop-brand-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 21px;
+
+    min-height: 175px;
+
+    padding: 25px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+.inkora-shop .shop-brand-card:hover {
+    transform: translateY(-4px);
+
+    border-color: #b2c7e1;
+
+    box-shadow: var(--shadow);
+}
+
+.inkora-shop .shop-brand-card img {
+    width: 155px;
+    height: 65px;
+
+    object-fit: contain;
+
+    transition: transform .25s ease;
+}
+
+.inkora-shop .shop-brand-card:hover img {
+    transform: scale(1.06);
+}
+
+.inkora-shop .shop-brand-card span {
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   AREA PERSONAL DEL DASHBOARD
+===================================================== */
+
+.inkora-shop .shop-account-strip {
+    background: #f3f6fa;
+
+    border-top: 1px solid #e7edf5;
+}
+
+.inkora-shop .shop-account-strip h2 {
+    color: var(--navy);
+
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.inkora-shop .indicadores-cliente {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-block: 25px;
+}
+
+.inkora-shop .indicadores-cliente .tarjeta-cliente {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    min-height: 175px;
+
+    margin: 0;
+
+    padding: 23px;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.inkora-shop .indicadores-cliente .tarjeta-cliente:hover {
+    transform: translateY(-4px);
+
+    border-color: #b2c7e1;
+
+    box-shadow: var(--shadow);
+}
+
+.inkora-shop .indicadores-cliente .tarjeta-cliente > i {
+    display: grid;
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    background: var(--blue-light);
+    color: var(--blue);
+
+    border-radius: 12px;
+
+    font-size: 22px;
+}
+
+.inkora-shop .indicadores-cliente strong {
+    color: var(--navy);
+
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.inkora-shop .indicadores-cliente a {
+    color: var(--blue);
+
+    font-size: 12px;
+    font-weight: 650;
+}
+
+
+/* =====================================================
+   PAGINAS SECUNDARIAS
+===================================================== */
+
+.inkora-shop .pagina-comercial {
+    flex: 1;
+
+    min-width: 0;
+
+    padding-block: 32px 65px;
+}
+
+.inkora-shop .shop-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.inkora-shop .shop-breadcrumb a:hover {
+    color: var(--blue);
+}
+
+.inkora-shop .shop-breadcrumb strong {
+    color: var(--navy);
+
+    font-weight: 700;
+}
+
+.inkora-shop .pagina-titulo {
+    margin-bottom: 30px;
+}
+
+.inkora-shop .pagina-titulo h1 {
+    color: var(--navy);
+
+    font-size: clamp(35px, 4vw, 55px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+.inkora-shop .pagina-titulo p {
+    margin-top: 14px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   PORTADA DEL CATALOGO
+===================================================== */
+
+.inkora-shop .shop-catalog-banner {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    min-height: 270px;
+
+    margin-bottom: 28px;
+
+    background: #e8eef7;
+
+    border-radius: 21px;
+
+    overflow: hidden;
+}
+
+.inkora-shop .shop-catalog-banner > div {
+    padding: 35px 40px;
+}
+
+.inkora-shop .shop-catalog-banner .pagina-titulo {
+    margin: 0;
+}
+
+.inkora-shop .shop-catalog-banner img {
+    width: 100%;
+    height: 290px;
+
+    padding: 22px;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* =====================================================
+   TARJETAS GENERALES
+===================================================== */
+
+.inkora-shop .tarjeta-cliente {
+    min-width: 0;
+
+    padding: 26px;
+
+    margin-bottom: 24px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    box-shadow: 0 7px 25px rgba(20, 36, 61, .025);
+}
+
+.inkora-shop .tarjeta-cliente h2 {
+    color: var(--navy);
+
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.inkora-shop .tarjeta-cliente > p {
+    margin-block: 12px;
+
+    color: var(--muted);
+
+    line-height: 1.7;
+}
+
+.inkora-shop .barra-cliente {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.inkora-shop .barra-cliente input {
+    flex: 1;
+
+    max-width: 550px;
+}
+
+
+/* =====================================================
+   FORMULARIOS Y CAMPOS
+===================================================== */
+
+.inkora-shop input,
+.inkora-shop select {
+    min-width: 0;
+}
+
+.inkora-shop .campos-cliente {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-block: 24px;
+}
+
+.inkora-shop .campo-cliente {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    min-width: 0;
+}
+
+.inkora-shop .campo-cliente label {
+    color: var(--navy);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.inkora-shop .campo-cliente input,
+.inkora-shop .campo-cliente select,
+.inkora-shop .barra-cliente input,
+.inkora-shop .nuevos-filtros input,
+.inkora-shop .nuevos-filtros select {
+    width: 100%;
+
+    min-height: 46px;
+
+    padding: 12px 14px;
+
+    background: #f7f9fb;
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    outline: none;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.inkora-shop .campo-cliente input:focus,
+.inkora-shop .campo-cliente select:focus,
+.inkora-shop .barra-cliente input:focus,
+.inkora-shop .nuevos-filtros input:focus,
+.inkora-shop .nuevos-filtros select:focus {
+    background: white;
+
+    border-color: #7195c4;
+
+    box-shadow: 0 0 0 4px rgba(49, 93, 152, .07);
+}
+
+.inkora-shop .campo-cliente input[readonly] {
+    background: #edf1f5;
+
+    color: var(--muted);
+}
+
+.inkora-shop .campo-completo {
+    grid-column: 1 / -1;
+}
+
+
+/* =====================================================
+   FILTROS DEL CATALOGO
+===================================================== */
+
+.inkora-shop .nuevos-filtros {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(210px, .35fr);
+
+    gap: 16px;
+
+    padding: 15px;
+
+    background: #f5f7fa;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.inkora-shop .tarjeta-cliente:has(#buscarProducto) {
+    padding: 24px;
+
+    margin-bottom: 33px;
+}
+
+.inkora-shop .tarjeta-cliente:has(#buscarProducto) .campos-cliente {
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-top: 18px;
+    margin-bottom: 0;
+}
+
+.inkora-shop .tarjeta-cliente:has(#buscarProducto) .campo-completo {
+    grid-column: auto;
+}
+
+.inkora-shop #buscarProducto {
+    width: 100%;
+
+    padding-inline: 18px;
+
+    background: #f4f6f9;
+
+    border-radius: 30px;
+}
+
+.inkora-shop .tarjeta-cliente:has(#buscarProducto) select {
+    background: white;
+
+    font-size: 13px;
+}
+
+.inkora-shop .shop-filter-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.inkora-shop .shop-catalog-search {
+    position: relative;
+}
+
+.inkora-shop .shop-catalog-search > i {
+    position: absolute;
+
+    top: 50%;
+    left: 15px;
+
+    transform: translateY(-50%);
+
+    color: var(--muted);
+}
+
+.inkora-shop .shop-catalog-search #buscarProducto {
+    padding-left: 40px;
+}
+
+.inkora-shop #cantidadProductos {
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+.inkora-shop .nota-demo {
+    margin-block: 22px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   CARRITO DE COMPRAS
+===================================================== */
+
+.inkora-shop .nuevo-carrito {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.75fr)
+        minmax(300px, 1fr);
+
+    align-items: start;
+
+    gap: 25px;
+}
+
+.inkora-shop .nuevo-carrito > section {
+    min-width: 0;
+}
+
+.inkora-shop #cantidadProductosCarrito {
+    margin-bottom: 18px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+.inkora-shop #listaCarrito {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.inkora-shop .nuevo-carrito-item {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        125px
+        minmax(0, 1fr)
+        auto;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 18px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.inkora-shop .nuevo-carrito-item:hover {
+    border-color: #b4c8e2;
+
+    box-shadow: var(--shadow);
+}
+
+.inkora-shop .imagen-carrito {
+    width: 125px;
+    height: 125px;
+
+    padding: 13px;
+
+    background: #f4f6f9;
+
+    border-radius: 11px;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+.inkora-shop .nuevo-carrito-info {
+    min-width: 0;
+}
+
+.inkora-shop .nombre-carrito {
+    color: var(--navy);
+
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+}
+
+.inkora-shop .categoria-carrito {
+    margin-top: 6px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.inkora-shop .precio-carrito {
+    margin-top: 10px;
+
+    color: var(--navy);
+
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.inkora-shop .subtotal-producto {
+    color: var(--navy);
+
+    font-size: 19px;
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* CANTIDAD DE PRODUCTOS */
+
+.inkora-shop .nueva-cantidad {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 15px;
+
+    padding: 4px;
+
+    background: #f1f4f8;
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+}
+
+.inkora-shop .nueva-cantidad button {
+    display: grid;
+    place-items: center;
+
+    width: 29px;
+    height: 29px;
+
+    padding: 0;
+
+    background: white;
+    color: var(--navy);
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 16px;
+
+    transition:
+        background .25s ease,
+        color .25s ease;
+}
+
+.inkora-shop .nueva-cantidad button:hover:not(:disabled) {
+    background: var(--navy);
+    color: white;
+}
+
+.inkora-shop .cantidad-actual {
+    min-width: 18px;
+
+    color: var(--navy);
+
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* ELIMINAR PRODUCTO */
+
+.inkora-shop .carrito-eliminar {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    margin-left: 10px;
+
+    padding: 8px;
+
+    background: transparent;
+    color: var(--danger);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    transition: background .25s ease;
+}
+
+.inkora-shop .carrito-eliminar:hover {
+    background: #fbecef;
+}
+
+.inkora-shop .carrito-advertencia {
+    margin-top: 9px;
+
+    color: var(--danger);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   RESUMEN DE COMPRA
+===================================================== */
+
+.inkora-shop .nuevo-resumen {
+    position: sticky;
+
+    top: 160px;
+
+    min-width: 0;
+
+    padding: 28px;
+
+    background: #f4f7fb;
+
+    border: 1px solid #dce5ef;
+    border-radius: 20px;
+}
+
+.inkora-shop .nuevo-resumen h2 {
+    margin-bottom: 25px;
+
+    color: var(--navy);
+
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.inkora-shop .resumen-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-block: 13px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+.inkora-shop .resumen-fila strong {
+    color: var(--navy);
+}
+
+.inkora-shop .resumen-total-nuevo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding-block: 23px;
+
+    margin-block: 10px 20px;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    color: var(--navy);
+}
+
+.inkora-shop .resumen-total-nuevo strong {
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: -.9px;
+}
+
+.inkora-shop #btnContinuar {
+    width: 100%;
+
+    min-height: 51px;
+
+    margin-top: 20px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.inkora-shop .compra-informacion {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 17px;
+
+    padding: 13px;
+
+    background: #e8eef7;
+    color: #45617f;
+
+    border: 1px solid #e0e7f0;
+    border-radius: 10px;
+
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.inkora-shop .compra-informacion i {
+    flex-shrink: 0;
+}
+
+.inkora-shop .carrito-vacio {
+    padding: 45px 20px;
+
+    background: #f4f7fb;
+    color: var(--muted);
+
+    border-radius: 16px;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   COMPRA REALIZADA
+===================================================== */
+
+.inkora-shop .compra-realizada {
+    margin-top: 30px;
+
+    padding: 40px 25px;
+
+    background: #eaf5ee;
+    color: #246345;
+
+    border: 1px solid #cce6d6;
+    border-radius: 18px;
+
+    text-align: center;
+}
+
+.inkora-shop .compra-realizada > i {
+    display: block;
+
+    margin-bottom: 15px;
+
+    font-size: 48px;
+}
+
+.inkora-shop .compra-realizada h2 {
+    margin-bottom: 15px;
+
+    font-size: 29px;
+}
+
+.inkora-shop .compra-realizada p {
+    margin-block: 10px;
+}
+
+.inkora-shop .compra-realizada .btn-azul {
+    margin-top: 20px;
+}
+
+
+/* =====================================================
+   HISTORIAL Y TABLAS
+===================================================== */
+
+.inkora-shop .tabla-cliente {
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    scrollbar-width: thin;
+}
+
+.inkora-shop .tabla-cliente table {
+    width: 100%;
+    min-width: 600px;
+
+    border-collapse: collapse;
+}
+
+.inkora-shop .tabla-cliente th {
+    padding: 17px;
+
+    background: #edf2f8;
+    color: #64748b;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .7px;
+
+    text-align: left;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+.inkora-shop .tabla-cliente td {
+    padding: 17px;
+
+    color: var(--navy);
+
+    border-bottom: 1px solid #e8edf3;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.inkora-shop .tabla-cliente tbody tr {
+    transition: background .2s ease;
+}
+
+.inkora-shop .tabla-cliente tbody tr:hover {
+    background: #f5f8fc;
+}
+
+.inkora-shop .tabla-cliente tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.inkora-shop .tabla-cliente td[colspan] {
+    padding: 30px;
+
+    color: var(--muted);
+
+    text-align: center;
+}
+
+.inkora-shop .tabla-cliente .btn-azul {
+    min-height: 34px;
+
+    padding: 8px 14px;
+
+    font-size: 11px;
+}
+
+.inkora-shop .total-detalle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 20px;
+
+    padding: 22px;
+
+    background: var(--blue-light);
+
+    border-radius: 12px;
+}
+
+.inkora-shop .total-detalle strong {
+    color: var(--navy);
+
+    font-size: 27px;
+    font-weight: 800;
+}
+
+
+/* =====================================================
+   PERFIL DEL CLIENTE
+===================================================== */
+
+.inkora-shop .shop-profile-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(250px, .65fr)
+        minmax(0, 1.5fr);
+
+    align-items: start;
+
+    gap: 24px;
+}
+
+.inkora-shop .shop-profile-layout > div,
+.inkora-shop .shop-profile-sidebar {
+    min-width: 0;
+}
+
+.inkora-shop .perfil-cliente-cabecera {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 18px;
+
+    margin-bottom: 20px;
+
+    padding: 28px;
+
+    background: linear-gradient(
+        140deg,
+        #14243d,
+        #315d98
+    );
+
+    color: white;
+
+    border-radius: 18px;
+}
+
+.inkora-shop .perfil-cliente-cabecera > i {
+    display: grid;
+    place-items: center;
+
+    width: 65px;
+    height: 65px;
+
+    background: rgba(255, 255, 255, .09);
+    color: #e3edfc;
+
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 18px;
+
+    font-size: 35px;
+}
+
+.inkora-shop .perfil-cliente-cabecera h2 {
+    color: white;
+
+    font-size: 25px;
+
+    overflow-wrap: anywhere;
+}
+
+.inkora-shop .perfil-cliente-cabecera p {
+    margin-top: 8px;
+
+    color: #ccd9ed;
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* NAVEGACION DEL PERFIL */
+
+.inkora-shop .shop-profile-links {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    margin-bottom: 22px;
+
+    padding: 12px;
+
+    background: #f5f7fa;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.inkora-shop .shop-profile-links a {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px 10px;
+
+    color: var(--navy);
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    transition:
+        background .25s ease,
+        padding-left .25s ease;
+}
+
+.inkora-shop .shop-profile-links a:hover {
+    padding-left: 15px;
+
+    background: var(--blue-light);
+}
+
+
+/* CONTRASEÑAS */
+
+.inkora-shop .shop-password-field {
+    position: relative;
+}
+
+.inkora-shop .shop-password-field input {
+    padding-right: 45px;
+}
+
+.inkora-shop .shop-password-field button {
+    position: absolute;
+
+    top: 50%;
+    right: 8px;
+
+    transform: translateY(-50%);
+
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    background: transparent;
+    color: var(--muted);
+
+    border: none;
+    border-radius: 7px;
+}
+
+.inkora-shop .shop-password-field button:hover {
+    background: var(--blue-light);
+}
+
+
+/* CERRAR SESION DESDE EL PERFIL */
+
+.inkora-shop .boton-cerrar-sesion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 11px;
+
+    width: 100%;
+
+    min-height: 49px;
+
+    padding: 14px 18px;
+
+    background: #fff0f2;
+    color: var(--danger);
+
+    border: 1px solid #edcfd6;
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        transform .25s ease;
+}
+
+.inkora-shop .boton-cerrar-sesion > i {
+    font-size: 18px;
+}
+
+.inkora-shop .boton-cerrar-sesion:hover {
+    background: #f9dfe4;
+
+    border-color: #dda9b4;
+
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   OFERTAS
+===================================================== */
+
+.inkora-shop .ofertas-vacias {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 50px 25px;
+
+    text-align: center;
+}
+
+.inkora-shop .ofertas-vacias > i {
+    display: grid;
+    place-items: center;
+
+    width: 85px;
+    height: 85px;
+
+    margin-bottom: 23px;
+
+    background: var(--blue-light);
+    color: var(--blue);
+
+    border-radius: 25px;
+
+    font-size: 37px;
+}
+
+.inkora-shop .ofertas-vacias p {
+    max-width: 550px;
+}
+
+.inkora-shop .ofertas-vacias .btn-azul {
+    margin-top: 15px;
+}
+
+
+/* =====================================================
+   MENSAJES DEL SISTEMA
+===================================================== */
+
+.inkora-shop [role="status"]:empty {
+    display: none;
+}
+
+.inkora-shop [role="status"]:not(:empty) {
+    margin-block: 18px;
+
+    padding: 14px 17px;
+
+    background: #edf2f9;
+    color: var(--navy);
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   NOTIFICACION DE PRODUCTO AGREGADO
+===================================================== */
+
+.inkora-shop .shop-toast {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    z-index: 150;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    width: min(370px, calc(100% - 40px));
+
+    padding: 18px;
+
+    background: var(--navy);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 15px;
+
+    box-shadow: 0 15px 40px rgba(20, 36, 61, .2);
+
+    animation: shopToastEntrada .25s ease;
+}
+
+.inkora-shop .shop-toast > i {
+    color: #a1dfc3;
+
+    font-size: 25px;
+}
+
+.inkora-shop .shop-toast span {
+    flex: 1;
+
+    font-size: 13px;
+}
+
+.inkora-shop .shop-toast a {
+    color: #c5dbff;
+
+    font-size: 12px;
+    font-weight: 650;
+
+    white-space: nowrap;
+}
+
+.inkora-shop .shop-toast a:hover {
+    color: white;
+
+    text-decoration: underline;
+}
+
+@keyframes shopToastEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   VENTANA DE CERRAR SESION
+===================================================== */
+
+.inkora-shop .shop-logout-dialog {
+    position: fixed;
+
+    inset: 0;
+
+    width: min(470px, calc(100% - 32px));
+    max-height: 90dvh;
+
+    margin: auto;
+
+    padding: 0;
+
+    background: white;
+    color: var(--navy);
+
+    border: 1px solid #e1e7ef;
+    border-radius: 23px;
+
+    box-shadow: 0 25px 90px rgba(16, 30, 52, .25);
+
+    overflow: auto;
+}
+
+.inkora-shop .shop-logout-dialog:not([open]) {
+    display: none;
+}
+
+.inkora-shop .shop-logout-dialog[open] {
+    animation: shopLogoutEntrada .25s ease;
+}
+
+.inkora-shop .shop-logout-dialog::backdrop {
+    background: rgba(16, 30, 52, .5);
+
+    backdrop-filter: blur(5px);
+}
+
+@keyframes shopLogoutEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.inkora-shop .shop-logout-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 35px;
+
+    text-align: center;
+}
+
+.inkora-shop .shop-logout-symbol {
+    display: grid;
+    place-items: center;
+
+    width: 73px;
+    height: 73px;
+
+    margin-bottom: 23px;
+
+    background: #fcebed;
+    color: var(--danger);
+
+    border: 1px solid #f1d4da;
+    border-radius: 22px;
+}
+
+.inkora-shop .shop-logout-symbol > i {
+    font-size: 31px;
+    line-height: 1;
+}
+
+.inkora-shop .shop-logout-content h2 {
+    color: var(--navy);
+
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.25;
+}
+
+.inkora-shop .shop-logout-content > p {
+    max-width: 340px;
+
+    margin-top: 14px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* BOTONES DEL DIALOGO */
+
+.inkora-shop .shop-logout-buttons {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 11px;
+
+    width: 100%;
+
+    margin-top: 28px;
+}
+
+.inkora-shop .shop-logout-cancel,
+.inkora-shop .shop-logout-confirm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 47px;
+
+    padding: 13px 15px;
+
+    border-radius: 11px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease;
+}
+
+.inkora-shop .shop-logout-cancel {
+    background: #f1f4f8;
+    color: var(--navy);
+
+    border: 1px solid var(--border);
+}
+
+.inkora-shop .shop-logout-cancel:hover:not(:disabled) {
+    background: var(--blue-light);
+
+    border-color: #c4d4e9;
+}
+
+.inkora-shop .shop-logout-confirm {
+    background: var(--danger);
+    color: white;
+
+    border: 1px solid var(--danger);
+}
+
+.inkora-shop .shop-logout-confirm:hover:not(:disabled) {
+    background: #8e3041;
+
+    border-color: #8e3041;
+}
+
+.inkora-shop .shop-logout-confirm > i {
+    font-size: 16px;
+}
+
+.inkora-shop .shop-logout-error:empty {
+    display: none;
+}
+
+.inkora-shop .shop-logout-content .shop-logout-error:not(:empty) {
+    width: 100%;
+
+    margin-top: 17px;
+
+    padding: 12px;
+
+    background: #fcebed;
+    color: var(--danger);
+
+    border: 1px solid #f1d4da;
+    border-radius: 9px;
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.inkora-shop .shop-logout-spinner {
+    display: inline-block;
+
+    animation: shopGirar 1s linear infinite;
+}
+
+@keyframes shopGirar {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =====================================================
+   FOOTER COMERCIAL
+===================================================== */
+
+.inkora-shop .shop-footer {
+    margin-top: auto;
+
+    background: var(--night);
+    color: #b5c7df;
+}
+
+.inkora-shop .shop-footer-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        repeat(3, minmax(0, 1fr));
+
+    gap: 38px;
+
+    padding-block: 48px;
+}
+
+.inkora-shop .shop-footer-brand {
+    color: white;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 35px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.inkora-shop .shop-footer-grid p {
+    max-width: 310px;
+
+    margin-top: 15px;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.inkora-shop .shop-footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+.inkora-shop .shop-footer-column h3 {
+    margin-bottom: 7px;
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.inkora-shop .shop-footer-column a {
+    color: #b5c7df;
+
+    font-size: 12px;
+
+    transition:
+        color .25s ease,
+        transform .25s ease;
+}
+
+.inkora-shop .shop-footer-column a:hover {
+    color: white;
+
+    transform: translateX(4px);
+}
+
+.inkora-shop .shop-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 18px;
+
+    padding-block: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, .1);
+
+    font-size: 11px;
+}
+
+
+/* CERRAR SESION EN EL FOOTER */
+
+.inkora-shop .shop-footer-logout {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-top: 5px;
+
+    padding: 8px 11px;
+
+    background: rgba(255, 255, 255, .035);
+    color: #efb6c0;
+
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition:
+        background .25s ease,
+        color .25s ease,
+        border-color .25s ease;
+}
+
+.inkora-shop .shop-footer-logout > i {
+    font-size: 15px;
+}
+
+.inkora-shop .shop-footer-logout:hover {
+    background: rgba(165, 63, 80, .2);
+    color: white;
+
+    border-color: rgba(220, 142, 155, .3);
+}
+
+
+/* =====================================================
+   PANTALLAS GRANDES
+===================================================== */
+
+@media (min-width: 1600px) {
+
+    .inkora-shop .shop-header-main {
+        gap: 35px;
+    }
+
+    .inkora-shop .shop-search {
+        max-width: 700px;
+    }
+
+    .inkora-shop .shop-access-account,
+    .inkora-shop .shop-access-cart {
+        padding-inline: 17px;
+    }
+
+}
+
+
+/* =====================================================
+   PORTATILES
+===================================================== */
+
+@media (max-width: 1250px) {
+
+    .inkora-shop .contenedor {
+        width: calc(100% - 48px);
+    }
+
+    .inkora-shop .shop-header-main {
+        width: calc(100% - 40px);
+
+        gap: 17px;
+    }
+
+    body.inkora-shop .shop-header-actions {
+        gap: 8px;
+    }
+
+    body.inkora-shop .shop-access-account {
+        gap: 8px;
+
+        padding: 8px 10px;
+    }
+
+    body.inkora-shop .shop-access-cart {
+        gap: 9px;
+
+        padding: 10px 12px;
+    }
+
+    body.inkora-shop #shopCerrarSesion {
+        padding: 10px 12px;
+
+        font-size: 11px;
+    }
+
+    body.inkora-shop .shop-access-arrow {
+        display: none;
+    }
+
+    .inkora-shop .shop-brand strong {
+        font-size: 25px;
+    }
+
+    .inkora-shop .shop-brand img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .inkora-shop .shop-categories {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+
+    .inkora-shop .shop-category > img {
+        height: 255px;
+    }
+
+    .inkora-shop .shop-category-content h3 {
+        font-size: 23px;
+    }
+
+    .inkora-shop .productos-grid,
+    .inkora-shop .shop-product-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .inkora-shop .shop-slide {
+        min-height: 400px;
+    }
+
+    .inkora-shop .shop-slide-image {
+        min-height: 400px;
+    }
+
+    .inkora-shop .shop-slide-image img {
+        max-height: 400px;
+    }
+
+}
+
+
+/* =====================================================
+   TABLETAS
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .inkora-shop .shop-header-main {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            auto;
+
+        gap: 13px;
+
+        min-height: 0;
+
+        padding-block: 14px;
+    }
+
+    .inkora-shop .shop-brand {
+        grid-column: 1;
+        grid-row: 1;
+
+        justify-self: start;
+    }
+
+    body.inkora-shop .shop-header-actions {
+        grid-column: 2;
+        grid-row: 1;
+
+        justify-self: end;
+    }
+
+    .inkora-shop .shop-search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        width: 100%;
+        max-width: none;
+    }
+
+    body.inkora-shop .shop-access-account,
+    body.inkora-shop .shop-access-cart,
+    body.inkora-shop #shopCerrarSesion {
+        min-height: 51px;
+    }
+
+    body.inkora-shop .shop-account-avatar {
+        width: 33px;
+        height: 33px;
+    }
+
+    body.inkora-shop .shop-account-avatar i {
+        font-size: 19px;
+    }
+
+    .inkora-shop .shop-navigation {
+        justify-content: flex-start;
+
+        gap: 25px;
+
+        overflow-x: auto;
+    }
+
+    .inkora-shop .shop-hero {
+        width: calc(100% - 32px);
+
+        margin-block: 16px;
+    }
+
+    .inkora-shop .shop-slide-content {
+        padding: 30px;
+    }
+
+    .inkora-shop .shop-slide h1,
+    .inkora-shop .shop-slide h2 {
+        font-size: 43px;
+    }
+
+    .inkora-shop .shop-slide-image {
+        padding: 15px;
+    }
+
+    .inkora-shop .shop-category > img {
+        height: 230px;
+    }
+
+    .inkora-shop .producto-imagen {
+        height: 205px;
+    }
+
+    .inkora-shop .producto-informacion {
+        padding: 16px;
+    }
+
+    .inkora-shop .nuevo-carrito,
+    .inkora-shop .shop-profile-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .inkora-shop .nuevo-resumen {
+        position: static;
+    }
+
+    .inkora-shop .tarjeta-cliente:has(#buscarProducto) .campos-cliente {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .inkora-shop .tarjeta-cliente:has(#buscarProducto) .campo-completo {
+        grid-column: 1 / -1;
+    }
+
+    .inkora-shop .shop-filter-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .inkora-shop .shop-benefit small {
+        display: none;
+    }
+
+    .inkora-shop .shop-footer-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =====================================================
+   CELULARES
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .inkora-shop .contenedor {
+        width: calc(100% - 30px);
+    }
+
+    .inkora-shop .shop-header-main {
+        display: grid;
+
+        grid-template-columns:
+            auto
+            minmax(0, 1fr);
+
+        width: calc(100% - 30px);
+
+        gap: 11px;
+
+        padding-block: 12px;
+    }
+
+    .inkora-shop .shop-menu-toggle {
+        display: grid;
+        place-items: center;
+
+        grid-column: 1;
+        grid-row: 1;
+
+        width: 38px;
+        height: 38px;
+
+        padding: 0;
+
+        background: #f0f3f7;
+        color: var(--navy);
+
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+
+        font-size: 24px;
+    }
+
+    .inkora-shop .shop-brand {
+        grid-column: 2;
+        grid-row: 1;
+
+        justify-self: start;
+
+        gap: 8px;
+    }
+
+    .inkora-shop .shop-brand img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .inkora-shop .shop-brand strong {
+        font-size: 24px;
+    }
+
+    .inkora-shop .shop-search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        min-height: 44px;
+    }
+
+    .inkora-shop .shop-search input {
+        font-size: 12px;
+    }
+
+    .inkora-shop .shop-search button {
+        width: 33px;
+        height: 33px;
+    }
+
+
+    /* ACCESOS SUPERIORES EN CELULAR */
+
+    body.inkora-shop .shop-header-actions {
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        grid-column: 1 / -1;
+        grid-row: 3;
+
+        width: 100%;
+
+        gap: 8px;
+    }
+
+    body.inkora-shop .shop-access-account,
+    body.inkora-shop .shop-access-cart,
+    body.inkora-shop #shopCerrarSesion {
+        flex-direction: column;
+
+        justify-content: center;
+
+        width: 100%;
+        min-width: 0;
+        min-height: 65px;
+
+        gap: 5px;
+
+        padding: 8px 5px;
+
+        border-radius: 11px;
+    }
+
+    body.inkora-shop .shop-account-avatar {
+        width: 28px;
+        height: 28px;
+    }
+
+    body.inkora-shop .shop-account-avatar i {
+        font-size: 18px;
+    }
+
+    body.inkora-shop .shop-access-text small {
+        display: none;
+    }
+
+    body.inkora-shop .shop-access-text strong {
+        font-size: 11px;
+    }
+
+    body.inkora-shop .shop-access-cart .shop-cart-icon {
+        width: 24px;
+        height: 26px;
+    }
+
+    body.inkora-shop .shop-access-cart .shop-cart-icon i {
+        font-size: 23px;
+    }
+
+    body.inkora-shop .shop-access-cart #shopCantidadCarrito {
+        position: absolute;
+
+        top: 6px;
+        right: 7px;
+
+        min-width: 20px;
+        height: 20px;
+
+        margin: 0;
+
+        padding: 0 5px;
+
+        font-size: 10px;
+    }
+
+    body.inkora-shop #shopCerrarSesion {
+        font-size: 11px;
+    }
+
+    body.inkora-shop #shopCerrarSesion i {
+        font-size: 23px;
+    }
+
+
+    /* MENU MOVIL */
+
+    .inkora-shop .shop-navigation {
+        display: none;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+
+        max-height: 45dvh;
+
+        padding: 10px 15px;
+
+        overflow-y: auto;
+    }
+
+    .inkora-shop .shop-navigation.open {
+        display: flex;
+    }
+
+    .inkora-shop .shop-navigation a {
+        padding: 13px 8px;
+
+        border-bottom: 1px solid #edf1f6;
+    }
+
+    .inkora-shop .shop-navigation a::after {
+        display: none;
+    }
+
+
+    /* CARRUSEL MOVIL */
+
+    .inkora-shop .shop-hero {
+        width: calc(100% - 24px);
+
+        margin: 14px auto;
+
+        border-radius: 17px;
+    }
+
+    .inkora-shop .shop-slide {
+        grid-template-columns: 1fr;
+
+        min-height: 0;
+    }
+
+    .inkora-shop .shop-slide-content {
+        padding: 30px 23px 15px;
+    }
+
+    .inkora-shop .shop-slide h1,
+    .inkora-shop .shop-slide h2 {
+        font-size: 39px;
+
+        letter-spacing: -1.9px;
+    }
+
+    .inkora-shop .shop-slide-label {
+        margin-bottom: 15px;
+    }
+
+    .inkora-shop .shop-slide-content p {
+        margin-top: 15px;
+
+        font-size: 13px;
+    }
+
+    .inkora-shop .shop-slide-content .shop-button {
+        margin-top: 20px;
+    }
+
+    .inkora-shop .shop-slide-image {
+        min-height: 0;
+        height: 260px;
+
+        padding: 12px 22px 45px;
+    }
+
+    .inkora-shop .shop-slide-image img {
+        width: 100%;
+        height: 100%;
+
+        min-height: 0;
+
+        object-fit: contain;
+    }
+
+    .inkora-shop .shop-carousel-controls {
+        bottom: 10px;
+    }
+
+
+    /* BENEFICIOS */
+
+    .inkora-shop .shop-benefit-grid {
+        padding-block: 15px;
+    }
+
+    .inkora-shop .shop-benefit {
+        flex-direction: column;
+
+        gap: 8px;
+
+        padding: 7px;
+
+        text-align: center;
+    }
+
+    .inkora-shop .shop-benefit > i {
+        width: 35px;
+        height: 35px;
+
+        border-radius: 10px;
+
+        font-size: 18px;
+    }
+
+    .inkora-shop .shop-benefit strong {
+        font-size: 10px;
+    }
+
+
+    /* SECCIONES */
+
+    .inkora-shop .shop-section {
+        padding-block: 30px;
+    }
+
+    .inkora-shop .shop-section-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+
+        gap: 13px;
+
+        margin-bottom: 20px;
+    }
+
+    .inkora-shop .shop-section-heading h2 {
+        font-size: 29px;
+
+        letter-spacing: -1px;
+    }
+
+    .inkora-shop .shop-section-heading p {
+        font-size: 12px;
+    }
+
+
+    /* CATEGORIAS */
+
+    .inkora-shop .shop-categories {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .inkora-shop .shop-category {
+        border-radius: 13px;
+    }
+
+    .inkora-shop .shop-category > img {
+        height: 165px;
+
+        padding: 10px;
+    }
+
+    .inkora-shop .shop-category-content {
+        min-height: 76px;
+
+        gap: 6px;
+
+        padding: 13px 10px;
+    }
+
+    .inkora-shop .shop-category-content small {
+        display: none;
+    }
+
+    .inkora-shop .shop-category-content h3 {
+        font-size: 17px;
+
+        letter-spacing: -.5px;
+    }
+
+    .inkora-shop .shop-category-arrow {
+        width: 29px;
+        height: 29px;
+
+        font-size: 13px;
+    }
+
+
+    /* PRODUCTOS */
+
+    .inkora-shop .productos-grid,
+    .inkora-shop .shop-product-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .inkora-shop .producto-card {
+        border-radius: 13px;
+    }
+
+    .inkora-shop .producto-imagen {
+        height: 165px;
+
+        padding: 12px;
+    }
+
+    .inkora-shop .producto-informacion {
+        gap: 9px;
+
+        padding: 13px;
+    }
+
+    .inkora-shop .producto-nombre {
+        min-height: 40px;
+
+        font-size: 13px;
+    }
+
+    .inkora-shop .producto-categoria {
+        font-size: 8px;
+
+        letter-spacing: .4px;
+    }
+
+    .inkora-shop .producto-descripcion {
+        min-height: 35px;
+
+        font-size: 11px;
+    }
+
+    .inkora-shop .producto-precio {
+        font-size: 20px;
+    }
+
+    .inkora-shop .producto-boton {
+        min-height: 40px;
+
+        gap: 5px;
+
+        padding: 8px;
+
+        font-size: 10px;
+    }
+
+    .inkora-shop .producto-boton i {
+        font-size: 13px;
+    }
+
+    .inkora-shop .stock-disponible,
+    .inkora-shop .stock-agotado {
+        font-size: 10px;
+    }
+
+
+    /* PORTADAS */
+
+    .inkora-shop .shop-editorial,
+    .inkora-shop .shop-catalog-banner {
+        grid-template-columns: 1fr;
+    }
+
+    .inkora-shop .shop-editorial-content {
+        padding: 28px 23px;
+    }
+
+    .inkora-shop .shop-editorial > img {
+        height: 240px;
+
+        padding: 15px;
+    }
+
+    .inkora-shop .shop-catalog-banner > div {
+        padding: 28px 22px 15px;
+    }
+
+    .inkora-shop .shop-catalog-banner img {
+        height: 220px;
+
+        padding: 15px 20px;
+    }
+
+
+    /* PAGINAS SECUNDARIAS */
+
+    .inkora-shop .pagina-comercial {
+        padding-block: 25px 45px;
+    }
+
+    .inkora-shop .pagina-titulo h1 {
+        font-size: 35px;
+
+        letter-spacing: -1.3px;
+    }
+
+    .inkora-shop .tarjeta-cliente {
+        padding: 18px 15px;
+
+        border-radius: 13px;
+    }
+
+
+    /* FILTROS */
+
+    .inkora-shop .tarjeta-cliente:has(#buscarProducto) {
+        padding: 18px 15px;
+    }
+
+    .inkora-shop .tarjeta-cliente:has(#buscarProducto) .campos-cliente {
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+    }
+
+    .inkora-shop .tarjeta-cliente:has(#buscarProducto) .campo-completo {
+        grid-column: auto;
+    }
+
+    .inkora-shop .shop-filter-grid,
+    .inkora-shop .nuevos-filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .inkora-shop .barra-cliente {
+        align-items: stretch;
+    }
+
+    .inkora-shop .barra-cliente input {
+        flex: 1 1 100%;
+    }
+
+
+    /* CARRITO */
+
+    .inkora-shop .nuevo-carrito-item {
+        grid-template-columns:
+            78px
+            minmax(0, 1fr);
+
+        gap: 12px;
+
+        padding: 13px;
+    }
+
+    .inkora-shop .imagen-carrito {
+        width: 78px;
+        height: 95px;
+
+        padding: 8px;
+    }
+
+    .inkora-shop .subtotal-producto {
+        grid-column: 2;
+
+        font-size: 17px;
+    }
+
+    .inkora-shop .nuevo-resumen {
+        padding: 22px;
+    }
+
+
+    /* PERFIL */
+
+    .inkora-shop .campos-cliente {
+        grid-template-columns: 1fr;
+    }
+
+    .inkora-shop .indicadores-cliente {
+        grid-template-columns: 1fr;
+
+        gap: 13px;
+    }
+
+
+    /* MARCAS */
+
+    .inkora-shop .shop-brand-grid {
+        gap: 12px;
+    }
+
+    .inkora-shop .shop-brand-card {
+        min-height: 130px;
+
+        padding: 17px;
+    }
+
+    .inkora-shop .shop-brand-card img {
+        width: 120px;
+        height: 50px;
+    }
+
+
+    /* DIALOGO DE CIERRE */
+
+    .inkora-shop .shop-logout-content {
+        padding: 28px 22px;
+    }
+
+    .inkora-shop .shop-logout-content h2 {
+        font-size: 24px;
+    }
+
+    .inkora-shop .shop-logout-content > p {
+        font-size: 12px;
+    }
+
+    .inkora-shop .shop-logout-buttons {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* FOOTER */
+
+    .inkora-shop .shop-footer-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 25px;
+
+        padding-block: 32px;
+    }
+
+    .inkora-shop .shop-footer-grid > div:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .inkora-shop .shop-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+
+/* =====================================================
+   CELULARES PEQUEÑOS
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .inkora-shop .shop-header-main {
+        width: calc(100% - 24px);
+    }
+
+    .inkora-shop .shop-brand strong {
+        font-size: 21px;
+    }
+
+    .inkora-shop .shop-slide h1,
+    .inkora-shop .shop-slide h2 {
+        font-size: 34px;
+    }
+
+    .inkora-shop .shop-category > img {
+        height: 140px;
+    }
+
+    .inkora-shop .shop-category-content h3 {
+        font-size: 15px;
+    }
+
+    .inkora-shop .producto-imagen {
+        height: 145px;
+    }
+
+    .inkora-shop .producto-informacion {
+        padding: 10px;
+    }
+
+    .inkora-shop .producto-precio {
+        font-size: 17px;
+    }
+
+    body.inkora-shop .shop-access-text strong,
+    body.inkora-shop #shopCerrarSesion {
+        font-size: 10px;
+    }
+
+}
+
+
+/* =====================================================
+   DISPOSITIVOS SIN CURSOR
+===================================================== */
+
+@media (hover: none) {
+
+    .inkora-shop .shop-category:hover,
+    .inkora-shop .producto-card:hover,
+    .inkora-shop .shop-brand-card:hover,
+    .inkora-shop .shop-access-account:hover,
+    .inkora-shop .shop-access-cart:hover,
+    .inkora-shop #shopCerrarSesion:hover {
+        transform: none;
+    }
+
+    .inkora-shop .shop-category:hover > img,
+    .inkora-shop .producto-card:hover .producto-imagen img {
+        transform: none;
+    }
+
+}
+
+
+/* =====================================================
+   ACCESIBILIDAD
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .inkora-shop *,
+    .inkora-shop *::before,
+    .inkora-shop *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+/* =====================================================
+   FIN DEL SISTEMA VISUAL COMERCIAL INKORA
+===================================================== */

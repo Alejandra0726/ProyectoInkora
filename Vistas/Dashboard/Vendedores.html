@@ -7,12 +7,11 @@
 
     <title>Vendedores | INKORA Studio</title>
 
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../../Assets/css/administrador.css">
     <link rel="stylesheet" href="../../Assets/css/admin-control.css?v=4">
-    <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=1">
+    <link rel="stylesheet" href="../../Assets/css/admin-studio.css?v=5">
+    <link rel="stylesheet" href="../../Assets/css/admin-refinado.css?v=2">
 </head>
 
 <body class="administrador">
@@ -21,96 +20,35 @@
 
         <aside class="panel-sidebar" id="menuAdministrador"></aside>
 
-        <main class="panel-main">
+                    </div>
 
             <header class="panel-topbar">
-
-                <strong>Equipo comercial</strong>
-
-                <span>
-                    <i class="bi bi-person-circle"></i>
-                    Administrador
-                </span>
-
+                <strong>Gestión de vendedores</strong>
+                <span>Administrador</span>
             </header>
 
             <div class="panel-content">
 
-                <section class="control-hero">
-
-                    <div class="control-hero-content">
-
-                        <span class="control-hero-label">
-                            <span></span>
-                            STUDIO / 07 — TALENTO COMERCIAL
-                        </span>
-
-                        <h1>El talento que<br>nos hace crecer.</h1>
-
-                        <p>
-                            Administra el equipo comercial y las cuentas
-                            que impulsan las ventas de INKORA.
-                        </p>
-
-                        <div class="control-hero-actions">
-
-                            <a href="#directorioVendedores"
-                               class="control-white-button">
-                                Explorar equipo
-                                <i class="bi bi-arrow-down"></i>
-                            </a>
-
-                            <a href="Ventas.html"
-                               class="control-outline-button">
-                                Consultar ventas
-                                <i class="bi bi-arrow-up-right"></i>
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <div class="control-hero-art" aria-hidden="true">
-
-                        <div class="control-orbit orbit-one"></div>
-                        <div class="control-orbit orbit-two"></div>
-                        <div class="control-orbit orbit-three"></div>
-
-                        <div class="control-art-center">
-                            <i class="bi bi-person-badge"></i>
-                            <strong>EQUIPO</strong>
-                            <span>INKORA STUDIO</span>
-                        </div>
-
-                        <div class="control-art-icon art-sales">
-                            <i class="bi bi-graph-up-arrow"></i>
-                        </div>
-
-                        <div class="control-art-icon art-stock">
-                            <i class="bi bi-person-check"></i>
-                        </div>
-
-                        <div class="control-art-icon art-users">
-                            <i class="bi bi-bag-check"></i>
-                        </div>
-
-                    </div>
-
-                </section>
-
-                <div class="control-section-title">
+                <div class="studio-heading">
 
                     <div>
-                        <span class="control-kicker">01 / ORGANIZACIÓN</span>
-                        <h2>Un equipo. Un mismo propósito.</h2>
-                        <p>Consulta las cuentas del personal comercial.</p>
+
+                        <span class="studio-eyebrow">EQUIPO COMERCIAL</span>
+
+                        <h1>Vendedores</h1>
+
+                        <p>
+                            Administra las cuentas del personal
+                            encargado de las operaciones comerciales.
+                        </p>
+
+                    </div>
+
+                    <div class="studio-heading-icon">
+                        <i class="bi bi-person-badge"></i>
                     </div>
 
                 </div>
-
-                <article class="control-income-card">
-
-                    <div class="control-metric-top">
 
                         <span>VENDEDORES REGISTRADOS</span>
 
@@ -118,18 +56,12 @@
                             <i class="bi bi-person-badge"></i>
                         </div>
 
-                    </div>
+                        <i class="bi bi-person-check"></i>
 
-                    <strong id="totalVendedores">—</strong>
-
-                    <div class="control-income-bottom">
-
-                        <span>Equipo comercial de INKORA</span>
-
-                        <a href="#directorioVendedores">
-                            Ver equipo
-                            <i class="bi bi-arrow-down"></i>
-                        </a>
+                        <div>
+                            <p>Vendedores registrados</p>
+                            <strong id="totalVendedores">—</strong>
+                        </div>
 
                     </div>
 
@@ -140,10 +72,24 @@
                     <div class="resumen-card-header">
 
                         <div>
-                            <span class="control-kicker">02 / DIRECTORIO</span>
+
+                            <span class="control-kicker">DIRECTORIO</span>
+
                             <h2>Equipo de ventas</h2>
+
                             <p>Consulta y administra las cuentas de vendedores.</p>
+
                         </div>
+
+                        <button type="button"
+                                class="panel-btn"
+                                id="btnNuevo">
+
+                            <i class="bi bi-person-plus"></i>
+
+                            Nuevo vendedor
+
+                        </button>
 
                     </div>
 
@@ -158,16 +104,8 @@
                                 id="btnActualizar">
 
                             <i class="bi bi-arrow-clockwise"></i>
+
                             Actualizar
-
-                        </button>
-
-                        <button type="button"
-                                class="panel-btn"
-                                id="btnNuevo">
-
-                            <i class="bi bi-person-plus"></i>
-                            Nuevo vendedor
 
                         </button>
 
@@ -183,7 +121,7 @@
                                 <tr>
                                     <th>ID</th>
                                     <th>Nombre</th>
-                                    <th>Correo</th>
+                                    <th>Correo electrónico</th>
                                     <th>Rol</th>
                                     <th>Acciones</th>
                                 </tr>
@@ -205,14 +143,11 @@
 
                         <div>
 
-                            <span class="control-kicker">IDENTIDAD COMERCIAL</span>
+                            <span class="control-kicker">INFORMACIÓN DE LA CUENTA</span>
 
                             <h2 id="tituloFormulario">Registrar vendedor</h2>
 
-                            <p>
-                                Administra la información y los datos
-                                de acceso del vendedor.
-                            </p>
+                            <p>Completa los datos del vendedor.</p>
 
                         </div>
 
@@ -248,14 +183,20 @@
 
                             </div>
 
-                            <div class="form-group">
+                            <div class="form-group full">
 
                                 <label for="rol">Rol asignado</label>
 
-                                <input type="text"
-                                       id="rol"
-                                       value="Vendedor"
-                                       readonly>
+                                <div class="studio-readonly">
+
+                                    <input type="text"
+                                           id="rol"
+                                           value="Vendedor"
+                                           readonly>
+
+                                    <i class="bi bi-lock"></i>
+
+                                </div>
 
                             </div>
 
@@ -299,6 +240,8 @@
                                     class="panel-btn"
                                     id="btnGuardar">
 
+                                <i class="bi bi-check2-circle"></i>
+
                                 Guardar vendedor
 
                             </button>
@@ -318,8 +261,8 @@
                 </section>
 
                 <footer class="panel-footer">
-                    <strong>INKORA / STUDIO</strong>
-                    <span>Talento comercial</span>
+                    <strong>INKORA</strong>
+                    <span>Gestión de vendedores</span>
                     <span>© 2026 INKORA</span>
                 </footer>
 
@@ -329,10 +272,9 @@
 
     </div>
 
-    <script src="../../Controlador/VistasAdministrador.js?v=4"></script>
+    <script src="../../Controlador/VistasAdministrador.js?v=7"></script>
     <script src="../../Controlador/AdminStudio.js?v=1"></script>
     <script src="../../Controlador/Vendedores.js"></script>
-    <script src="../../Controlador/CerrarSesion.js"></script>
 
 </body>
 </html>

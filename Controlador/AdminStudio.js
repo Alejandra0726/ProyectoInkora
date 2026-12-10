@@ -2,7 +2,11 @@
 
     "use strict";
 
-    if (!document.body.classList.contains("administrador")) {
+    if (
+        !document.body.classList.contains(
+            "administrador"
+        )
+    ) {
 
         return;
 
@@ -15,9 +19,13 @@
 
     function configurarIdentidad() {
 
-        const nombre = document.getElementById("nombrePerfil");
+        const nombre = document.getElementById(
+            "nombrePerfil"
+        );
 
-        const inicial = document.getElementById("studioInicial");
+        const inicial = document.getElementById(
+            "studioInicial"
+        );
 
         if (!nombre || !inicial) {
 
@@ -38,7 +46,11 @@
 
                 .slice(0, 2)
 
-                .map(palabra => palabra.charAt(0).toUpperCase())
+                .map(palabra =>
+
+                    palabra.charAt(0).toUpperCase()
+
+                )
 
                 .join("");
 
@@ -67,7 +79,7 @@
 
 
     /* ==========================================
-       FORTALEZA ORIENTATIVA DE CONTRASEÑA
+       INDICADOR DE CONTRASEÑA
     ========================================== */
 
     function configurarFortaleza() {
@@ -84,7 +96,11 @@
             ".studio-strength-bars span"
         );
 
-        if (!contrasena || !mensaje || !barras.length) {
+        if (
+            !contrasena ||
+            !mensaje ||
+            !barras.length
+        ) {
 
             return;
 
@@ -162,7 +178,8 @@
 
             mensaje.textContent = niveles[nivel];
 
-            mensaje.style.color = colores[nivel] || "";
+            mensaje.style.color =
+                colores[nivel] || "";
 
 
             barras.forEach((barra, indice) => {
@@ -178,13 +195,19 @@
         }
 
 
-        contrasena.addEventListener("input", actualizar);
+        contrasena.addEventListener(
+            "input",
+            actualizar
+        );
 
-        contrasena.form?.addEventListener("reset", function () {
+        contrasena.form?.addEventListener(
+            "reset",
+            function () {
 
-            requestAnimationFrame(actualizar);
+                requestAnimationFrame(actualizar);
 
-        });
+            }
+        );
 
         actualizar();
 
@@ -192,7 +215,7 @@
 
 
     /* ==========================================
-       COINCIDENCIA DE CONTRASEÑAS
+       COMPROBAR COINCIDENCIA
     ========================================== */
 
     function configurarCoincidencia() {
@@ -209,7 +232,11 @@
             "studioPasswordMatch"
         );
 
-        if (!nueva || !confirmar || !mensaje) {
+        if (
+            !nueva ||
+            !confirmar ||
+            !mensaje
+        ) {
 
             return;
 
@@ -219,8 +246,11 @@
         function comprobar() {
 
             mensaje.classList.remove(
+
                 "studio-match",
+
                 "studio-no-match"
+
             );
 
             if (!confirmar.value) {
@@ -231,55 +261,54 @@
 
             }
 
-
             if (nueva.value === confirmar.value) {
 
                 mensaje.textContent =
                     "Las contraseñas coinciden.";
 
-                mensaje.classList.add("studio-match");
+                mensaje.classList.add(
+                    "studio-match"
+                );
 
             } else {
 
                 mensaje.textContent =
                     "Las contraseñas no coinciden.";
 
-                mensaje.classList.add("studio-no-match");
+                mensaje.classList.add(
+                    "studio-no-match"
+                );
 
             }
 
         }
 
 
-        nueva.addEventListener("input", comprobar);
+        nueva.addEventListener(
+            "input",
+            comprobar
+        );
 
-        confirmar.addEventListener("input", comprobar);
+        confirmar.addEventListener(
+            "input",
+            comprobar
+        );
 
-        nueva.form?.addEventListener("reset", function () {
+        nueva.form?.addEventListener(
+            "reset",
+            function () {
 
-            requestAnimationFrame(comprobar);
+                requestAnimationFrame(comprobar);
 
-        });
+            }
+        );
 
     }
 
 
     /* ==========================================
-       INICIALIZAR COMPONENTES
+       ADMINISTRADOR AUTENTICADO
     ========================================== */
-
-    configurarIdentidad();
-
-    configurarFortaleza();
-
-    configurarCoincidencia();
-(function () {
-
-    "use strict";
-
-    if (!document.body.classList.contains("studio-admin")) {
-        return;
-    }
 
     async function cargarAdministrador() {
 
@@ -288,36 +317,51 @@
         );
 
         if (!cuenta) {
+
             return;
+
         }
 
-        // El resumen y el perfil tienen sus propios controladores.
-
         if (
-            document.getElementById("nombreAdministrador") ||
-            document.getElementById("nombreEncabezado")
+            document.getElementById(
+                "nombreAdministrador"
+            ) ||
+
+            document.getElementById(
+                "nombreEncabezado"
+            )
         ) {
+
             return;
+
         }
 
         try {
 
             const respuesta = await fetch(
+
                 "../../Modelo/gestionarPerfil.php?filtro=perfil",
+
                 {
                     method: "GET",
+
                     credentials: "same-origin",
+
                     cache: "no-store"
                 }
+
             );
+
 
             if (respuesta.status === 401) {
 
-                window.location.href = "../Account/Login.html";
+                window.location.href =
+                    "../Account/Login.html";
 
                 return;
 
             }
+
 
             if (respuesta.status === 403) {
 
@@ -328,16 +372,24 @@
 
             }
 
+
             const resultado = await respuesta.json();
 
-            if (!respuesta.ok || !resultado.success) {
+            if (
+                !respuesta.ok ||
+                !resultado.success
+            ) {
 
                 throw new Error(
+
                     resultado.mensaje ||
-                    "No se pudo consultar el administrador"
+
+                    "No se pudo consultar el perfil."
+
                 );
 
             }
+
 
             const nombre = resultado.perfil?.nombre;
 
@@ -350,15 +402,28 @@
         } catch (error) {
 
             console.error(
+
                 "Error al cargar administrador:",
+
                 error.message
+
             );
 
         }
 
     }
 
+
+    /* ==========================================
+       INICIALIZAR
+    ========================================== */
+
+    configurarIdentidad();
+
+    configurarFortaleza();
+
+    configurarCoincidencia();
+
     cargarAdministrador();
 
-})();
 })();
